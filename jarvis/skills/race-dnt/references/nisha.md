@@ -1,0 +1,19 @@
+# Nisha: The DNT story and market
+
+Scenes 16 to 17 of the RACE and DNT Journey page. Hands over to Rohan.
+
+## What DNT means
+Digital Native Technologies: software companies born in the cloud and in AI, sold by subscription or consumption, taken to market digitally.
+
+## From ISV to DNT
+The earlier ISV motion ran before its two real bottlenecks were understood. First, onboarding: a US$100 million vendor and a startup with no revenue went through the same process. Second, life after onboarding: no end-customer touch, partners busy with larger deals, no shared roadmap. The DNT approach solves both first, and Redington acts as orchestrator, run as a business unit.
+Numbers: 70 ISVs nurtured to September 2026. 77 DNTs on the CloudQuarks marketplace today. A 90-day target from signature to first revenue; GoComet is the first on that clock.
+
+## Market
+Enterprise software through hyperscaler marketplaces grows from US$16 billion in 2023 to US$85 billion in 2028, about 40% a year. More than half of those sales go through the channel by 2027 (Canalys). The business plan shows a 14.9% DNT gross margin, against 6% for SSG.
+
+What supports it: buyers moving to marketplaces; a wave of AI-native companies needing new markets; governments funding their companies abroad; Redington's entities, credit and 3,000+ resellers.
+What could hold it back: listing revenue needs volume; partners chase larger deals; startup credit and compliance risk; and we cannot yet match a DNT to the right partners.
+
+## Peers
+Starting list, not findings: hyperscaler marketplaces, TD SYNNEX StreamOne, Ingram Micro Xvantage, Pax8 and AppDirect, Mindware and other regional players. The full market study is still to be done.
