@@ -411,6 +411,103 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 footer{position:relative;z-index:1;padding:30px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px));color:var(--dim);font-size:13px;text-align:center}
 footer a{color:var(--mut)}
 
+/* diagram-first additions */
+.engine{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.engine i{font-style:normal;font:800 26px var(--f-display);color:var(--dim)}
+.eg{display:flex;flex-direction:column;padding:14px 18px;border-radius:16px;font:800 22px/1.1 var(--f-display);border:1px solid rgba(255,255,255,.16);transform:perspective(800px) rotateX(10deg)}
+.eg small{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.eg.r{background:linear-gradient(135deg,rgba(61,107,255,.5),rgba(226,64,158,.45))}
+.eg.c{background:linear-gradient(135deg,rgba(34,199,122,.4),rgba(24,183,168,.4))}
+.eg.d{background:linear-gradient(135deg,rgba(242,181,68,.4),rgba(34,199,122,.3))}
+.ill{width:100%;height:auto;display:block;margin:6px 0 12px}
+.step3d h3{margin:0}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.quad div{display:flex;align-items:center;gap:12px;font:700 17px var(--f-display);padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.quad i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 15px var(--f-display);font-style:normal;color:#fff;flex:none}
+.hubwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:center}
+.strip2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.strip2 .lab{margin-top:4px}
+.hub{width:100%;height:auto;max-width:560px;justify-self:center}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px;color:var(--mut);font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+table.dots td:not(:first-child),table.dots th:not(:first-child){text-align:center}
+table.dots .dot{width:16px;height:16px}
+.rung{display:flex;flex-direction:column;justify-content:flex-end}
+.rung .lv{font:800 28px var(--f-display);color:rgba(255,255,255,.25)}
+.rung.r1{height:110px}.rung.r2{height:140px}.rung.r3{height:170px}.rung.r4{height:200px}.rung.r5{height:230px}
+.cap.one{display:block}
+.pins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pins span{font:600 13px var(--f-body);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.track2{display:flex;flex-wrap:wrap;gap:8px}
+.track2 span{padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px}
+.track2 .on{background:rgba(34,199,122,.14);border:1px solid rgba(34,199,122,.45)}
+.track2 .nx{background:rgba(139,92,246,.12);border:1px dashed rgba(139,92,246,.6)}
+.loops{width:100%;height:auto;max-width:460px;justify-self:center}
+.j{padding:16px 8px}
+.brace div{font-size:14.5px}
+.pathline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.pathline:before{content:"";position:absolute;left:12%;right:12%;top:24px;height:4px;border-radius:2px;background:var(--race)}
+.dntc .pathline:before{background:var(--dnt)}
+.pathline div{position:relative;text-align:center;padding-top:58px}
+.pathline div:before{content:"";position:absolute;left:50%;top:10px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--bg);border:4px solid var(--orange);box-shadow:0 0 18px rgba(255,138,61,.5)}
+.dntc .pathline div:before{border-color:var(--em);box-shadow:0 0 18px rgba(34,199,122,.5)}
+.pathline b{display:block;font:700 16px var(--f-display)}
+.pathline small{color:var(--mut);font:600 12px var(--f-mono)}
+.shields{display:grid;gap:10px}
+.shields div{display:flex;align-items:center;gap:14px;font:700 16px var(--f-display);padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.shields svg{width:36px;height:36px;flex:none}
+.mono3{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 24px var(--f-display);background:var(--race);margin-bottom:12px;transform:perspective(500px) rotateY(-18deg)}
+.towers{display:flex;align-items:flex-end;gap:18px;height:260px;perspective:900px}
+.tw1{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.tw1 .tb{width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(139,92,246,.85),rgba(61,107,255,.35));transform:rotateX(12deg);transform-origin:bottom;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.tw1.hi .tb{background:linear-gradient(180deg,#FF8A3D,#E2409E 60%,rgba(139,92,246,.5))}
+.tw1 .tv{font:800 clamp(18px,2vw,26px) var(--f-display)}
+.tw1 small{color:var(--mut);font:600 12px var(--f-mono);text-align:center}
+.evosvg{width:100%;height:auto;display:block}
+.growth{width:100%;height:auto;max-width:460px}
+.balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:perspective(900px) rotateX(6deg)}
+.balance div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px}
+.balance .up{background:rgba(34,199,122,.1);border:1px solid rgba(34,199,122,.4)}
+.balance .dn{background:rgba(255,120,120,.08);border:1px solid rgba(255,120,120,.4)}
+.balance b{font:800 15px var(--f-display)}
+.balance .up b{color:var(--em)}.balance .dn b{color:#ff9d9d}
+.balance span{font-size:14px;color:#D6D9F5}
+.peers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.peers span{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;font-size:14px}
+.peers .pk{border:0;background:none;color:var(--mut);font:700 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.p4{grid-template-columns:44px minmax(0,1fr) auto}
+.fields div{text-align:center;padding:16px 10px}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pipe{display:flex;align-items:center;gap:0;flex-wrap:wrap;perspective:1000px}
+.pipe > i{flex:1;min-width:24px;height:4px;background:var(--dnt);border-radius:2px}
+.pp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);transform:rotateX(10deg);min-width:130px}
+.pp .ico{font-size:26px;line-height:1}
+.pp b{font:700 16px var(--f-display)}
+.pp small{color:var(--mut);font:600 12px var(--f-mono)}
+.pp.hi{border-color:rgba(34,199,122,.6);background:rgba(34,199,122,.12);box-shadow:0 0 30px rgba(34,199,122,.25)}
+.pp.next{border-style:dashed}
+.gtl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.gtl:before{content:"";position:absolute;left:10%;right:10%;top:12px;height:3px;background:rgba(255,255,255,.15)}
+.gtl div{position:relative;text-align:center;padding-top:36px}
+.gtl div:before{content:"";position:absolute;left:50%;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--em)}
+.gtl .gap2:before{background:transparent;border:3px dashed var(--req)}
+.gtl .tgt:before{background:transparent;border:3px solid var(--gold)}
+.gtl b{display:block;font:700 14px var(--f-display)}
+.gtl small{color:var(--mut);font:600 11.5px var(--f-mono)}
+.asks{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ask h3{font-size:18px}
+@media (max-width:860px){
+  .hubwrap,.balance{grid-template-columns:minmax(0,1fr)}
+  .asks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pathline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .pathline:before{display:none}
+  .pipe{flex-direction:column;align-items:stretch}
+  .pipe > i{width:4px;height:18px;flex:none;align-self:center}
+  .gtl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .gtl:before{display:none}
+  .towers{height:220px}
+}
+
 @media (max-width:1100px){
   .rail{display:none}
   .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -453,22 +550,19 @@ footer a{color:var(--mut)}
 </div>
 
 <main id="top">
-
 <!-- HERO -->
 <section class="sec hero" id="start" data-tone="race" data-label="Start">
   <div class="bgimg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Extended Global Leadership Team · Redington</div>
     <h1 class="mega">RACE<br><span class="amp">&amp;</span> <span class="d">DNT</span></h1>
-    <p class="sub">Where we began. What we have built. What it can become.</p>
-    <p class="lede">Two engines of Redington's orchestration strategy: RACE creates the demand, CloudQuarks transacts it, and Digital Native Technologies fill the catalogue.</p>
-    <div class="meta">
-      <span class="chip live">● Live: redington-ace.com</span>
-      <span class="chip live">● Live: cloudquarks.com</span>
-      <span class="chip live">● Live: DNT onboarding portal</span>
-      <span class="chip">Aditya Puri · Global Strategic Marketing</span>
+    <p class="sub">Where we began. What we built. What it becomes.</p>
+    <div class="engine mt" aria-label="RACE creates demand, CloudQuarks transacts it, DNTs fill the catalogue">
+      <span class="eg r">RACE<small>creates demand</small></span><i>→</i>
+      <span class="eg c">CloudQuarks<small>transacts it</small></span><i>←</i>
+      <span class="eg d">DNTs<small>fill the catalogue</small></span>
     </div>
-    <p class="keys">Scroll, or press <kbd>→</kbd> <kbd>←</kbd> to move between scenes. Actions marked with miles add to the counter in the corner.</p>
+    <p class="keys">Scroll or press <kbd>→</kbd> <kbd>←</kbd>. Clicks marked with miles add to the counter.</p>
   </div>
 </section>
 
@@ -477,52 +571,54 @@ footer a{color:var(--mut)}
   <div class="wrap">
     <div class="num" aria-hidden="true">I</div>
     <h2><em>RACE</em></h2>
-    <p class="lede">Redington AI Centre of Excellence. A journey from scattered knowledge to Redington's gateway to AI, and the two things that decide its next stage: adoption and monetisation.</p>
+    <p class="lede">Redington AI Centre of Excellence.</p>
   </div>
 </section>
 
-<!-- 8. JOURNEY -->
+<!-- JOURNEY -->
 <section class="sec" id="journey" data-tone="race" data-label="Journey">
   <div class="wrap">
     <div class="eyebrow"><span class="n">01</span> Inception to today</div>
     <h2>From scattered knowledge to <em>one gateway to AI</em></h2>
-    <p class="lede">RACE started because Redington's AI knowledge was real but held by country, by team and by vendor. Customers had to travel to a centre to see anything. RACE put the whole journey online first.</p>
     <div class="stage mt2">
       <div class="stair">
         <article class="step3d rise">
-          <div class="when">Where we began</div>
+          <div class="when">Began</div>
+          <svg class="ill" viewBox="0 0 240 130" role="img" aria-label="Knowledge in three separate silos: country, team, vendor">
+            <g font-family="JetBrains Mono,monospace" font-size="10" fill="#A3A9D6" text-anchor="middle">
+              <rect x="8" y="20" width="64" height="80" rx="10" fill="none" stroke="#6F76A8" stroke-dasharray="4 4"/><text x="40" y="118">COUNTRY</text>
+              <rect x="88" y="20" width="64" height="80" rx="10" fill="none" stroke="#6F76A8" stroke-dasharray="4 4"/><text x="120" y="118">TEAM</text>
+              <rect x="168" y="20" width="64" height="80" rx="10" fill="none" stroke="#6F76A8" stroke-dasharray="4 4"/><text x="200" y="118">VENDOR</text>
+            </g>
+            <g fill="#8B5CF6"><circle cx="30" cy="45" r="5"/><circle cx="50" cy="70" r="4"/><circle cx="110" cy="50" r="5"/><circle cx="130" cy="78" r="4"/><circle cx="190" cy="40" r="4"/><circle cx="212" cy="66" r="5"/></g>
+          </svg>
           <h3>Knowledge in silos</h3>
-          <ul class="clean">
-            <li>Content held by each country and each team</li>
-            <li>Physical centres a customer had to travel to</li>
-            <li>Vendor solutions shown one vendor at a time</li>
-            <li>No shared path from a customer's problem to a solution</li>
-          </ul>
         </article>
         <article class="step3d rise">
-          <div class="when">What we have built</div>
-          <h3>Learn, Build, Prove</h3>
-          <ul class="clean">
-            <li><b>Learn:</b> industry walk-throughs, use-case briefs, playbooks, reels, readiness assessment, Ask RACE</li>
-            <li><b>Build:</b> the Build Zone turns a customer problem into a stack across seven layers</li>
-            <li><b>Prove:</b> the saved stack becomes a blueprint at a Physical COE</li>
-            <li>Vendor environments already built for Oracle, AWS and Cisco</li>
-          </ul>
+          <div class="when">Built</div>
+          <svg class="ill" viewBox="0 0 240 130" role="img" aria-label="Learn leads to Build leads to Prove">
+            <defs><linearGradient id="lbp" x1="0" x2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+            <path d="M40 65 H200" stroke="url(#lbp)" stroke-width="4"/>
+            <g font-family="Sora,sans-serif" font-weight="700" font-size="12" fill="#EEF0FF" text-anchor="middle">
+              <circle cx="40" cy="65" r="30" fill="#24206b" stroke="#3D6BFF" stroke-width="2"/><text x="40" y="69">Learn</text>
+              <circle cx="120" cy="65" r="30" fill="#2d1e6e" stroke="#8B5CF6" stroke-width="2"/><text x="120" y="69">Build</text>
+              <circle cx="200" cy="65" r="30" fill="#3a1a3a" stroke="#FF8A3D" stroke-width="2"/><text x="200" y="69">Prove</text>
+            </g>
+          </svg>
+          <h3>One portal, three stages</h3>
           <div class="stat"><span>15 industries</span><span>190+ use cases</span><span>80 playbooks</span><span>171+ ecosystem</span></div>
         </article>
         <article class="step3d rise">
-          <div class="when">What it can become</div>
-          <h3>Redington's AI gateway and IP</h3>
-          <ul class="clean">
-            <li>The place partners return to, rewarded through AI Miles</li>
-            <li>An agentic marketplace that matches, quotes and orders on CloudQuarks</li>
-            <li>Annual vendor programmes that fund content and centres</li>
-            <li>A knowledge asset Redington owns</li>
-          </ul>
+          <div class="when">Becomes</div>
+          <svg class="ill" viewBox="0 0 240 130" role="img" aria-label="A gateway arch with partners entering">
+            <defs><linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E2409E"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+            <path d="M80 118 V60 a40 40 0 0 1 80 0 V118" fill="none" stroke="url(#gw)" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#FFC9A3"><circle cx="40" cy="108" r="5"/><circle cx="62" cy="108" r="5"/><circle cx="120" cy="96" r="7"/><circle cx="182" cy="108" r="5"/><circle cx="204" cy="108" r="5"/></g>
+          </svg>
+          <h3>Gateway, marketplace, IP</h3>
         </article>
       </div>
     </div>
-    <p class="src">Platform figures from the RACE live platform, November 2026. The home page lists 171+ ISVs, agent makers and platforms in the RACE ecosystem.</p>
   </div>
 </section>
 
@@ -532,94 +628,94 @@ footer a{color:var(--mut)}
     <div>
       <div class="eyebrow"><span class="n">02</span> Orchestration</div>
       <h2>RACE is where <em>orchestration begins</em></h2>
-      <p class="lede">Orchestration connects four parties on one path. RACE is the front end: the place a customer's business problem first enters Redington, before any product is named.</p>
-      <div class="parties mt">
-        <div class="party"><i style="background:var(--violet)">V</i><div><h3>Vendors and OEMs</h3><p class="lab">Their solutions sit side by side in one stack, and their programmes run through RACE.</p></div></div>
-        <div class="party"><i style="background:var(--em)">D</i><div><h3>Digital Native Technologies</h3><p class="lab">They fill the catalogue and appear in recommended stacks, listed on CloudQuarks.</p></div></div>
-        <div class="party"><i style="background:var(--blue)">P</i><div><h3>Partners</h3><p class="lab">They take a customer problem in and come out with a multi-vendor blueprint.</p></div></div>
-        <div class="party"><i style="background:var(--orange)">C</i><div><h3>Customers</h3><p class="lab">They see their industry's future first, then the solution that fits.</p></div></div>
+      <p class="lede">The only layer that creates demand.</p>
+      <div class="quad mt">
+        <div><i style="background:var(--violet)">V</i>Vendors</div>
+        <div><i style="background:var(--em)">D</i>DNTs</div>
+        <div><i style="background:var(--blue)">P</i>Partners</div>
+        <div><i style="background:var(--orange)">C</i>Customers</div>
       </div>
-      <p class="note mt">Why RACE is core: without a shared front door, each vendor, partner and DNT meets the customer separately. RACE is where all four meet around one problem, and it is the only one of the three layers that creates demand.</p>
+      <p class="lab mt">Four parties, one customer problem.</p>
     </div>
     <div class="planes" aria-label="Three stacked layers: RACE creates demand, CloudQuarks transacts it, partners and customers deploy it">
       <div class="rig" id="rig">
-        <div class="plane p3"><div class="pt">Partners &amp; customers</div><div class="pd">Sell · deploy · expand · 3,000+ resellers</div></div>
+        <div class="plane p3"><div class="pt">Partners &amp; customers</div><div class="pd">Sell · deploy · expand</div></div>
         <div class="plane p2"><div class="pt">CloudQuarks</div><div class="pd">List · contract · bill · renew</div></div>
-        <div class="plane p1"><div class="pt">RACE</div><div class="pd">Learn · Build · Prove · creates demand</div></div>
+        <div class="plane p1"><div class="pt">RACE</div><div class="pd">Learn · Build · Prove</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TOMORROW'S CUSTOMERS -->
+<!-- TOMORROW -->
 <section class="sec" id="tomorrow" data-tone="race" data-label="Tomorrow">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">03</span> Tomorrow's customers and partners</div>
+    <div class="eyebrow"><span class="n">03</span> Tomorrow's buyers</div>
     <h2>Buyers want <em>outcomes, agents and proof</em></h2>
-    <div class="strip mt">
-      <div class="panel rise"><div class="big">90%</div><p class="lab">of B2B buying intermediated by AI agents by 2028, over US$15 trillion of spend</p></div>
-      <div class="panel rise"><div class="big">33%</div><p class="lab">of enterprise software apps include agentic AI by 2028, up from under 1% in 2024</p></div>
-      <div class="panel rise"><div class="big">&gt;50%</div><p class="lab">of enterprises favour platforms that commit to workflow results by 2028</p></div>
-      <div class="panel rise"><div class="big">34%</div><p class="lab">annual growth in AI spending, Middle East, Türkiye and Africa, US$4.5B to US$14.6B, 2024 to 2028</p></div>
-      <div class="panel rise"><div class="big">US$85B</div><p class="lab">software sold through hyperscaler marketplaces by 2028</p></div>
+    <div class="hubwrap mt">
+      <div class="strip2">
+        <div><div class="big">90%</div><p class="lab">B2B buying via AI agents by 2028</p></div>
+        <div><div class="big">33%</div><p class="lab">enterprise apps agentic by 2028</p></div>
+        <div><div class="big">34%</div><p class="lab">yearly AI spend growth, META</p></div>
+        <div><div class="big">US$85B</div><p class="lab">marketplace software by 2028</p></div>
+      </div>
+      <svg class="hub" viewBox="0 0 520 380" role="img" aria-label="RACE at the centre answering six buyer expectations: outcomes, multi-vendor, proof and local billing are live; agents and data trust are proposed">
+        <defs><radialGradient id="hubg"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#2a1680"/></radialGradient></defs>
+        <g stroke="rgba(160,170,255,.35)" stroke-width="2">
+          <line x1="260" y1="190" x2="260" y2="48"/><line x1="260" y1="190" x2="430" y2="110"/><line x1="260" y1="190" x2="430" y2="270"/>
+          <line x1="260" y1="190" x2="260" y2="332"/><line x1="260" y1="190" x2="90" y2="270"/><line x1="260" y1="190" x2="90" y2="110"/>
+        </g>
+        <circle cx="260" cy="190" r="58" fill="url(#hubg)"/>
+        <text x="260" y="198" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#fff">RACE</text>
+        <g font-family="Manrope,sans-serif" font-weight="700" font-size="14" text-anchor="middle">
+          <g><circle cx="260" cy="48" r="36" fill="#0f3d2a" stroke="#22C77A" stroke-width="2"/><text x="260" y="53" fill="#EEF0FF">Outcomes</text></g>
+          <g><circle cx="430" cy="110" r="36" fill="#0f3d2a" stroke="#22C77A" stroke-width="2"/><text x="430" y="108" fill="#EEF0FF">Multi-</text><text x="430" y="124" fill="#EEF0FF">vendor</text></g>
+          <g><circle cx="430" cy="270" r="36" fill="#0f3d2a" stroke="#22C77A" stroke-width="2"/><text x="430" y="275" fill="#EEF0FF">Proof</text></g>
+          <g><circle cx="260" cy="332" r="36" fill="#0f3d2a" stroke="#22C77A" stroke-width="2"/><text x="260" y="330" fill="#EEF0FF">Local</text><text x="260" y="346" fill="#EEF0FF">billing</text></g>
+          <g><circle cx="90" cy="270" r="36" fill="#2a1d55" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 4"/><text x="90" y="275" fill="#EEF0FF">Agents</text></g>
+          <g><circle cx="90" cy="110" r="36" fill="#2a1d55" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 4"/><text x="90" y="108" fill="#EEF0FF">Data</text><text x="90" y="124" fill="#EEF0FF">trust</text></g>
+        </g>
+      </svg>
     </div>
-    <div class="tbl mt">
-      <table>
-        <thead><tr><th style="width:30%">What they will expect</th><th>How RACE answers</th><th style="width:14%">Status</th></tr></thead>
-        <tbody>
-          <tr><td>Start from the business outcome, not the product</td><td>Ask RACE and industry walk-throughs open with what is changing in the customer's industry</td><td><span class="chip live">Live</span></td></tr>
-          <tr><td>Solutions that work across vendors</td><td>Build Zone assembles a seven-layer stack from Redington marketplaces, vendors and DNTs</td><td><span class="chip live">Live</span></td></tr>
-          <tr><td>See it working before buying</td><td>Blueprint generated with the customer at a Physical COE</td><td><span class="chip live">Singapore</span></td></tr>
-          <tr><td>Agents that research and buy for them</td><td>Agent matching, quoting and ordering through CloudQuarks; agent-to-agent catalogue queries</td><td><span class="chip prop">Proposed</span></td></tr>
-          <tr><td>Confidence their data stays theirs</td><td>Data-use terms and NDA acknowledgement at account creation</td><td><span class="chip prop">Proposed</span></td></tr>
-          <tr><td>Local contracting, currency and support</td><td>Transactions close on CloudQuarks through Redington entities</td><td><span class="chip live">Live</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="src">Sources: Gartner, Top Predictions for IT Organizations and Users in 2026 and Beyond, October 2025; Gartner press releases, June 2025 and April 2026; IDC, AI spending in the Middle East, Türkiye and Africa, January 2025; Canalys, Now and next for hyperscaler marketplaces, August 2024.</p>
+    <div class="legend"><span><i class="dot d-y"></i> Live</span><span><i class="dot d-p"></i> Proposed</span></div>
+    <p class="src">Gartner, October 2025 and June 2025; IDC, January 2025; Canalys, August 2024.</p>
   </div>
 </section>
 
-<!-- 9. DIFFERENTIATION -->
+<!-- EDGE -->
 <section class="sec" id="edge" data-tone="race" data-label="Advantage">
   <div class="wrap">
     <div class="eyebrow"><span class="n">04</span> Competitive advantage</div>
-    <h2>What RACE gives Redington <em>as a distributor</em></h2>
-    <p class="lede">Global distributors have published AI enablement programmes. RACE is the only one we found that runs from a customer's problem to a transacting catalogue, with physical centres in between.</p>
+    <h2>Problem to stack to <em>transaction</em>, in one place</h2>
     <div class="tbl mt">
-      <table>
-        <thead><tr><th>Capability</th><th>TD SYNNEX<br>Destination AI</th><th>Ingram Micro<br>Xvantage</th><th>Mindware<br>AI unit</th><th>Redington<br>RACE</th></tr></thead>
+      <table class="dots">
+        <thead><tr><th>Capability</th><th>TD SYNNEX</th><th>Ingram Micro</th><th>Mindware</th><th>Redington RACE</th></tr></thead>
         <tbody>
-          <tr><td>Partner AI assessment</td><td><span class="dot d-y"></span> Published</td><td><span class="dot d-y"></span> Published</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> 20-question readiness</td></tr>
-          <tr><td>Use-case workshops and labs</td><td><span class="dot d-y"></span> Game Plan, Cloud Labs</td><td><span class="dot d-y"></span> AI Basecamps</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> 190+ use cases, 80 playbooks</td></tr>
-          <tr><td>Multi-vendor stack from a business problem</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> Build Zone, seven layers</td></tr>
-          <tr><td>Physical AI centre with blueprinting</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> Singapore open; India, Dubai next</td></tr>
-          <tr><td>Catalogue that transacts</td><td><span class="dot d-y"></span> StreamOne</td><td><span class="dot d-y"></span> Xvantage</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> CloudQuarks</td></tr>
-          <tr class="us"><td>Agentic buying</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-p"></span> Proposed</td></tr>
+          <tr><td>AI assessment</td><td><i class="dot d-y"></i></td><td><i class="dot d-y"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-y"></i></td></tr>
+          <tr><td>Workshops and labs</td><td><i class="dot d-y"></i></td><td><i class="dot d-y"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-y"></i></td></tr>
+          <tr><td>Multi-vendor stack builder</td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-y"></i></td></tr>
+          <tr><td>Physical AI centre</td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-y"></i></td></tr>
+          <tr><td>Transacting catalogue</td><td><i class="dot d-y"></i></td><td><i class="dot d-y"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-y"></i></td></tr>
+          <tr class="us"><td>Agentic buying</td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-q"></i></td><td><i class="dot d-p"></i></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="src">Indicative, from published programme material: TD SYNNEX press releases, May 2025 and October 2026; Ingram Micro, June 2025; Mindware, 2025 and 2026. "To verify" means not found in published material, not absent. This is not a verified ranking; the full global and regional study is still to be completed.</p>
-
-    <h3 class="mt2">Where Redington stands on AI maturity, and how RACE moved it</h3>
-    <div class="ladder mt">
-      <div class="rung r1"><div class="lv">LEVEL 1</div><h3>Resell</h3><p>Products sold vendor by vendor</p><span class="pin was">Before RACE</span></div>
-      <div class="rung r2"><div class="lv">LEVEL 2</div><h3>Enable</h3><p>Training and content, held by team and country</p><span class="pin was">Before RACE</span></div>
-      <div class="rung r3"><div class="lv">LEVEL 3</div><h3>Assemble</h3><p>Multi-vendor stacks from a business problem</p><span class="pin now">With RACE</span></div>
-      <div class="rung r4"><div class="lv">LEVEL 4</div><h3>Prove</h3><p>Blueprints with customers at physical centres</p><span class="pin now">With RACE</span></div>
-      <div class="rung r5"><div class="lv">LEVEL 5</div><h3>Orchestrate</h3><p>Agents match, quote and order across the ecosystem</p><span class="pin next">Next stage</span></div>
+    <div class="legend"><span><i class="dot d-y"></i> Published</span><span><i class="dot d-q"></i> To verify</span><span><i class="dot d-p"></i> Proposed</span><span class="lab">Indicative, not a verified ranking</span></div>
+    <div class="ladder mt2">
+      <div class="rung r1"><div class="lv">1</div><h3>Resell</h3><span class="pin was">Before</span></div>
+      <div class="rung r2"><div class="lv">2</div><h3>Enable</h3><span class="pin was">Before</span></div>
+      <div class="rung r3"><div class="lv">3</div><h3>Assemble</h3><span class="pin now">With RACE</span></div>
+      <div class="rung r4"><div class="lv">4</div><h3>Prove</h3><span class="pin now">With RACE</span></div>
+      <div class="rung r5"><div class="lv">5</div><h3>Orchestrate</h3><span class="pin next">Next</span></div>
     </div>
-    <p class="src">Redington's own assessment, for discussion.</p>
-
     <div class="grid g2 mt2">
       <div class="imgband rise">
-        <img src="img/coe.jpg" alt="Concept of a Physical AI Centre of Excellence: five curved screens showing a layered technology blueprint, with a specialist and customers" loading="lazy">
-        <div class="cap"><div><h3>Why physical centres matter</h3><p class="lab">Online builds intent. The room builds conviction: the customer's saved stack becomes a blueprint on five large screens, beside Redington specialists. A distributor-run, multi-vendor centre is hard for a single vendor to copy.</p></div><div><p class="lab"><b style="color:var(--ink)">Singapore</b> open for bookings<br><b style="color:var(--ink)">India</b> Bengaluru, linked to AWS investment<br><b style="color:var(--ink)">Dubai</b> Middle East and Africa</p><p class="lab" style="margin-top:6px">Concept visual</p></div></div>
+        <img src="img/coe.jpg" alt="Concept of a Physical AI Centre of Excellence: five curved screens showing a layered technology blueprint" loading="lazy">
+        <div class="cap one"><h3>Physical COEs: online builds intent, the room builds conviction</h3><div class="pins"><span>Singapore · open</span><span>Bengaluru · next</span><span>Dubai · next</span></div></div>
       </div>
       <div class="panel fly rise">
-        <h3>RACE as Redington's knowledge and IP</h3>
-        <p>Every action on RACE leaves an asset behind. Over time that becomes something only Redington holds.</p>
-        <svg viewBox="0 0 420 300" role="img" aria-label="Knowledge flywheel: content leads to usage, usage leads to demand signals, demand signals lead to better recommendations, which lead to more content and usage">
+        <h3>RACE becomes Redington's IP</h3>
+        <svg viewBox="0 0 420 300" role="img" aria-label="Knowledge flywheel: content, usage, demand signals, better advice">
           <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
           <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF8A3D"/></marker></defs>
           <ellipse cx="210" cy="150" rx="150" ry="95" fill="none" stroke="url(#fg)" stroke-width="3" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="0" to="-130" dur="6s" repeatCount="indefinite"/></ellipse>
@@ -630,252 +726,207 @@ footer a{color:var(--mut)}
             <rect x="300" y="133" width="112" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="356" y="155">Usage</text>
             <rect x="130" y="230" width="160" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="210" y="252">Demand signals</text>
             <rect x="6" y="133" width="124" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="68" y="155">Better advice</text>
-            <text x="210" y="146" font-size="22" font-weight="800" fill="url(#fg)">RACE IP</text>
-            <text x="210" y="168" font-size="11" font-weight="500" fill="#A3A9D6" font-family="JetBrains Mono,monospace">compounds with every visit</text>
+            <text x="210" y="156" font-size="22" font-weight="800" fill="url(#fg)">RACE IP</text>
           </g>
         </svg>
-        <ul class="clean mt" style="font-size:14px">
-          <li>Seven-layer stack taxonomy and use-case library</li>
-          <li>Readiness assessment and blueprint engine</li>
-          <li>Demand signals: what customers ask for, by industry and country</li>
-        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10. PLATFORM -->
+<!-- PLATFORM -->
 <section class="sec" id="platform" data-tone="race" data-label="Platform">
   <div class="wrap">
     <div class="eyebrow"><span class="n">05</span> The platform, live</div>
-    <h2>See what it does, and <em>why it matters</em></h2>
-    <div class="grid g2 mt" style="align-items:start">
-      <div class="stage">
-        <div class="btabs" role="group" aria-label="Choose a screen">
-          <button class="btn" type="button" aria-pressed="true" data-shot="race_home" data-url="redington-ace.com">Home: Ask RACE</button>
-          <button class="btn" type="button" aria-pressed="false" data-shot="race_signup" data-url="redington-ace.com/signup">Conversational onboarding</button>
-        </div>
-        <div class="browser" data-tilt>
-          <div class="bar"><i></i><i></i><i></i><span id="burl">redington-ace.com</span></div>
-          <img id="bimg" src="img/shot_race_home.jpg" alt="RACE home page: Explore the future of your industry, with Ask RACE prompt and industry cards" loading="lazy">
-        </div>
-        <p class="src">Screens captured from redington-ace.com on 30 November 2026. <a href="https://redington-ace.com/" target="_blank" rel="noopener">Open RACE</a></p>
-      </div>
-      <div>
-        <div class="feat">
-          <div><b>Ask RACE</b><small>Questions answered from Redington's catalogue</small></div>
-          <div><b>Explore by industry</b><small>Construction, BFSI, retail, healthcare and more</small></div>
-          <div><b>Use cases</b><small>190+ briefs with the business case</small></div>
-          <div><b>Industry stories</b><small>What is changing, sector by sector</small></div>
-          <div><b>Resources and reels</b><small>Playbooks, talk tracks and short video</small></div>
-          <div><b>Build Zone</b><small>Problem in, seven-layer stack out</small></div>
-          <div><b>Virtual COE</b><small>The centre experience online</small></div>
-          <div><b>Visit an AI COE</b><small>Book a session at a physical centre</small></div>
-          <div><b>Responsible AI</b><small>Ethics guidance inside the portal</small></div>
-        </div>
-        <p class="note mt">Onboarding asks six questions and routes each person by journey: customers to industry outcomes, partners to the Build Zone, vendors to dedicated environments.</p>
-      </div>
-    </div>
-    <div class="vgrid mt2">
+    <h2>See it <em>working</em></h2>
+    <div class="vgrid mt">
       <div class="vframe" data-tilt>
         <video id="wt" controls playsinline preload="metadata" poster="img/walkthrough-poster.jpg" aria-label="RACE walkthrough film: a partner's story through Learn, Build and Prove">
           <source src="img/race-walkthrough.mp4" type="video/mp4">
         </video>
       </div>
       <div class="panel">
-        <h3>Walkthrough: a partner's story <span class="chip live">60 sec</span></h3>
-        <p class="lab">Shown before the live build, and the fallback if the live demo fails. Select a chapter to jump to it.</p>
+        <h3>Walkthrough <span class="chip live">60 sec</span></h3>
         <div class="vchap mt" id="vchap">
-          <button type="button" data-t="0"><span>0:00</span><i class="vt">Every customer asks the same question</i></button>
-          <button type="button" data-t="9"><span>0:09</span><i class="vt">One portal for every AI conversation</i></button>
-          <button type="button" data-t="14"><span>0:14</span><i class="vt"><em>Learn</em> Use cases and playbooks</i></button>
+          <button type="button" data-t="0"><span>0:00</span><i class="vt">The same question</i></button>
+          <button type="button" data-t="9"><span>0:09</span><i class="vt">One portal</i></button>
+          <button type="button" data-t="14"><span>0:14</span><i class="vt"><em>Learn</em> Playbooks</i></button>
           <button type="button" data-t="19"><span>0:19</span><i class="vt"><em>Learn</em> Walk in prepared</i></button>
           <button type="button" data-t="24"><span>0:24</span><i class="vt"><em>Learn</em> Lever by lever</i></button>
-          <button type="button" data-t="29"><span>0:29</span><i class="vt"><em>Build</em> RACE builds the stack</i></button>
-          <button type="button" data-t="34"><span>0:34</span><i class="vt"><em>Prove</em> Blueprint at a Physical COE</i></button>
-          <button type="button" data-t="44"><span>0:44</span><i class="vt">190+ use cases · Learn it. Build it. Prove it.</i></button>
-          <button type="button" data-t="54"><span>0:54</span><i class="vt">Join free at redington-ace.com</i></button>
+          <button type="button" data-t="29"><span>0:29</span><i class="vt"><em>Build</em> The stack</i></button>
+          <button type="button" data-t="34"><span>0:34</span><i class="vt"><em>Prove</em> At the COE</i></button>
+          <button type="button" data-t="44"><span>0:44</span><i class="vt">190+ use cases</i></button>
+          <button type="button" data-t="54"><span>0:54</span><i class="vt">Join free</i></button>
         </div>
       </div>
     </div>
-    <div class="req mt">Content required <span>Reels to feature, and the use cases for the live demo, by industry</span></div>
-    <div class="panel mt">
-      <h3>Shows we can think ahead and ship</h3>
-      <p class="lab">RACE keeps changing in production. Each capability below is in the live product or on the proposed path.</p>
-      <div class="have mt">
-        <span>Ask RACE <span class="chip live">Live</span></span>
-        <span>Build Zone <span class="chip live">Live</span></span>
-        <span>Conversational onboarding <span class="chip live">Live</span></span>
-        <span>Virtual COE <span class="chip live">Live</span></span>
-        <span>COE booking <span class="chip live">Live</span></span>
-        <span>Vendor environments <span class="chip live">Oracle · AWS · Cisco</span></span>
-        <span>AI Miles <span class="chip prop">Proposed</span></span>
-        <span>Blueprint access codes <span class="chip prop">Proposed</span></span>
-        <span>Agent match, quote, order <span class="chip prop">Proposed</span></span>
+    <div class="grid g2 mt2" style="align-items:center">
+      <div class="stage">
+        <div class="btabs" role="group" aria-label="Choose a screen">
+          <button class="btn" type="button" aria-pressed="true" data-shot="race_home" data-url="redington-ace.com">Ask RACE</button>
+          <button class="btn" type="button" aria-pressed="false" data-shot="race_signup" data-url="redington-ace.com/signup">Onboarding</button>
+        </div>
+        <div class="browser" data-tilt>
+          <div class="bar"><i></i><i></i><i></i><span id="burl">redington-ace.com</span></div>
+          <img id="bimg" src="img/shot_race_home.jpg" alt="RACE home page: Explore the future of your industry, with Ask RACE prompt and industry cards" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h3>Shipped, and shipping</h3>
+        <div class="track2 mt">
+          <span class="on">Ask RACE</span><span class="on">Build Zone</span><span class="on">Virtual COE</span><span class="on">COE booking</span><span class="on">6-question onboarding</span><span class="on">Vendor environments</span>
+          <span class="nx">AI Miles</span><span class="nx">Blueprint codes</span><span class="nx">Agent ordering</span>
+        </div>
+        <div class="legend"><span><i class="dot d-y"></i> Live</span><span><i class="dot d-p"></i> Proposed</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11. ROADMAP -->
+<!-- ROADMAP -->
 <section class="sec" id="roadmap" data-tone="race" data-label="Roadmap">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">06</span> The two bottlenecks</div>
-    <h2>The application is built. Now: <em>adoption and monetisation</em></h2>
-    <div class="grid g2 mt">
-      <div class="panel rise"><h3 style="color:#9db3ff">Adoption</h3><p>How do we get partners to use RACE, and to keep coming back?</p></div>
-      <div class="panel rise"><h3 style="color:#ffb27a">Monetisation</h3><p>How do we turn usage into value that vendors fund year after year?</p></div>
-    </div>
+    <div class="eyebrow"><span class="n">06</span> Two bottlenecks</div>
+    <h2>Built. Now: <em>adoption and monetisation</em></h2>
     <div class="tbl mt" style="padding:14px">
       <div class="lanes">
         <div></div>
-        <div class="hd">Phase 1<b>Familiarise</b>Nov to Dec 2026</div>
-        <div class="hd">Phase 2<b>Open to partners</b>Jan to Mar 2027</div>
-        <div class="hd">Phase 3<b>Monetise</b>Apr to Sep 2027</div>
-        <div class="hd">Phase 4<b>Agentic</b>Oct 2027 to Mar 2028</div>
+        <div class="hd">Nov–Dec 2026<b>Familiarise</b></div>
+        <div class="hd">Jan–Mar 2027<b>Open to partners</b></div>
+        <div class="hd">Apr–Sep 2027<b>Monetise</b></div>
+        <div class="hd">Oct 2027–Mar 2028<b>Agentic</b></div>
         <div class="lane-name" style="color:#9db3ff">Adoption</div>
-        <div class="cell a">Every Redington team onboarded. Singapore COE taking bookings.</div>
-        <div class="cell a">Selected partners invited. AI Miles pilot. Data terms at sign-up. India COE.</div>
-        <div class="cell a">Tiers and leaderboard live. Blueprint codes carry the journey into the COE.</div>
-        <div class="cell a">Open to all partners. Agents guide each journey.</div>
+        <div class="cell a">All Redington teams</div>
+        <div class="cell a">Selected partners · AI Miles pilot</div>
+        <div class="cell a">Tiers · leaderboard · COE codes</div>
+        <div class="cell a">All partners · agent-guided</div>
         <div class="lane-name" style="color:#ffb27a">Monetisation</div>
-        <div class="cell m">Oracle, AWS and Cisco environments used as references.</div>
-        <div class="cell m">Microsoft blueprint and funding case. Vendor programme offer defined.</div>
-        <div class="cell m">First annual vendor programmes. Dubai COE. DNT business unit starts.</div>
-        <div class="cell m">Agent matching, quoting and ordering on CloudQuarks.</div>
+        <div class="cell m">Oracle · AWS · Cisco references</div>
+        <div class="cell m">Vendor programme offer</div>
+        <div class="cell m">First annual programmes</div>
+        <div class="cell m">Agent ordering on CloudQuarks</div>
       </div>
     </div>
-    <div class="req mt">Content required <span>Confirmation of phase dates, and the opening dates for the India and Dubai Physical COEs</span></div>
+    <p class="src">Proposed phases; dates to confirm.</p>
   </div>
 </section>
 
-<!-- 12. ADOPTION -->
+<!-- ADOPTION -->
 <section class="sec" id="adoption" data-tone="race" data-label="Adoption">
   <div class="wrap">
     <div class="eyebrow"><span class="n">07</span> The adoption question</div>
-    <h2>Why would a partner <em>come back</em> to RACE?</h2>
-    <p class="lede">Building an AI application has become easy. Getting people to use it, when they already feel AI fatigue, is the hard part. Features alone do not bring people back.</p>
-    <div class="fatigue mt">
-      <div class="panel">
-        <h3>What we already offer</h3>
-        <div class="have mt">
-          <span>AI Yellow Pages</span><span>Reels</span><span>Resources</span><span>Workspace creation</span><span>Use cases</span><span>Playbooks</span><span>Build Zone</span>
-        </div>
-        <h3 class="mt">What has pushed usage so far</h3>
-        <ul class="clean mt">
-          <li>An incentive programme we tested, which sent audiences to RACE</li>
-          <li>Physical COEs, which give partners a reason to build before a visit</li>
-        </ul>
-      </div>
-      <div class="panel" style="background:linear-gradient(160deg,rgba(139,92,246,.3),rgba(226,64,158,.16) 60%,rgba(12,14,38,.9))">
-        <h3>What is missing: a reason to return</h3>
-        <p class="mt">Saying "come to RACE to build your AI capabilities" starts the story but does not finish it. Partners need to see progress, earn privileges and feel recognised each time they return.</p>
-        <p class="expansion" style="font-size:clamp(24px,2.6vw,34px)">RACE should become every partner's <span class="sw">gateway to AI</span>.</p>
-      </div>
+    <h2>Why would a partner <em>come back</em>?</h2>
+    <div class="grid g2 mt" style="align-items:center">
+      <svg class="loops" viewBox="0 0 300 210" role="img" aria-label="Features alone: visit, explore, leave. AI fatigue ends the journey.">
+        <g font-family="Manrope,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#A3A9D6">
+          <circle cx="50" cy="100" r="34" fill="#1a1d3c" stroke="#6F76A8"/><text x="50" y="105">Visit</text>
+          <circle cx="150" cy="100" r="34" fill="#1a1d3c" stroke="#6F76A8"/><text x="150" y="105">Explore</text>
+          <circle cx="250" cy="100" r="34" fill="#1a1d3c" stroke="#ff8f8f" stroke-dasharray="4 4"/><text x="250" y="105" fill="#ff8f8f">Leave</text>
+          <path d="M84 100 H112 M184 100 H212" stroke="#6F76A8" stroke-width="2"/>
+          <text x="150" y="182" font-size="12" font-family="JetBrains Mono,monospace">FEATURES ALONE · AI FATIGUE</text>
+        </g>
+      </svg>
+      <svg class="loops" viewBox="0 0 300 210" role="img" aria-label="Gateway loop: visit, earn, unlock, return, and round again">
+        <defs><linearGradient id="lp" x1="0" x2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+        <ellipse cx="150" cy="100" rx="110" ry="70" fill="none" stroke="url(#lp)" stroke-width="4" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="5s" repeatCount="indefinite"/></ellipse>
+        <g font-family="Manrope,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#EEF0FF">
+          <circle cx="150" cy="30" r="26" fill="#24206b"/><text x="150" y="35">Visit</text>
+          <circle cx="260" cy="100" r="26" fill="#2d1e6e"/><text x="260" y="105">Earn</text>
+          <circle cx="150" cy="170" r="26" fill="#3a1a3a"/><text x="150" y="175">Unlock</text>
+          <circle cx="40" cy="100" r="26" fill="#3a1a12"/><text x="40" y="105">Return</text>
+          <text x="150" y="105" font-family="Sora,sans-serif" font-size="15" font-weight="800" fill="#FFB27A">Gateway</text>
+        </g>
+      </svg>
     </div>
+    <div class="have mt"><span>AI Yellow Pages</span><span>Reels</span><span>Resources</span><span>Workspaces</span><span>COE visits</span><span>Tested incentive</span></div>
+    <p class="expansion" style="font-size:clamp(22px,2.4vw,32px)">RACE should be every partner's <span class="sw">gateway to AI</span>.</p>
   </div>
 </section>
 
-<!-- 13-17. AI MILES -->
+<!-- AI MILES -->
 <section class="sec" id="miles" data-tone="race" data-label="AI Miles">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">08</span> Proposed: AI Miles <span class="chip prop">Proposed · not approved</span></div>
+    <div class="eyebrow"><span class="n">08</span> AI Miles <span class="chip prop">Proposed</span></div>
     <div class="miles-hero">
       <div>
-        <h2>Earn <em>AI Miles</em> for every step of the journey</h2>
-        <p class="lede">Like airline miles, partners earn as they use RACE and move forward. The aim is to reward the early steps that lead to a deal, and not only the deal at the end.</p>
-        <p class="src">Working name in discussion: "AIles", short for AI Miles. Spelling and branding not yet confirmed.</p>
+        <h2>Earn <em>AI Miles</em> for every step</h2>
+        <p class="lede">Reward the journey, not just the deal.</p>
       </div>
-      <div class="stage"><div class="cardimg" data-tilt><img src="img/miles.jpg" alt="Concept AI Miles membership cards in four tiers: Explorer, Builder, Architect, Master" loading="lazy"></div></div>
+      <div class="stage"><div class="cardimg" data-tilt><img src="img/miles.jpg" alt="Concept AI Miles membership cards: Explorer, Builder, Architect, Master" loading="lazy"></div></div>
     </div>
-
-    <h3 class="mt2">Two programmes, two parts of the journey</h3>
-    <div class="journey6 mt">
-      <div class="j e">Exploration<small>RACE</small></div>
-      <div class="j e">Experience<small>RACE · COE</small></div>
-      <div class="j e">Industry focus<small>RACE</small></div>
-      <div class="j e">Ecosystem<small>RACE</small></div>
-      <div class="j l">Pilot<small>Deal stage</small></div>
-      <div class="j l">Deployment<small>Deal stage</small></div>
+    <div class="journey6 mt2">
+      <div class="j e">Explore</div><div class="j e">Experience</div><div class="j e">Industry</div><div class="j e">Ecosystem</div><div class="j l">Pilot</div><div class="j l">Deploy</div>
     </div>
     <div class="brace">
-      <div class="b1"><b>AI Miles</b>Rewards usage within RACE: exploring, assessing, building, generating blueprints and visiting a COE.</div>
-      <div class="b2"><b>Deployment incentive</b>Rewards the commercial outcome, much later, through the existing partner incentive programme.</div>
+      <div class="b1"><b>AI Miles</b>usage inside RACE</div>
+      <div class="b2"><b>Deployment incentive</b>the deal, later</div>
     </div>
-    <p class="src">The transcript refers to the deployment programme as "tech startup"; this may be TechCitadel, the rewards and deal registration platform on CloudQuarks. Name to confirm.</p>
-
     <div class="earn mt2">
       <div>
-        <h3>How miles are earned <span class="chip ill">Illustrative values</span></h3>
-        <p class="lab">Click any action to add its miles to the counter.</p>
+        <h3>Tap to earn <span class="chip ill">Illustrative</span></h3>
         <div class="earnlist mt" id="earnlist"></div>
       </div>
       <div>
-        <h3>Tiers and benefits <span class="chip ill">Proposed</span></h3>
-        <p class="lab">Benefits that build capability, not just cash. Who funds them is a separate decision.</p>
+        <h3>Tiers <span class="chip ill">Proposed</span></h3>
         <div class="tiers mt" id="tiers" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 15. DEMO RUN -->
+<!-- DEMO RUN -->
 <section class="sec" id="demo" data-tone="race" data-label="Demo miles">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">09</span> Miles during the demonstration</div>
+    <div class="eyebrow"><span class="n">09</span> Miles in the demo</div>
     <h2>Watch the journey <em>turn into miles</em></h2>
-    <p class="lede">As each step of the live demo is completed, the points add up in the background. At the end the partner sees what the journey earned, the tier it reached and what that tier unlocks.</p>
     <div class="demo mt">
       <div>
         <div class="demoSteps" id="demoSteps"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn pri" type="button" id="autoplay">Play the full demo journey</button>
+          <button class="btn pri" type="button" id="autoplay">Play the demo journey</button>
           <button class="btn" type="button" id="demoReset">Start again</button>
         </div>
       </div>
       <div class="panel">
-        <div class="lab mono" style="letter-spacing:.1em;text-transform:uppercase">This journey</div>
         <div class="big" id="dmiles">0</div>
         <div class="lab" id="dtier">Explorer tier</div>
         <div class="meter"><i id="dmeter"></i></div>
         <p class="lab" id="dnext">2,000 miles to Builder</p>
-        <h3 class="mt" style="font-size:16px">Leaderboard <span class="chip ill">Example data</span></h3>
+        <h3 class="mt" style="font-size:16px">Leaderboard <span class="chip ill">Example</span></h3>
         <div class="lb" id="lb"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 17. PROPOSITION -->
+<!-- PROPOSITION -->
 <section class="sec" id="proposition" data-tone="race" data-label="Proposition">
   <div class="wrap">
     <div class="eyebrow"><span class="n">10</span> The proposition</div>
-    <h2>Emirates says "Fly Better". What does <em>RACE say</em>?</h2>
-    <p class="lede">One clear line that tells a partner what they gain: better capability, and more growth, each time they use RACE. "AI Master" came up as a direction; the wording needs more thought. Candidates to test:</p>
+    <h2>Emirates: "Fly Better". <em>RACE: ?</em></h2>
     <div class="props mt" id="props">
-      <button class="prop" type="button" aria-pressed="true"><b>Build Better with AI</b><small>Closest to "Fly Better". Plain and active.</small></button>
-      <button class="prop" type="button" aria-pressed="false"><b>Become an AI Master</b><small>Ties the line to the top tier and to progression.</small></button>
-      <button class="prop" type="button" aria-pressed="false"><b>Every step counts</b><small>Speaks to miles earned for early steps.</small></button>
-      <button class="prop" type="button" aria-pressed="false"><b>Your gateway to AI</b><small>States RACE's role in the partner's business.</small></button>
+      <button class="prop" type="button" aria-pressed="true"><b>Build Better with AI</b></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Become an AI Master</b></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Every step counts</b></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Your gateway to AI</b></button>
     </div>
     <p class="expansion mt2" id="propOut" aria-live="polite">RACE · <span class="sw">Build Better with AI</span></p>
+    <p class="src">Candidates to test.</p>
   </div>
 </section>
 
-<!-- 18. DIGITAL TO PHYSICAL -->
+<!-- WEB TO COE -->
 <section class="sec" id="physical" data-tone="race" data-label="Web to COE">
   <div class="wrap d2p">
     <div>
       <div class="eyebrow"><span class="n">11</span> Digital to physical</div>
       <h2>Start online. <em>Continue in the room.</em></h2>
-      <p class="lede">RACE moves beyond a web page. The work a partner does online is recorded, and is waiting when they walk into the COE.</p>
-      <div class="flow3">
-        <div class="fl"><div class="k">ONLINE</div><b>Explore</b><p>Industry, readiness score, problem</p></div>
-        <div class="fl"><div class="k">ONLINE</div><b>Blueprint</b><p>Stack built and saved for the customer</p></div>
-        <div class="fl"><div class="k">PHASE 1</div><b>Access code</b><p>A code opens the saved blueprint at the centre</p></div>
-        <div class="fl"><div class="k">PHASE 2</div><b>Open access</b><p>Journey opens more widely, with no code needed</p></div>
+      <div class="pathline mt2">
+        <div><b>Explore</b><small>online</small></div>
+        <div><b>Blueprint</b><small>online</small></div>
+        <div><b>Code</b><small>phase 1</small></div>
+        <div><b>Open access</b><small>phase 2</small></div>
       </div>
-      <p class="note mt">The visit continues the online journey. Each COE visit also earns miles.</p>
     </div>
     <div class="stage">
       <div class="pass" data-tilt>
@@ -891,114 +942,73 @@ footer a{color:var(--mut)}
   </div>
 </section>
 
-<!-- 19. DATA TRUST -->
+<!-- DATA TRUST -->
 <section class="sec" id="trust" data-tone="race" data-label="Data trust">
   <div class="wrap consent">
     <div>
-      <div class="eyebrow"><span class="n">12</span> Partner data confidence <span class="chip prop">Proposed requirement</span></div>
-      <h2>"Will my customer's details <em>reach another partner</em>?"</h2>
-      <p class="lede">A partner enters a customer's requirements to generate a blueprint. Then they worry about what Redington does with them. We answer that concern inside the experience, at account creation.</p>
-      <ul class="clean mt">
-        <li>State what data is collected, and why</li>
-        <li>Commit that a partner's customer details are never shared with another partner</li>
-        <li>Ask for an NDA acknowledgement before the first blueprint</li>
-      </ul>
-      <p class="src">Not yet in place: the terms, the NDA and the technical controls behind them still need to be confirmed and built.</p>
+      <div class="eyebrow"><span class="n">12</span> Data confidence <span class="chip prop">Proposed</span></div>
+      <h2>"Will my customer's data <em>reach another partner</em>?"</h2>
+      <div class="shields mt2">
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 9 V20 C34 28 28 34 20 37 C12 34 6 28 6 20 V9 Z" fill="none" stroke="#8B5CF6" stroke-width="2.5"/><path d="M14 20 l4 4 l8 -9" fill="none" stroke="#22C77A" stroke-width="2.5"/></svg>What we collect, stated</div>
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#8B5CF6" stroke-width="2.5"/><path d="M10 30 L30 10" stroke="#ff8f8f" stroke-width="2.5"/></svg>Never shared with another partner</div>
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="28" rx="3" fill="none" stroke="#8B5CF6" stroke-width="2.5"/><path d="M14 14 H26 M14 20 H26 M14 26 H21" stroke="#A3A9D6" stroke-width="2"/></svg>NDA at sign-up</div>
+      </div>
+      <p class="src">Not yet implemented.</p>
     </div>
     <div class="stage">
       <form class="phone" id="consentForm" data-tilt>
         <div class="steps6" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
         <div class="q">QUESTION 6 / 6 · PERMISSIONS</div>
         <h3>Your data, your customers</h3>
-        <label class="cbox"><input type="checkbox" id="c1"> I understand RACE stores my profile and the customer requirements I save, to build blueprints and book COE visits.</label>
-        <label class="cbox"><input type="checkbox" id="c2"> Redington keeps my customers' details confidential and does not share them with any other partner.</label>
-        <label class="cbox"><input type="checkbox" id="c3"> I accept the RACE non-disclosure agreement.</label>
+        <label class="cbox"><input type="checkbox" id="c1"> RACE stores my profile and saved requirements.</label>
+        <label class="cbox"><input type="checkbox" id="c2"> My customers' details are never shared with another partner.</label>
+        <label class="cbox"><input type="checkbox" id="c3"> I accept the RACE NDA.</label>
         <button class="go" type="submit" id="goBtn" disabled>Create my RACE access</button>
-        <p class="lab" style="font-size:12px;margin-top:8px" id="consentMsg">Mock-up. Tick all three to continue (+100 miles).</p>
+        <p class="lab" style="font-size:12px;margin-top:8px" id="consentMsg">Mock-up. Tick all three (+100 miles).</p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- 20-22. VENDOR -->
+<!-- VENDORS -->
 <section class="sec" id="vendors" data-tone="race" data-label="Vendors">
   <div class="wrap">
     <div class="eyebrow"><span class="n">13</span> Monetisation</div>
     <h2>Vendor environments, <em>funded every year</em></h2>
-    <p class="lede">Dedicated vendor environments exist already. The next step is a model where an OEM invests in its RACE environment annually, with resources, use cases, features, testimonials and a link to the physical COE.</p>
     <div class="venv mt">
-      <div class="vcard rise"><div class="vn">Oracle</div><div class="vw">Built · supported a contract pitch</div><p class="lab mt">The reference to share with new vendors.</p></div>
-      <div class="vcard rise"><div class="vn">AWS</div><div class="vw">Built · linked to the Bengaluru COE</div><p class="lab mt">Tied to AWS's investment in the India centre.</p></div>
-      <div class="vcard rise"><div class="vn">Cisco</div><div class="vw">Built</div><p class="lab mt">Third environment in production.</p></div>
+      <div class="vcard rise"><div class="mono3">O</div><div class="vn">Oracle</div><div class="vw">Contract pitch</div></div>
+      <div class="vcard rise"><div class="mono3">A</div><div class="vn">AWS</div><div class="vw">Bengaluru COE</div></div>
+      <div class="vcard rise"><div class="mono3">C</div><div class="vn">Cisco</div><div class="vw">Built</div></div>
     </div>
-
-    <h3 class="mt2">Sell a programme, not a page <span class="chip ill">Indicative · not final prices</span></h3>
-    <div class="price mt">
-      <div class="pc rise"><div class="lab mono">ENVIRONMENT</div><div class="amt">US$60K</div><div class="per">a year</div><ul class="clean mt"><li>Dedicated vendor zone and stack builder</li><li>Resources, use cases, testimonials</li><li>Workspace reporting</li></ul></div>
-      <div class="pc rise"><div class="lab mono">ENVIRONMENT + ACTIVATION</div><div class="amt">US$80K</div><div class="per">a year</div><ul class="clean mt"><li>Everything in Environment</li><li>Scheduled partner events and training</li><li>COE sessions</li></ul></div>
-      <div class="pc hi rise"><div class="lab mono">FULL PROGRAMME</div><div class="amt">US$100K</div><div class="per">a year</div><ul class="clean mt"><li>Events and partner recruitment</li><li>Technical training and demand generation</li><li>Vendor showcase at the COE</li><li>Reported: leads, recruits, people trained</li></ul></div>
-    </div>
-    <p class="src">US$60,000, US$80,000 and US$100,000 were discussed as options to explore. The earlier EGLT draft used US$30,000, US$90,000 and US$250,000; the two need to be reconciled.</p>
-
-    <div class="calc mt2 panel">
+    <div class="grid g2 mt2" style="align-items:end">
       <div>
-        <h3>How vendor programmes justify the investment <span class="chip ill">Hypothetical</span></h3>
-        <p class="lab">The training-room model: vendor-supported sessions pay for the room. The same thinking applies to RACE and the AI COEs.</p>
-        <div class="field"><label for="ses">Vendor-supported sessions a month <output id="sesO">30</output></label><input type="range" id="ses" min="5" max="60" value="30"></div>
+        <h3>A programme, not a page <span class="chip ill">Indicative</span></h3>
+        <div class="towers mt" aria-label="Indicative annual options: 60, 80 and 100 thousand US dollars">
+          <div class="tw1"><div class="tv">US$60K</div><div class="tb" style="height:120px"></div><small>Environment</small></div>
+          <div class="tw1"><div class="tv">US$80K</div><div class="tb" style="height:160px"></div><small>+ Activation</small></div>
+          <div class="tw1 hi"><div class="tv">US$100K</div><div class="tb" style="height:200px"></div><small>Full programme</small></div>
+        </div>
+        <p class="src">Not final. Earlier draft: US$30K / 90K / 250K, to reconcile.</p>
+      </div>
+      <div class="panel">
+        <h3>Training-room logic <span class="chip ill">Hypothetical</span></h3>
+        <div class="field"><label for="ses">Sessions a month <output id="sesO">30</output></label><input type="range" id="ses" min="5" max="60" value="30"></div>
         <div class="field"><label for="fee">Fee per session <output id="feeO">US$2,000</output></label><input type="range" id="fee" min="500" max="5000" step="250" value="2000"></div>
         <div class="field"><label for="cost">Supplier cost <output id="costO">50%</output></label><input type="range" id="cost" min="20" max="80" step="5" value="50"></div>
-      </div>
-      <div class="bars3" id="calcOut"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 23. MICROSOFT -->
-<section class="sec" id="microsoft" data-tone="race" data-label="Microsoft">
-  <div class="wrap">
-    <div class="eyebrow"><span class="n">14</span> Next opportunity <span class="chip prop">Funding not committed</span></div>
-    <h2>A Microsoft experience on <em>RACE and AI Exchange</em></h2>
-    <p class="lede">Microsoft Asia has discussed a dedicated Microsoft experience. Their contact can make a case for funding once we bring a blueprint and agree what we build together.</p>
-    <div class="who mt">
-      <div class="person rise"><div class="av" style="background:var(--orange);color:#1a0f05">N</div><h3>Nehal</h3><div class="role">Drives the engagement</div></div>
-      <div class="person rise"><div class="av" style="background:#2b6cff">S</div><h3>Shweta</h3><div class="role">Microsoft Asia</div></div>
-      <div class="person rise"><div class="av" style="background:var(--violet)">J</div><h3>Juned</h3><div class="role">For RACE</div></div>
-      <div class="person rise"><div class="av" style="background:var(--em);color:#04140c">S</div><h3>Supriya</h3><div class="role">For AI Exchange</div></div>
-    </div>
-    <div class="grid g2 mt">
-      <div class="panel">
-        <h3>What the meeting must define</h3>
-        <ul class="clean mt">
-          <li>A Microsoft storefront on AI Exchange</li>
-          <li>A dedicated Microsoft environment within RACE</li>
-          <li>A plan to supply and refresh content regularly</li>
-          <li>A blueprint that supports Microsoft's funding case</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>What a programme could include</h3>
-        <ul class="clean mt">
-          <li>Scheduled events and partner recruitment</li>
-          <li>Technical training and demand generation</li>
-          <li>Microsoft offerings showcased, with Microsoft use cases</li>
-          <li>Around US$100,000 a year, as an illustration</li>
-        </ul>
-        <p class="note mt">Share the Oracle environment as the reference.</p>
+        <div class="bars3 mt" id="calcOut"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 24. NAMING -->
+<!-- NAMING -->
 <section class="sec" id="naming" data-tone="race" data-label="Naming">
   <div class="wrap namebox">
     <div>
-      <div class="eyebrow"><span class="n">15</span> The name</div>
+      <div class="eyebrow"><span class="n">14</span> The name</div>
       <h2>RACE stays. <em>The C is open.</em></h2>
-      <p class="lede">One suggestion was to change "Centre of Excellence" to "Core of Excellence". The wording can be considered; the RACE name remains.</p>
       <p class="expansion" id="exp">Redington AI <span class="sw" id="expC">Centre</span> of Excellence</p>
       <button class="btn mt" type="button" id="flipBtn">Show "Core"</button>
-      <p class="src">No final decision recorded.</p>
     </div>
     <div class="letters" id="letters" aria-hidden="true">
       <div class="lt"><div class="in"><div class="fa">R<small>Redington</small></div><div class="fb">R</div></div></div>
@@ -1014,172 +1024,157 @@ footer a{color:var(--mut)}
   <div class="wrap">
     <div class="num" aria-hidden="true" style="-webkit-text-stroke-color:rgba(34,199,122,.4)">II</div>
     <h2><em>Digital Native Technologies</em></h2>
-    <p class="lede">Software companies born in the cloud and in AI, sold by subscription or consumption, taken to market digitally. How Redington moves from carrying ISVs to scaling an ecosystem.</p>
+    <p class="lede">Born in cloud and AI. Sold by subscription. Taken to market digitally.</p>
   </div>
 </section>
 
-<!-- 25. EVOLUTION -->
+<!-- EVOLUTION -->
 <section class="sec dntc" id="evolution" data-tone="dnt" data-label="ISV to DNT">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">16</span> History</div>
-    <h2>From the ISV motion to <em>DNT</em></h2>
-    <p class="lede">The earlier ISV motion ran before its two real bottlenecks were understood. The DNT approach solves those first, and sits inside Redington's orchestration strategy from day one.</p>
-    <div class="evo mt">
-      <div class="panel rise"><div class="yr">Then</div><h3>ISV motion</h3><p class="mt">Licence and renewal, tiered resale, Redington as distributor of record. Every company went through the same process.</p></div>
-      <div class="panel rise"><div class="yr">Lesson 1</div><h3>Onboarding</h3><p class="mt">A US$100M vendor and a startup with no revenue faced the same process.</p></div>
-      <div class="panel rise"><div class="yr">Lesson 2</div><h3>After onboarding</h3><p class="mt">No end-customer touch, partners busy with larger deals, no shared roadmap.</p></div>
-      <div class="panel rise" style="border-color:rgba(34,199,122,.5)"><div class="yr">Now</div><h3>DNT</h3><p class="mt">Subscription and consumption. Marketplace, partner and direct routes. Redington as orchestrator, run as a business unit.</p></div>
-    </div>
+    <div class="eyebrow"><span class="n">15</span> History</div>
+    <h2>From ISV motion to <em>DNT</em></h2>
+    <svg class="evosvg mt" viewBox="0 0 1000 200" role="img" aria-label="ISV motion hit two bottlenecks, onboarding and after onboarding; DNT solves both">
+      <defs><linearGradient id="ev" x1="0" x2="1"><stop offset="0" stop-color="#6F76A8"/><stop offset=".6" stop-color="#18B7A8"/><stop offset="1" stop-color="#22C77A"/></linearGradient></defs>
+      <path d="M90 100 H910" stroke="url(#ev)" stroke-width="6" stroke-linecap="round"/>
+      <g font-family="Sora,sans-serif" font-weight="700" text-anchor="middle">
+        <circle cx="110" cy="100" r="62" fill="#1a1d3c" stroke="#6F76A8" stroke-width="2"/><text x="110" y="96" font-size="18" fill="#EEF0FF">ISV</text><text x="110" y="118" font-size="12" fill="#A3A9D6">licence · resale</text>
+        <rect x="320" y="58" width="150" height="84" rx="14" fill="#3a1520" stroke="#ff8f8f" stroke-width="2"/><text x="395" y="96" font-size="15" fill="#ffb3b3">Bottleneck 1</text><text x="395" y="118" font-size="12" fill="#ffd1d1">onboarding</text>
+        <rect x="530" y="58" width="150" height="84" rx="14" fill="#3a1520" stroke="#ff8f8f" stroke-width="2"/><text x="605" y="96" font-size="15" fill="#ffb3b3">Bottleneck 2</text><text x="605" y="118" font-size="12" fill="#ffd1d1">after onboarding</text>
+        <circle cx="890" cy="100" r="70" fill="#0f3d2a" stroke="#22C77A" stroke-width="3"/><text x="890" y="96" font-size="22" fill="#EEF0FF">DNT</text><text x="890" y="118" font-size="12" fill="#8CF0BD">orchestrator</text>
+      </g>
+    </svg>
     <div class="grid g3 mt">
-      <div class="panel"><div class="big">70</div><p class="lab">ISVs nurtured to September 2026</p></div>
-      <div class="panel"><div class="big">77</div><p class="lab">DNTs on the CloudQuarks marketplace today</p></div>
-      <div class="panel"><div class="big">90 days</div><p class="lab">Target from signature to first revenue; GoComet is the first on the clock</p></div>
+      <div class="panel"><div class="big">70</div><p class="lab">ISVs nurtured to Sep 2026</p></div>
+      <div class="panel"><div class="big">77</div><p class="lab">DNTs on CloudQuarks today</p></div>
+      <div class="panel"><div class="big">90 days</div><p class="lab">signature to first revenue</p></div>
     </div>
-    <p class="src">77 from cloudquarks.com/marketplace, 30 November 2026. The earlier deck counted 25 "scale" DNTs, excluding global vendors; the two definitions need one funnel.</p>
   </div>
 </section>
 
-<!-- 26. MARKET -->
+<!-- MARKET -->
 <section class="sec dntc" id="market" data-tone="dnt" data-label="Market">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">17</span> Market and competition</div>
-    <h2>Software buying is moving to <em>marketplaces</em></h2>
-    <div class="grid g3 mt">
-      <div class="panel rise"><div class="big">US$85B</div><p class="lab">Enterprise software through hyperscaler marketplaces by 2028, from US$16B in 2023: about 40% a year</p></div>
-      <div class="panel rise"><div class="big">&gt;50%</div><p class="lab">Share of hyperscaler marketplace sales through the channel by 2027</p></div>
-      <div class="panel rise"><div class="big">14.9%</div><p class="lab">DNT gross margin in the business plan, against 6% for SSG</p></div>
+    <div class="eyebrow"><span class="n">16</span> Market</div>
+    <h2>Software buying moves to <em>marketplaces</em></h2>
+    <div class="grid g2 mt" style="align-items:center">
+      <svg class="growth" viewBox="0 0 420 260" role="img" aria-label="Marketplace software sales grow from 16 billion US dollars in 2023 to 85 billion in 2028">
+        <g font-family="JetBrains Mono,monospace" font-size="12" fill="#A3A9D6" text-anchor="middle"><text x="90" y="250">2023</text><text x="330" y="250">2028</text></g>
+        <rect x="55" y="190" width="70" height="40" rx="8" fill="#18B7A8" opacity=".6"/>
+        <rect x="295" y="18" width="70" height="212" rx="8" fill="url(#gg)"/>
+        <defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2B544"/><stop offset="1" stop-color="#22C77A"/></linearGradient></defs>
+        <path d="M125 200 C200 180 240 80 295 40" fill="none" stroke="#F2B544" stroke-width="2" stroke-dasharray="5 5"/>
+        <g font-family="Sora,sans-serif" font-weight="800" text-anchor="middle" fill="#EEF0FF"><text x="90" y="180" font-size="18">US$16B</text><text x="210" y="110" font-size="16" fill="#F2B544">~40%/yr</text></g>
+        <text x="330" y="60" font-family="Sora,sans-serif" font-weight="800" font-size="18" text-anchor="middle" fill="#06071A">US$85B</text>
+      </svg>
+      <div>
+        <div class="grid g2">
+          <div class="panel"><div class="big">&gt;50%</div><p class="lab">through the channel by 2027</p></div>
+          <div class="panel"><div class="big">14.9%</div><p class="lab">DNT gross margin vs 6% SSG</p></div>
+        </div>
+        <div class="balance mt">
+          <div class="up"><b>▲ Tailwinds</b><span>Marketplace buying</span><span>AI-native wave</span><span>Government funding</span><span>3,000+ resellers</span></div>
+          <div class="dn"><b>▼ Headwinds</b><span>Needs volume</span><span>Partner attention</span><span>Startup risk</span><span>No partner map yet</span></div>
+        </div>
+      </div>
     </div>
-    <div class="tw mt">
-      <div class="panel"><h3><span class="up">▲</span> What supports the opportunity</h3><ul class="clean mt"><li>Buyers moving to marketplaces and consumption</li><li>Wave of AI-native software companies needing new markets</li><li>Governments funding their own tech companies to go abroad</li><li>Redington entities, credit and 3,000+ resellers already in place</li></ul></div>
-      <div class="panel"><h3><span class="dn">▼</span> What could hold it back</h3><ul class="clean mt"><li>Listing revenue needs volume</li><li>Partners focus on larger opportunities</li><li>Startup credit and compliance risk across markets</li><li>We cannot yet match a DNT to the right partners</li></ul></div>
+    <div class="peers mt">
+      <span class="pk">Peers to study</span><span>Hyperscaler marketplaces</span><span>TD SYNNEX StreamOne</span><span>Ingram Micro Xvantage</span><span>Pax8</span><span>AppDirect</span><span>Mindware</span><span class="chip req">Study to complete</span>
     </div>
-    <div class="tbl mt">
-      <table>
-        <thead><tr><th>Peer ecosystem</th><th>Type</th><th>Where to compare</th></tr></thead>
-        <tbody>
-          <tr><td>AWS, Microsoft and Google Cloud marketplaces</td><td>Hyperscaler</td><td>Co-sell programmes, private offers, channel resale</td></tr>
-          <tr><td>TD SYNNEX StreamOne</td><td>Global distributor</td><td>ISV onboarding, AI Skills Marketplace</td></tr>
-          <tr><td>Ingram Micro Xvantage</td><td>Global distributor</td><td>Platform-led onboarding and partner reach</td></tr>
-          <tr><td>Pax8, AppDirect</td><td>Cloud marketplace</td><td>SaaS listing, MSP reach, billing</td></tr>
-          <tr><td>Mindware and other regional players</td><td>Regional distributor</td><td>Middle East and Africa partner coverage</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="req mt">Content required <span>Market study of peers and regional competitors: their programmes, ecosystems and the markets each covers. This table is a starting list, not findings.</span></div>
-    <p class="src">Source: Canalys, Now and next for hyperscaler marketplaces, August 2024; Redington DNT Business Plan.</p>
+    <p class="src">Canalys, August 2024; Redington DNT Business Plan.</p>
   </div>
 </section>
 
-<!-- 27. ACCELERATOR -->
+<!-- ACCELERATOR -->
 <section class="sec dntc" id="accelerator" data-tone="dnt" data-label="Accelerator">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">18</span> Redington as accelerator</div>
+    <div class="eyebrow"><span class="n">17</span> Redington as accelerator</div>
     <h2>The scale partner, <em>not another incubator</em></h2>
     <div class="imgband mt rise">
       <img src="img/ecosystem.jpg" alt="Concept: a central hub connected by light bridges to many software company islands of different sizes" loading="lazy">
       <div class="cap">
-        <div><h3>For AI-native companies</h3><p class="lab">One agreement and one listing reach many markets. Local billing, credit and collections are handled. Channel and marketing run as services. A place in RACE stacks and at the COEs.</p></div>
-        <div><h3>For venture capital</h3><p class="lab">Portfolio companies earn revenue in new markets without opening entities. Expansion is less risky. Demand data shows where each company sells.</p></div>
+        <div><h3>For startups</h3><div class="pins"><span>One agreement, many markets</span><span>Local billing and credit</span><span>Channel as a service</span></div></div>
+        <div><h3>For VCs</h3><div class="pins"><span>Revenue without new entities</span><span>Lower expansion risk</span><span>Demand data</span></div></div>
       </div>
     </div>
-    <div class="grid g4 mt">
-      <div class="panel"><h3>Microsoft AI Accelerate</h3><p class="lab">With BLOCK71 and NUS. Up to 150 AI startups in three years.</p></div>
-      <div class="panel"><h3>HP Garage 2.0</h3><p class="lab">Hosted on HP's Singapore campus, partners in 21 countries.</p></div>
-      <div class="panel"><h3>HPE InnovateNext</h3><p class="lab">About 12 startups co-selected with the agency.</p></div>
-      <div class="panel"><h3>NVIDIA, Google AI First</h3><p class="lab">Vendor plus operator, equity-free.</p></div>
-    </div>
-    <p class="note mt">Where Redington goes further: those programmes open a network. Redington adds a route that transacts, with local contracting and billing, a marketplace listing, partner credit and renewals in each market.</p>
+    <div class="peers mt"><span class="pk">Precedents</span><span>Microsoft AI Accelerate</span><span>HP Garage 2.0</span><span>HPE InnovateNext</span><span>NVIDIA · Google AI First</span></div>
+    <p class="note mt">They open a network. Redington adds a route that <b>transacts</b>.</p>
   </div>
 </section>
 
-<!-- 28. ONBOARDING -->
+<!-- ONBOARDING -->
 <section class="sec dntc" id="onboarding" data-tone="dnt" data-label="Self-Launch">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">19</span> Bottleneck 1: onboarding</div>
-    <h2>One process for a giant and a startup <em>kept startups out</em></h2>
+    <div class="eyebrow"><span class="n">18</span> Bottleneck 1: onboarding</div>
+    <h2>Same gate for a giant and a startup. <em>Now digital.</em></h2>
     <div class="gate mt">
       <div class="panel">
         <div class="funnel" aria-label="A US$100 million vendor and a startup with no revenue facing the same legacy onboarding wall">
           <div class="co big1">US$100M vendor</div>
           <div class="co sm1">Startup, US$0</div>
-          <div class="wall">SAME LEGACY PROCESS<br>for every provider</div>
+          <div class="wall">SAME LEGACY PROCESS</div>
         </div>
-        <ul class="clean">
-          <li>Built processes and platforms to simplify onboarding</li>
-          <li>AI made those platforms faster to build and launch</li>
-          <li>Less friction lets far more DNTs into the ecosystem</li>
-        </ul>
       </div>
       <div class="stage">
         <div class="browser" data-tilt style="transform:rotateY(14deg) rotateX(5deg)">
           <div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com/workspaces</span></div>
-          <img src="img/shot_dnt_register.jpg" alt="DNT onboarding portal: put your software in front of Redington's partners, sign NDA and distribution agreement in the portal, list on CloudQuarks" loading="lazy">
+          <img src="img/shot_dnt_register.jpg" alt="DNT onboarding portal: sign NDA and distribution agreement in the portal, list on CloudQuarks" loading="lazy">
         </div>
       </div>
     </div>
-    <div class="grid g4 mt">
-      <div class="panel"><div class="lab mono">01</div><h3>Register</h3><p class="lab">The DNT registers its organisation online</p></div>
-      <div class="panel"><div class="lab mono">02</div><h3>Sign</h3><p class="lab">NDA and distribution agreement, in the portal</p></div>
-      <div class="panel"><div class="lab mono">03</div><h3>Vet</h3><p class="lab">Technical and commercial review, 5 to 7 business days</p></div>
-      <div class="panel"><div class="lab mono">04</div><h3>List</h3><p class="lab">Live on CloudQuarks, about two weeks from application</p></div>
+    <div class="pathline mt2">
+      <div><b>Register</b><small>online</small></div>
+      <div><b>Sign</b><small>NDA + agreement</small></div>
+      <div><b>Vet</b><small>5–7 days</small></div>
+      <div><b>Live</b><small>~2 weeks</small></div>
     </div>
-    <p class="src">Steps and timings as published on the DNT onboarding portal and cloudquarks.com/for-isvs, 30 November 2026.</p>
   </div>
 </section>
 
-<!-- 29. SELF-SCALE -->
+<!-- SELF-SCALE -->
 <section class="sec dntc" id="selfscale" data-tone="dnt" data-label="Self-Scale">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">20</span> Bottleneck 2: after onboarding</div>
-    <h2>Open Redington's channel to the DNT, <em>as a paid service</em></h2>
-    <p class="lede">Once listed, a DNT can use Redington's core channel capabilities to scale. We open access to the channel; the services come at a fee, which creates a marketplace revenue line.</p>
+    <div class="eyebrow"><span class="n">19</span> Bottleneck 2: after onboarding</div>
+    <h2>Redington's channel, <em>as a paid service</em></h2>
     <div class="lane4 mt">
-      <div class="l4"><div class="k">01</div><h3>Identify</h3><p class="lab">The right resellers for each solution, from Redington's channel data</p></div>
-      <div class="l4"><div class="k">02</div><h3>Recruit</h3><p class="lab">Two to three partners per region</p></div>
-      <div class="l4"><div class="k">03</div><h3>Engage</h3><p class="lab">Packaged programmes, training and joint marketing</p></div>
-      <div class="l4"><div class="k">04</div><h3>Manage</h3><p class="lab">From onboarding to revenue, with deal registration</p></div>
+      <div class="l4"><div class="k">01</div><h3>Identify</h3><p class="lab">right resellers</p></div>
+      <div class="l4"><div class="k">02</div><h3>Recruit</h3><p class="lab">2–3 per region</p></div>
+      <div class="l4"><div class="k">03</div><h3>Engage</h3><p class="lab">packaged programmes</p></div>
+      <div class="l4"><div class="k">04</div><h3>Manage</h3><p class="lab">onboarding to revenue</p></div>
     </div>
-    <p class="src">The transcript's exact label for this component is unclear; earlier material calls it Self-Scale and Channel as a Service.</p>
   </div>
 </section>
 
-<!-- 30. CATEGORIES -->
+<!-- CATEGORIES -->
 <section class="sec dntc" id="categories" data-tone="dnt" data-label="Categories">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">21</span> Categorisation</div>
-    <h2>Volume for the ecosystem, <em>must-haves for Redington</em></h2>
-    <p class="lede">DNTs are sorted two ways: horizontal or vertical solution, and strategic importance.</p>
+    <div class="eyebrow"><span class="n">20</span> Categorisation</div>
+    <h2>Volume, plus <em>must-haves</em></h2>
     <div class="tbl mt" style="padding:14px;border:0;background:none">
       <div class="mx">
-        <div></div><div class="h">Horizontal · every industry</div><div class="h">Vertical · one industry, deep</div>
-        <div class="rl">Good to have<small>Smaller startups, the volume base</small></div>
-        <div class="c g">Cybersecurity, data, DevOps, integration and AI agents in volume. Listing only.</div>
-        <div class="c g">Industry startups listed for discovery. Listing only.</div>
-        <div class="rl">Better to have<small>Mid-tier companies</small></div>
-        <div class="c b">Listing plus channel services as they grow.</div>
-        <div class="c b">Listing plus services, sold into their industry.</div>
-        <div class="rl">Must-have<small>Strategically important</small></div>
-        <div class="c m">Full go-to-market with commitments on both sides.</div>
-        <div class="c m">Full go-to-market, sold direct by Redington.<br><span class="tag">GoComet · logistics</span></div>
+        <div></div><div class="h">Horizontal</div><div class="h">Vertical</div>
+        <div class="rl">Good to have<small>volume</small></div>
+        <div class="c g">Listing</div><div class="c g">Listing</div>
+        <div class="rl">Better to have<small>mid-tier</small></div>
+        <div class="c b">Listing + services</div><div class="c b">Listing + services</div>
+        <div class="rl">Must-have<small>strategic</small></div>
+        <div class="c m">Full go-to-market</div><div class="c m">Full go-to-market<br><span class="tag">GoComet</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 31. REVENUE -->
+<!-- REVENUE -->
 <section class="sec dntc" id="revenue" data-tone="dnt" data-label="Revenue">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">22</span> Revenue model</div>
-    <h2>Listing fees and channel services <em>only work at volume</em></h2>
-    <p class="lede">Marketplace listing fees can become a new revenue stream, and channel services a second. Building that revenue and driving adoption will be hard; the right partners and programmes have to be in place.</p>
+    <div class="eyebrow"><span class="n">21</span> Revenue model</div>
+    <h2>Fees work <em>only at volume</em></h2>
     <div class="calc panel mt">
       <div>
-        <h3>Volume sensitivity <span class="chip ill">Illustrative · no final fee structure</span></h3>
+        <h3>Move the sliders <span class="chip ill">Illustrative</span></h3>
         <div class="field"><label for="nd">DNTs listed <output id="ndO">77</output></label><input type="range" id="nd" min="10" max="250" step="1" value="77"></div>
         <div class="field"><label for="lf">Listing fee a month <output id="lfO">US$1,000</output></label><input type="range" id="lf" min="0" max="2000" step="100" value="1000"></div>
-        <div class="field"><label for="cs">Share also buying channel services <output id="csO">20%</output></label><input type="range" id="cs" min="0" max="100" step="5" value="20"></div>
+        <div class="field"><label for="cs">Buying channel services <output id="csO">20%</output></label><input type="range" id="cs" min="0" max="100" step="5" value="20"></div>
         <div class="field"><label for="cf">Channel services a month <output id="cfO">US$2,000</output></label><input type="range" id="cf" min="0" max="5000" step="250" value="2000"></div>
-        <p class="src">Default rates are the business plan's working figures (listing US$1,000 and Channel as a Service US$2,000 a month), not decisions.</p>
       </div>
       <div>
         <div class="lab mono" style="text-transform:uppercase;letter-spacing:.1em">Annual platform revenue</div>
@@ -1187,38 +1182,38 @@ footer a{color:var(--mut)}
         <div class="bars3 mt" id="revBars"></div>
       </div>
     </div>
+    <p class="src">No final fee structure. Defaults are business-plan working rates.</p>
   </div>
 </section>
 
-<!-- 32. TWO-WAY -->
+<!-- TWO-WAY -->
 <section class="sec dntc" id="twoway" data-tone="dnt" data-label="Two-way">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">23</span> Two-way expansion</div>
-    <h2>Local to global, <em>and global to local</em></h2>
+    <div class="eyebrow"><span class="n">22</span> Two-way expansion</div>
+    <h2>Local to global, <em>global to local</em></h2>
     <div class="imgband mt rise">
       <img src="img/globe.jpg" alt="Concept: globe with light arcs travelling both ways between India, the Middle East, Africa and South East Asia" loading="lazy">
       <div class="cap">
-        <div><h3>Local → regional → global</h3><p class="lab">A DNT built in India, Singapore, Korea or Indonesia signs one agreement, lists once, and reaches the Middle East, Africa, Turkey, South Asia and South East Asia.</p></div>
-        <div><h3>Global → regional → local</h3><p class="lab">Global ISVs enter each region through Redington's entities, with local contracting, billing, collections and partners.</p></div>
+        <div><h3>Local → global</h3><div class="pins"><span>India · Singapore · Korea · Indonesia</span><span>→ MEA · Turkey · SA · SEA</span></div></div>
+        <div><h3>Global → local</h3><div class="pins"><span>Global ISVs</span><span>→ Redington entities, partners, billing</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 33. 200 DNTs -->
+<!-- 200 DNTs -->
 <section class="sec dntc" id="target" data-tone="dnt" data-label="200 DNTs">
   <div class="wrap target">
     <div>
-      <div class="eyebrow"><span class="n">24</span> The target</div>
+      <div class="eyebrow"><span class="n">23</span> The target</div>
       <h2>Build to <em>200 DNTs</em></h2>
-      <p class="lede">Platforms, processes and real volume have to come together. With that foundation, Redington can approach governments and other bodies about grants and technology programmes.</p>
       <div class="path4 mt">
-        <div class="p4"><i>1</i><div><h3>Platforms</h3><p class="lab">Onboarding portal and CloudQuarks marketplace</p></div><span class="chip live">Live</span></div>
-        <div class="p4"><i>2</i><div><h3>Processes</h3><p class="lab">Digital agreements, vetting, listing</p></div><span class="chip live">Live</span></div>
-        <div class="p4"><i>3</i><div><h3>Volume</h3><p class="lab">77 listed today; 200 is the stated target</p></div><span class="chip prop">In progress</span></div>
-        <div class="p4"><i>4</i><div><h3>Governments and grants</h3><p class="lab">Singapore first, through Project REDLION</p></div><span class="chip prop">To explore</span></div>
+        <div class="p4"><i>1</i><h3>Platforms</h3><span class="chip live">Live</span></div>
+        <div class="p4"><i>2</i><h3>Processes</h3><span class="chip live">Live</span></div>
+        <div class="p4"><i>3</i><h3>Volume</h3><span class="chip prop">77 → 200</span></div>
+        <div class="p4"><i>4</i><h3>Grants</h3><span class="chip prop">To explore</span></div>
       </div>
-      <p class="src">No deadline set for 200. Grant eligibility and funding are not confirmed.</p>
+      <p class="src">No deadline set. Grants not confirmed.</p>
     </div>
     <div class="ring">
       <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -1231,81 +1226,62 @@ footer a{color:var(--mut)}
   </div>
 </section>
 
-<!-- 34. TRACKER -->
+<!-- TRACKER -->
 <section class="sec dntc" id="tracker" data-tone="dnt" data-label="Partner map">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">25</span> Tracker and partner mapping</div>
-    <h2>"Give us five partners who can <em>sell GoComet</em>"</h2>
-    <p class="lede">Today we cannot answer that well. The information about our partner base is not available in a usable form. To make the DNT programme work, we need to know our partners well enough to match each DNT to the right ones.</p>
+    <div class="eyebrow"><span class="n">24</span> Tracker and partner map</div>
+    <h2>"Five partners who can <em>sell GoComet</em>?"</h2>
     <div class="mapq mt">
       <div class="query">
-        <div class="lab mono" style="text-transform:uppercase;letter-spacing:.1em">Request from a DNT</div>
-        <div class="qq">Five partners able to sell logistics SaaS in our launch markets</div>
-        <div class="nodes" aria-label="Five partner slots, not yet filled">
-          <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
-        </div>
-        <p class="lab mt">Answer today: no usable data. Needed: a partner map.</p>
+        <div class="lab mono" style="text-transform:uppercase;letter-spacing:.1em">Today's answer</div>
+        <div class="nodes" aria-label="Five partner slots, not yet filled"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+        <p class="lab mt">No usable partner data yet.</p>
       </div>
       <div>
-        <h3>What the partner map needs to hold</h3>
-        <div class="fields mt">
-          <div><b>Industries</b>Verticals each partner serves</div>
-          <div><b>Markets</b>Countries and regions covered</div>
-          <div><b>Capabilities</b>Certifications and practices</div>
-          <div><b>Customers</b>Segments and size of accounts</div>
-          <div><b>History</b>Deals by category and DNT</div>
-          <div><b>Capacity</b>Interest in new DNTs now</div>
+        <div class="fields">
+          <div><b>Industries</b></div><div><b>Markets</b></div><div><b>Capabilities</b></div>
+          <div><b>Customers</b></div><div><b>Deal history</b></div><div><b>Capacity</b></div>
         </div>
+        <p class="lab mt">What the partner map must hold.</p>
       </div>
     </div>
-    <div class="panel mt trkp">
-      <div>
-        <div class="eyebrow" style="margin-bottom:10px"><span class="chip live">● Live</span> ISV Tracker · CloudQuarks</div>
-        <h3 style="font-size:24px">The pipeline is already tracked, and Telegram keeps it current</h3>
-        <p class="mt" style="margin-top:10px">Mention an ISV in the team's Telegram chat and the bot captures it into the tracker automatically. No forms. The next step is to add partner-map data to the same tracker, so a DNT's request for partners is answered from one place.</p>
-        <p class="lab" style="margin-top:10px">Sign in with a work email and the team password, or a code sent on Telegram.</p>
-      </div>
-      <div style="display:grid;gap:8px">
-        <div class="fl"><div class="k">1 · TELEGRAM</div><b>Mention an ISV</b><p>In the team chat, in plain words</p></div>
-        <div class="fl"><div class="k">2 · BOT</div><b>Captured automatically</b><p>The bot writes it to the pipeline</p></div>
-        <div class="fl"><div class="k">3 · TRACKER</div><b><a href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener">tracker.redingtonx.ai ↗</a></b><p>Pipeline view, always current</p></div>
-      </div>
+    <div class="pipe mt2" aria-label="Telegram mention, captured by the bot, into the ISV Tracker">
+      <div class="pp"><span class="ico">✈</span><b>Telegram</b><small>mention an ISV</small></div>
+      <i></i>
+      <div class="pp"><span class="ico">⚙</span><b>Bot</b><small>captures it</small></div>
+      <i></i>
+      <div class="pp hi"><span class="ico">▤</span><b><a href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener">ISV Tracker ↗</a></b><small>live pipeline</small></div>
+      <i></i>
+      <div class="pp next"><span class="ico">⊕</span><b>Partner map</b><small>next step</small></div>
     </div>
-    <div class="track">
-      <table>
-        <thead><tr><th>DNT tracker</th><th>Signed</th><th>Launched</th><th>Partners mapped</th><th>Kick-off</th><th>First billing</th></tr></thead>
-        <tbody>
-          <tr><td>GoComet</td><td>End Sep 2026</td><td>13 Oct 2026</td><td><span class="chip req">Data gap</span></td><td>1 Dec 2026</td><td>Target end Dec 2026</td></tr>
-          <tr><td>Each new DNT</td><td>Day 0</td><td>Day 15</td><td>Day 30</td><td>Day 60</td><td>Day 90</td></tr>
-        </tbody>
-      </table>
+    <div class="gtl mt2" aria-label="GoComet timeline: signed end September, launched 13 October, kick-off 1 December, first billing end December">
+      <div><b>Signed</b><small>End Sep</small></div><div><b>Launched</b><small>13 Oct</small></div><div class="gap2"><b>Partners mapped</b><small>data gap</small></div><div><b>Kick-off</b><small>1 Dec</small></div><div class="tgt"><b>First billing</b><small>End Dec (target)</small></div>
     </div>
   </div>
 </section>
 
-<!-- CLOSE -->
+<!-- DECISIONS -->
 <section class="sec" id="decisions" data-tone="race" data-label="Decisions">
   <div class="wrap">
-    <div class="eyebrow"><span class="n">26</span> What we ask the room</div>
-    <h2>Six decisions to <em>move both engines</em></h2>
+    <div class="eyebrow"><span class="n">25</span> Decisions</div>
+    <h2>Five decisions to <em>move both engines</em></h2>
     <div class="asks mt">
-      <div class="ask"><h3>AI Miles</h3><p>Agree the earning logic and tier benefits to design. Settle funding separately.</p></div>
-      <div class="ask"><h3>Data confidence</h3><p>Approve data-use terms and the NDA at account creation, with controls behind them.</p></div>
-      <div class="ask"><h3>Microsoft</h3><p>Nehal, Juned and Supriya meet Shweta and return with a blueprint and proposition.</p></div>
-      <div class="ask"><h3>Vendor programmes</h3><p>Reconcile the price points and package each as a programme with measured results.</p></div>
-      <div class="ask"><h3>Partner map</h3><p>Add partner data to the live ISV Tracker, which Telegram already keeps current, so a DNT's request gets a real answer.</p></div>
-      <div class="ask"><h3>200 DNTs</h3><p>Set the date and owners for 200, then open the grants conversation.</p></div>
+      <div class="ask"><h3>AI Miles</h3><p>Approve design</p></div>
+      <div class="ask"><h3>Data trust</h3><p>Terms + NDA</p></div>
+      <div class="ask"><h3>Vendor programmes</h3><p>Set price points</p></div>
+      <div class="ask"><h3>Partner map</h3><p>Into the ISV Tracker</p></div>
+      <div class="ask"><h3>200 DNTs</h3><p>Date and owners</p></div>
     </div>
     <div class="grid g4 mt2">
       <a class="panel" href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">ISV TRACKER</div><h3>tracker.redingtonx.ai ↗</h3></a>
       <a class="panel" href="https://redington-ace.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">RACE</div><h3>redington-ace.com ↗</h3></a>
       <a class="panel" href="https://cloudquarks.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">MARKETPLACE</div><h3>cloudquarks.com ↗</h3></a>
-      <a class="panel" href="https://onboardingdev.cloudquarks.com/workspaces" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">DNT ONBOARDING</div><h3>Onboarding portal ↗</h3></a>
+      <a class="panel" href="https://onboardingdev.cloudquarks.com/workspaces" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">DNT ONBOARDING</div><h3>Portal ↗</h3></a>
     </div>
   </div>
 </section>
 </main>
-<footer>Concept images generated for this presentation. Product screens captured from the live sites on 30 November 2026. Items marked Proposed, Illustrative or Content required are not approved or final.</footer>
+<footer>Concept images generated for this presentation. Product screens from the live sites, 30 November 2026. Proposed and illustrative items are not approved.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1383,10 +1359,10 @@ var ACTIONS=[
   {id:'pilot',g:'Prove',t:'Register a pilot',p:1000}
 ];
 var TIERS=[
-  {n:'Explorer',min:0,c:'t1',b:['Full library, reels and use cases','Monthly AI briefing','Self-serve readiness assessment']},
-  {n:'Builder',min:2000,c:'t2',b:['Early access to new Build Zone features','One free customer AI assessment a quarter','Priority COE booking']},
-  {n:'Architect',min:7500,c:'t3',b:['Two extra COE sessions a year','25% off AI readiness services','Invitations to vendor briefings']},
-  {n:'Master',min:20000,c:'t4',b:['Exclusive COE slots with specialists','Up to 50% off AI readiness or AI workload deployment services','Beta access and recognition at Redington events']}
+  {n:'Explorer',min:0,c:'t1',b:['Full library','Readiness self-check']},
+  {n:'Builder',min:2000,c:'t2',b:['Early access','Free customer assessment']},
+  {n:'Architect',min:7500,c:'t3',b:['Extra COE sessions','25% off readiness services']},
+  {n:'Master',min:20000,c:'t4',b:['Exclusive COE slots','Up to 50% off deployment services']}
 ];
 function tierOf(m){var t=TIERS[0];TIERS.forEach(function(x){if(m>=x.min)t=x});return t}
 function nextOf(m){for(var i=0;i<TIERS.length;i++){if(TIERS[i].min>m)return TIERS[i]}return null}

@@ -1,6 +1,6 @@
 # Nisha: The DNT story and market
 
-Scenes 16 to 17 of the RACE and DNT Journey page. Hands over to Rohan.
+Scenes 15 to 16 of the RACE and DNT Journey page. Hands over to Rohan.
 
 ## What DNT means
 Digital Native Technologies: software companies born in the cloud and in AI, sold by subscription or consumption, taken to market digitally.

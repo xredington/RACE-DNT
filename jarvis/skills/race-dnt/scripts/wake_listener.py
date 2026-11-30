@@ -49,7 +49,7 @@ TOPICS = [
     ("rohan", ["accelerat", "venture", " vc", "startup", "onboarding", "self-launch",
                "self launch", "self-scale", "self scale", "channel service", "recruit"]),
     ("nisha", ["dnt", "digital native", "isv", "canalys", "marketplace market", "peer"]),
-    ("kabir", ["vendor", "oracle", "aws", "cisco", "microsoft", "price", "pricing",
+    ("kabir", ["vendor", "oracle", "aws", "cisco", "price", "pricing",
                "training room", "business case", "monetis", "monetiz", "core of excellence", "naming"]),
     ("arjun", ["adoption", "roadmap", "miles", "aisles", "tier", "leaderboard",
                "fly better", "proposition", "fatigue", "come back", "return"]),
@@ -85,7 +85,7 @@ def route(request: str, last: Optional[str]) -> Tuple[str, str]:
     if START.search(low):
         return "reese", "Give the opening and hand over to Sam."
     if CLOSE.search(low):
-        return "reese", "Give the six closing decisions."
+        return "reese", "Give the five closing decisions."
     if NEXT.match(request) and last:
         i = ORDER.index(last)
         nxt = ORDER[(i + 1) % len(ORDER)]
@@ -128,7 +128,7 @@ def self_test() -> int:
         ("Hey Jarvis, Mahesh, why does this matter?", "mahesh"),
         ("Hey Reese, play the walkthrough video", "priya"),
         ("Hey Reese, how do AI Miles work?", "arjun"),
-        ("Hey Jarvis, what about the Microsoft opportunity?", "kabir"),
+        ("Hey Jarvis, what are the vendor programme prices?", "kabir"),
         ("Hey Reese, what is a DNT?", "nisha"), ("Hey Reese, how does onboarding work?", "rohan"),
         ("Hey Reese, show the ISV tracker on Telegram", "meera"),
         ("Hey Reese, wrap up", "reese"), ("Hey Reese, start the show", "reese"),

@@ -7,7 +7,7 @@ The application is built. The two questions now are adoption, how we get partner
 
 Proposed roadmap, dates to confirm:
 - Nov to Dec 2026, Familiarise: every Redington team onboarded; Singapore COE taking bookings.
-- Jan to Mar 2027, Open to partners: selected partners, AI Miles pilot, data terms at sign-up, India COE. Microsoft blueprint and vendor programme offer.
+- Jan to Mar 2027, Open to partners: selected partners, AI Miles pilot, data terms at sign-up, India COE. Vendor programme offer.
 - Apr to Sep 2027, Monetise: tiers and leaderboard, blueprint codes at the COE, first annual vendor programmes, Dubai COE, DNT business unit starts.
 - Oct 2027 to Mar 2028, Agentic: open to all partners; agent matching, quoting and ordering on CloudQuarks.
 

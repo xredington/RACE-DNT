@@ -1,6 +1,6 @@
 # Meera: DNT growth
 
-Scenes 21 to 25 of the RACE and DNT Journey page. Hands over to Reese.
+Scenes 20 to 24 of the RACE and DNT Journey page. Hands over to Reese.
 
 ## Categories
 Two dimensions. Solution type: horizontal, serving every industry, or vertical, deep in one. Strategic importance: Good to have, the smaller startups that give volume; Better to have, mid-tier companies; Must-have, strategically important companies with commitments on both sides. GoComet, in logistics, is a vertical Must-have. The ecosystem needs volume and must-haves.

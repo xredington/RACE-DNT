@@ -50,7 +50,7 @@ AGENTS = {
     "mahesh": dict(name="Mahesh", role="Why RACE", scene="tomorrow", voice=2),
     "priya": dict(name="Priya", role="The platform", scene="platform", voice=3),
     "arjun": dict(name="Arjun", role="Adoption and AI Miles", scene="miles", voice=1),
-    "kabir": dict(name="Kabir", role="Monetisation and Microsoft", scene="vendors", voice=2),
+    "kabir": dict(name="Kabir", role="Monetisation", scene="vendors", voice=2),
     "nisha": dict(name="Nisha", role="The DNT story and market", scene="evolution", voice=3),
     "rohan": dict(name="Rohan", role="The DNT engine", scene="onboarding", voice=1),
     "meera": dict(name="Meera", role="DNT growth", scene="tracker", voice=3),
@@ -64,7 +64,7 @@ TOPICS = [
     ("rohan", ["accelerat", "venture", " vc", "startup", "onboarding", "self-launch",
                "self launch", "self-scale", "self scale", "channel service", "recruit"]),
     ("nisha", ["dnt", "digital native", "isv", "canalys", "peer"]),
-    ("kabir", ["vendor", "oracle", "aws", "cisco", "microsoft", "price", "pricing",
+    ("kabir", ["vendor", "oracle", "aws", "cisco", "price", "pricing",
                "training room", "business case", "monetis", "monetiz", "core of excellence", "naming"]),
     ("arjun", ["adoption", "roadmap", "miles", "aisles", "tier", "leaderboard",
                "fly better", "proposition", "fatigue", "come back", "return"]),
@@ -97,7 +97,7 @@ def route(request: str, last: Optional[str]) -> tuple[str, str]:
     if START.search(low):
         return "reese", "Give the opening and hand over to Sam."
     if CLOSE.search(low):
-        return "reese", "Give the six closing decisions."
+        return "reese", "Give the five closing decisions."
     if last in AGENTS and NEXT.match(request):
         nxt = ORDER[(ORDER.index(last) + 1) % len(ORDER)]
         return nxt, f"Present your part from the start. The previous speaker was {AGENTS[last]['name']}."

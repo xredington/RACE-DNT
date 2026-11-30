@@ -1,6 +1,6 @@
 # Rohan: The DNT engine
 
-Scenes 18 to 20 of the RACE and DNT Journey page. Hands over to Meera.
+Scenes 17 to 19 of the RACE and DNT Journey page. Hands over to Meera.
 
 ## Redington as accelerator
 The scale partner, not another incubator.

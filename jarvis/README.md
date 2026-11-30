@@ -22,22 +22,22 @@ Examples:
 - "Hey Reese, bring in Mahesh" — Mahesh explains why RACE matters
 - "Hey Jarvis, how do AI Miles work?" — routed to Arjun by topic
 - "Hey Reese, next" / "Hey Reese, back" — move along the roster
-- "Hey Reese, wrap up" — Reese gives the six decisions
+- "Hey Reese, wrap up" — Reese gives the five decisions
 - "Hey Reese, goodbye" — stop listening
 
 ## Who explains what
 
 | Agent | Part | Scenes |
 |---|---|---|
-| **Reese** (host) | Opening, handoffs, the six closing decisions | Start, 26 |
+| **Reese** (host) | Opening, handoffs, the five closing decisions | Start, 25 |
 | **Sam** | The RACE story: where it began, what was built, what it can become; orchestration | 01–02 |
 | **Mahesh** | Why RACE: tomorrow's customers, competitive advantage, Physical COEs, RACE as IP | 03–04 |
 | **Priya** | The platform: walkthrough video, features, web to COE, partner data confidence | 05, 11, 12 |
 | **Arjun** | Adoption: the two bottlenecks, why partners return, AI Miles, tiers, proposition | 06–10 |
-| **Kabir** | Monetisation: vendor environments and programmes, business case, Microsoft, naming | 13–15 |
-| **Nisha** | The DNT story and why: ISV to DNT, market and competition | 16–17 |
-| **Rohan** | The DNT engine: accelerator, Self-Launch onboarding, Self-Scale channel services | 18–20 |
-| **Meera** | DNT growth: categories, revenue model, two-way expansion, 200 DNTs, partner map and the ISV Tracker | 21–25 |
+| **Kabir** | Monetisation: vendor environments and programmes, business case, naming | 13–14 |
+| **Nisha** | The DNT story and why: ISV to DNT, market and competition | 15–16 |
+| **Rohan** | The DNT engine: accelerator, Self-Launch onboarding, Self-Scale channel services | 17–19 |
+| **Meera** | DNT growth: categories, revenue model, two-way expansion, 200 DNTs, partner map and the ISV Tracker | 20–24 |
 
 Full talk tracks: `skills/race-dnt/references/<agent>.md`.
 Personas (voice and rules): `skills/race-dnt/assets/personas/<agent>/SOUL.md`.
