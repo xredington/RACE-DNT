@@ -191,6 +191,17 @@ tr.us td{background:rgba(139,92,246,.12)}
 .chap div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:14.5px;color:#CDD1F2}
 .chap div:before{counter-increment:c;content:counter(c,decimal-leading-zero);font:700 12px var(--f-mono);color:var(--orange);padding-top:3px}
 
+.vgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start;perspective:1600px}
+.vframe{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#000;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.3),0 0 80px rgba(139,92,246,.18);transform:rotateY(8deg) rotateX(3deg)}
+.vframe video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:100%;background:#000}
+.vchap{display:grid;gap:6px}
+.vchap button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#D6D9F5;font:600 14px var(--f-body);cursor:pointer;transition:background .2s,border-color .2s}
+.vchap button i.vt{font-style:normal;min-width:0}
+.vchap button > span{font:700 12px var(--f-mono);color:var(--orange)}
+.vchap button em{font-style:normal;font:700 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#C9B5FF;margin-right:6px}
+.vchap button:hover{background:rgba(139,92,246,.14)}
+.vchap button.on{background:linear-gradient(90deg,rgba(139,92,246,.35),rgba(226,64,158,.15));border-color:rgba(255,138,61,.5)}
+
 /* roadmap lanes */
 .lanes{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:10px;min-width:820px}
 .lanes .hd{font:700 11.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 4px}
@@ -405,8 +416,8 @@ footer a{color:var(--mut)}
 }
 @media (max-width:860px){
   .sec{min-height:0;padding-block:80px 60px}
-  .g2,.g3,.g4,.stair,.orch,.fatigue,.miles-hero,.earn,.demo,.d2p,.consent,.calc,.namebox,.gate,.target,.mapq,.tw,.venv,.price,.asks,.evo,.lane4,.feat{grid-template-columns:minmax(0,1fr)}
-  .step3d,.step3d:nth-child(n),.browser,.cardimg,.pass,.phone,.l4:nth-child(n),.rung{transform:none}
+  .vgrid,.g2,.g3,.g4,.stair,.orch,.fatigue,.miles-hero,.earn,.demo,.d2p,.consent,.calc,.namebox,.gate,.target,.mapq,.tw,.venv,.price,.asks,.evo,.lane4,.feat{grid-template-columns:minmax(0,1fr)}
+  .step3d,.step3d:nth-child(n),.vframe,.browser,.cardimg,.pass,.phone,.l4:nth-child(n),.rung{transform:none}
   .planes{height:380px}
   .flow3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey6{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -663,23 +674,29 @@ footer a{color:var(--mut)}
         <p class="note mt">Onboarding asks six questions and routes each person by journey: customers to industry outcomes, partners to the Build Zone, vendors to dedicated environments.</p>
       </div>
     </div>
-    <div class="grid g2 mt2" style="align-items:start">
-      <div class="video" role="img" aria-label="Placeholder for the walkthrough video">
-        <div><div class="play"></div><b style="color:var(--req)">Walkthrough video, to be added</b><p class="lab">Fallback to the live demonstration. Several use cases, by industry.</p></div>
+    <div class="vgrid mt2">
+      <div class="vframe" data-tilt>
+        <video id="wt" controls playsinline preload="metadata" poster="img/walkthrough-poster.jpg" aria-label="RACE walkthrough film: a partner's story through Learn, Build and Prove">
+          <source src="img/race-walkthrough.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="panel">
-        <h3>Walkthrough storyline</h3>
-        <div class="chap">
-          <div>A leader names an industry and a customer problem from the room</div>
-          <div>Ask RACE shows what is changing in that industry</div>
-          <div>Readiness assessment scores the customer in 20 questions</div>
-          <div>Build Zone proposes the stack, layer by layer, with a DNT from CloudQuarks</div>
-          <div>The stack is saved as a customer requirement and becomes a blueprint</div>
-          <div>A Physical COE visit is booked, and the miles appear on screen</div>
+        <h3>Walkthrough: a partner's story <span class="chip live">60 sec</span></h3>
+        <p class="lab">Shown before the live build, and the fallback if the live demo fails. Select a chapter to jump to it.</p>
+        <div class="vchap mt" id="vchap">
+          <button type="button" data-t="0"><span>0:00</span><i class="vt">Every customer asks the same question</i></button>
+          <button type="button" data-t="9"><span>0:09</span><i class="vt">One portal for every AI conversation</i></button>
+          <button type="button" data-t="14"><span>0:14</span><i class="vt"><em>Learn</em> Use cases and playbooks</i></button>
+          <button type="button" data-t="19"><span>0:19</span><i class="vt"><em>Learn</em> Walk in prepared</i></button>
+          <button type="button" data-t="24"><span>0:24</span><i class="vt"><em>Learn</em> Lever by lever</i></button>
+          <button type="button" data-t="29"><span>0:29</span><i class="vt"><em>Build</em> RACE builds the stack</i></button>
+          <button type="button" data-t="34"><span>0:34</span><i class="vt"><em>Prove</em> Blueprint at a Physical COE</i></button>
+          <button type="button" data-t="44"><span>0:44</span><i class="vt">190+ use cases · Learn it. Build it. Prove it.</i></button>
+          <button type="button" data-t="54"><span>0:54</span><i class="vt">Join free at redington-ace.com</i></button>
         </div>
-        <div class="req mt">Content required <span>Walkthrough video, reels to feature, and the use cases for the demo by industry</span></div>
       </div>
     </div>
+    <div class="req mt">Content required <span>Reels to feature, and the use cases for the live demo, by industry</span></div>
     <div class="panel mt">
       <h3>Shows we can think ahead and ship</h3>
       <p class="lab">RACE keeps changing in production. Each capability below is in the live product or on the proposed path.</p>
@@ -1415,6 +1432,13 @@ $('#autoplay').addEventListener('click',function(){
   btns.forEach(function(b,i){setTimeout(function(){b.click()},reduce?0:i*650)});
 });
 renderDemo();
+
+
+/* walkthrough chapters */
+var wt=$('#wt'),vb=$$('#vchap button');
+vb.forEach(function(b){b.addEventListener('click',function(){try{wt.currentTime=+b.dataset.t;var pr=wt.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}})});
+wt.addEventListener('timeupdate',function(){var t=wt.currentTime,on=0;vb.forEach(function(b,i){if(t>=+b.dataset.t)on=i});vb.forEach(function(b,i){b.classList.toggle('on',i===on)})});
+var wtEarned=false;wt.addEventListener('ended',function(){if(!wtEarned){wtEarned=true;earn(10,wt)}});
 
 /* proposition */
 $$('#props .prop').forEach(function(p){p.addEventListener('click',function(){
