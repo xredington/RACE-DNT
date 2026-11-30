@@ -69,21 +69,27 @@ jarvis ask --persona sam "Hey Reese, tell the RACE story"
 
 OpenJarvis's own `jarvis chat --voice` waits for Enter before each turn, so the
 skill includes a listener that waits for "Hey Reese" / "Hey RACE" / "Hey Jarvis"
-and routes the request to the right agent. It needs the speech and voice extras
-(run inside the OpenJarvis checkout):
+and routes the request to the right agent.
+
+With the standard one-line install, OpenJarvis lives in `~/.openjarvis/src` and its
+Python environment in `~/.openjarvis/.venv`. Add the speech and voice extras:
 
 ```bash
-uv sync --extra speech --extra voice
+cd ~/.openjarvis/src && uv pip install --python ~/.openjarvis/.venv/bin/python -e ".[speech,voice]"
 ```
 
+The local voice also needs espeak-ng (`brew install espeak-ng` on macOS, `sudo apt install espeak-ng` on Ubuntu).
+
+Start the listener:
+
 ```bash
-uv run python ~/.openjarvis/skills/github/race-dnt/scripts/wake_listener.py
+~/.openjarvis/.venv/bin/python ~/.openjarvis/skills/github/race-dnt/scripts/wake_listener.py
 ```
 
 Without a microphone, type instead:
 
 ```bash
-uv run python ~/.openjarvis/skills/github/race-dnt/scripts/wake_listener.py --text --no-speak
+~/.openjarvis/.venv/bin/python ~/.openjarvis/skills/github/race-dnt/scripts/wake_listener.py --text --no-speak
 ```
 
 ## Notes
