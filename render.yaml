@@ -1,0 +1,22 @@
+# Render Blueprint for the RACE voice console (OpenJarvis + race-dnt agents).
+# Deploy: https://dashboard.render.com/blueprint/new and pick this repository.
+services:
+  - type: web
+    name: race-voice-console
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./jarvis/Dockerfile
+    dockerContext: ./jarvis
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: MODEL
+        value: claude-sonnet-5-5
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RACE_PASSWORD
+        sync: false

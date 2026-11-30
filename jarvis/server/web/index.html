@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RACE Voice Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#06071A;--panel:rgba(15,18,48,.82);--ink:#EEF0FF;--mut:#A3A9D6;--dim:#6F76A8;--line:rgba(160,170,255,.18);
+    --orange:#FF8A3D;--violet:#8B5CF6;--em:#22C77A;--race:linear-gradient(90deg,#3D6BFF,#8B5CF6 38%,#E2409E 70%,#FF8A3D)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1d1658,#06071A 60%);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;padding:20px max(16px,4vw) 40px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+  .brand{font:800 30px/1 Sora,sans-serif;background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{display:block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--mut);-webkit-text-fill-color:var(--mut);margin-top:4px}
+  header form button{background:none;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:10px;font:600 13px Manrope;cursor:pointer}
+  main{max-width:1100px;margin:28px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+  @media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}
+  .orb{width:180px;height:180px;margin:6px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9a6ff,#6a3df0 45%,#2a1680 75%);box-shadow:0 0 60px rgba(139,92,246,.45);display:grid;place-items:center;font:800 26px Sora;transition:transform .3s,box-shadow .3s;position:relative}
+  .orb.listening{animation:pulse 1.6s ease-in-out infinite}
+  .orb.armed{box-shadow:0 0 0 6px rgba(255,138,61,.6),0 0 90px rgba(255,138,61,.6)}
+  .orb.speaking{background:radial-gradient(circle at 35% 30%,#ffd1a8,#ff8a3d 45%,#b23a7a 80%);box-shadow:0 0 90px rgba(255,138,61,.55)}
+  .orb.thinking{animation:spin 1.2s linear infinite}
+  @keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 90px rgba(139,92,246,.7)}}
+  @keyframes spin{to{filter:hue-rotate(360deg)}}
+  .status{text-align:center;color:var(--mut);min-height:48px}
+  .status b{color:var(--ink)}
+  .btn{display:block;width:100%;padding:14px;border-radius:14px;border:0;background:var(--race);color:#fff;font:700 16px Manrope;cursor:pointer;margin-top:12px}
+  .btn.off{background:#2a2e55}
+  .wake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .wake span{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--mut)}
+  form.type{display:flex;gap:8px;margin-top:16px}
+  form.type input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b0d24;color:var(--ink);font:inherit}
+  form.type button{padding:0 16px;border-radius:12px;border:0;background:#2a2e55;color:var(--ink);font:700 14px Manrope;cursor:pointer}
+  .agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ag{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.03);cursor:pointer;color:var(--ink);text-align:left;font:inherit;transition:all .25s}
+  .ag b{display:block;font:700 15px Sora}
+  .ag small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
+  .ag.on{background:linear-gradient(140deg,rgba(139,92,246,.4),rgba(255,138,61,.2));border-color:rgba(255,138,61,.6);transform:translateY(-2px)}
+  h2{font:700 18px Sora;margin:22px 0 10px}
+  .log{display:grid;gap:10px;max-height:46vh;overflow:auto;padding-right:4px}
+  .msg{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:pre-wrap}
+  .msg.you{background:rgba(61,107,255,.12)}
+  .msg .who{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+  .msg.err{border-color:rgba(255,120,120,.5);color:#ffb3b3}
+  .note{color:var(--dim);font-size:13px;margin-top:14px}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RACE<small>VOICE CONSOLE · POWERED BY OPENJARVIS</small></div>
+  <form method="post" action="/logout"><button type="submit">Sign out</button></form>
+</header>
+<main>
+  <section class="panel">
+    <div class="orb" id="orb" aria-hidden="true">AI</div>
+    <div class="status" id="status" role="status" aria-live="polite">Press <b>Start listening</b>, then say <b>"Hey Reese"</b>.</div>
+    <button class="btn" type="button" id="listen">Start listening</button>
+    <div class="wake"><span>Hey Reese</span><span>Hey RACE</span><span>Hey Jarvis</span></div>
+    <form class="type" id="typeForm">
+      <label for="q" style="position:absolute;left:-9999px">Type a request</label>
+      <input id="q" placeholder="Or type: Hey Reese, bring in Sam" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <p class="note" id="micNote">Voice needs Chrome or Edge. Other browsers can type.</p>
+  </section>
+  <section class="panel">
+    <h2 style="margin-top:0">Agents <span style="color:var(--dim);font:500 13px Manrope">· tap one to bring them in</span></h2>
+    <div class="agents" id="agents"></div>
+    <h2>Conversation</h2>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var orb=$('orb'),status=$('status'),log=$('log'),listenBtn=$('listen');
+var AGENTS=[],last=null,busy=false,armedUntil=0,listening=false,rec=null,speaking=false;
+var WAKE=/^\W*(?:hey|hi|hello|ok|okay|a)[\s,]+(?:reese|reece|rees|race|rays|jarvis|jarvas|travis)\b[\s,.!?:]*/i;
+var PITCH=[1,0.9,1.1,1.0,0.95,1.05,1.15,0.92,1.08];
+
+function setState(s,msg){orb.className='orb '+(s||'');if(msg!==undefined)status.innerHTML=msg;}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function add(who,text,cls){var d=document.createElement('div');d.className='msg '+(cls||'');var w=document.createElement('span');w.className='who';w.textContent=who;d.appendChild(w);d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function mark(id){Array.prototype.forEach.call(document.querySelectorAll('.ag'),function(b){b.classList.toggle('on',b.dataset.id===id)})}
+
+fetch('/api/agents').then(function(r){if(r.status===401){location.reload();return[]}return r.json()}).then(function(list){
+  AGENTS=list;var box=$('agents');
+  list.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='ag';b.dataset.id=a.id;
+    b.innerHTML='<b>'+esc(a.name)+'</b><small>'+esc(a.role)+'</small>';
+    b.addEventListener('click',function(){send('Hey Reese, bring in '+a.name+'. '+a.name+', present your part.',true)});box.appendChild(b);});
+});
+
+/* ---- speech out ---- */
+var voices=[];function loadVoices(){voices=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)})}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function speak(text,agentIdx,voiceIdx){
+  return new Promise(function(res){
+    if(!('speechSynthesis' in window)){res();return}
+    var clean=text.replace(/^[A-Za-z]+:\s*/,'');
+    var u=new SpeechSynthesisUtterance(clean);
+    if(voices.length){u.voice=voices[(voiceIdx||0)%voices.length]}
+    u.pitch=PITCH[agentIdx%PITCH.length];u.rate=1.02;
+    speaking=true;pauseRec();
+    u.onend=u.onerror=function(){speaking=false;resumeRec();res()};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  });
+}
+
+/* ---- ask ---- */
+function send(text,typed){
+  if(busy)return;text=text.trim();if(!text)return;
+  var isWake=WAKE.test(text);
+  if(!isWake&&!typed&&Date.now()>armedUntil)return; // not for us
+  busy=true;armedUntil=0;add('You',text,'you');setState('thinking','Thinking…');
+  fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:isWake?text:'Hey Reese, '+text,last:last})})
+    .then(function(r){if(r.status===401){location.reload();throw new Error('signed out')}return r.json().then(function(j){if(!r.ok)throw new Error(j.error||j.detail||'No answer');return j})})
+    .then(function(j){last=j.agent;mark(j.agent);add(j.name+' · '+j.role,j.text);setState('speaking','<b>'+esc(j.name)+'</b> is speaking…');
+      var idx=Math.max(0,AGENTS.findIndex(function(a){return a.id===j.agent}));
+      return speak(j.text,idx,j.voice);})
+    .catch(function(e){add('Error',e.message,'err')})
+    .then(function(){busy=false;setState(listening?'listening':'',listening?'Listening for <b>"Hey Reese"</b>…':'Press <b>Start listening</b>, then say <b>"Hey Reese"</b>.')});
+}
+$('typeForm').addEventListener('submit',function(e){e.preventDefault();var q=$('q');send(q.value,true);q.value='';});
+
+/* ---- speech in: continuous, wake phrase gated ---- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){listenBtn.disabled=true;listenBtn.classList.add('off');listenBtn.textContent='Voice not available in this browser';}
+else{$('micNote').textContent='Your browser sends speech to its own speech service to turn it into text.';}
+function makeRec(){
+  var r=new SR();r.continuous=true;r.interimResults=false;r.lang=navigator.language||'en-US';
+  r.onresult=function(ev){
+    for(var i=ev.resultIndex;i<ev.results.length;i++){if(!ev.results[i].isFinal)continue;
+      var t=ev.results[i][0].transcript.trim();if(!t||speaking)continue;
+      if(WAKE.test(t)){var rest=t.replace(WAKE,'').trim();
+        if(!rest){armedUntil=Date.now()+8000;setState('armed','<b>Reese here.</b> Go ahead…');continue;}
+        send(t,false);
+      } else if(Date.now()<armedUntil){send(t,false);}
+    }
+  };
+  r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;listenBtn.textContent='Start listening';setState('','Microphone blocked. Allow it in the browser’s site settings, or type below.');}};
+  r.onend=function(){if(listening&&!speaking){try{r.start()}catch(_){}}};
+  return r;
+}
+function pauseRec(){if(rec&&listening){try{rec.stop()}catch(_){}}}
+function resumeRec(){if(rec&&listening){try{rec.start()}catch(_){}}}
+listenBtn.addEventListener('click',function(){
+  if(!SR)return;
+  if(listening){listening=false;try{rec.stop()}catch(_){}listenBtn.textContent='Start listening';setState('','Stopped. Press <b>Start listening</b> to continue.');return;}
+  rec=rec||makeRec();listening=true;try{rec.start()}catch(_){}
+  listenBtn.textContent='Stop listening';setState('listening','Listening for <b>"Hey Reese"</b>…');
+});
+})();
+</script>
+</body>
+</html>

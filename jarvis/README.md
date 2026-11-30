@@ -92,6 +92,37 @@ Without a microphone, type instead:
 ~/.openjarvis/.venv/bin/python ~/.openjarvis/skills/github/race-dnt/scripts/wake_listener.py --text --no-speak
 ```
 
+## Deploy on a server (anyone with the link and password can use it)
+
+`jarvis/server/` runs OpenJarvis and a web voice console in one container:
+
+- People open the site, enter the team password, press **Start listening**, and say "Hey Reese…".
+- The browser turns speech into text, the server routes it to the right agent, OpenJarvis answers with that agent's persona using Claude, and the browser reads the answer aloud.
+- Voice works in Chrome and Edge. Every browser can type.
+- OpenJarvis itself is never exposed; only the password-protected console is public.
+
+You need: a Render account (render.com) connected to your GitHub, and an Anthropic API key (console.anthropic.com).
+
+1. In Render, choose **New > Blueprint** and pick the `xredington/RACE-DNT` repository. Render reads `render.yaml`.
+2. Fill in the two secrets it asks for: `ANTHROPIC_API_KEY` and `RACE_PASSWORD` (the team password you will share). `SESSION_SECRET` is generated for you.
+3. Press **Apply**. The first build takes several minutes.
+4. Open the `https://race-voice-console.onrender.com` address Render shows, sign in with the team password, and test.
+5. Share the address and the password with your colleagues.
+
+The blueprint uses Render's paid Starter plan, because the free plan sleeps when idle and takes about a minute to wake. Anthropic bills each answer to your API key.
+
+Any other host that runs Docker works too, from the `jarvis/` folder:
+
+```bash
+docker build -t race-voice .
+```
+
+```bash
+docker run -p 10000:10000 -e ANTHROPIC_API_KEY=your-key -e RACE_PASSWORD=team-password -e SESSION_SECRET=long-random-text race-voice
+```
+
+Serve it over HTTPS: browsers only allow the microphone on secure sites, and the sign-in cookie is marked secure.
+
 ## Notes
 
 - AI Miles values, tiers, vendor prices, the leaderboard and grants are proposed or illustrative. The agents are told to say so.
