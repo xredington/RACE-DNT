@@ -1,0 +1,1518 @@
+<title>RACE and DNT Journey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a scroll-driven 3D journey. Fixed particle globe behind; each chapter is a full-height stage whose panels sit on tilted 3D planes. RACE chapter glows in the RACE logo spectrum, DNT chapter in CloudQuarks emerald and gold. */
+:root{
+  --bg:#06071A;            /* deep indigo night */
+  --panel:#0F1230;         /* raised surface */
+  --panel2:#151a3f;
+  --line:rgba(160,170,255,.16);
+  --ink:#EEF0FF;
+  --mut:#A3A9D6;
+  --dim:#6F76A8;
+  --blue:#3D6BFF; --violet:#8B5CF6; --magenta:#E2409E; --orange:#FF8A3D;
+  --em:#22C77A; --teal:#18B7A8; --gold:#F2B544;
+  --req:#FFC861;
+  --race:linear-gradient(90deg,var(--blue),var(--violet) 38%,var(--magenta) 70%,var(--orange));
+  --dnt:linear-gradient(90deg,var(--em),var(--teal) 55%,var(--gold));
+  --f-display:"Sora","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 0,rgba(6,7,26,.55) 60%,rgba(6,7,26,.9) 100%)}
+main{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* top progress + chapter rail */
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:20;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--race);transition:width .15s linear}
+body[data-tone="dnt"] .prog i{background:var(--dnt)}
+.rail{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:7px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dim);font:600 11px/1 var(--f-mono);letter-spacing:.06em}
+.rail a b{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:all .25s;flex:none}
+.rail a span{opacity:0;transform:translateX(-6px);transition:all .2s;white-space:nowrap;background:rgba(6,7,26,.85);padding:4px 8px;border-radius:6px}
+.rail:hover a span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a.on b{background:var(--orange);box-shadow:0 0 12px var(--orange);transform:scale(1.4)}
+body[data-tone="dnt"] .rail a.on b{background:var(--em);box-shadow:0 0 12px var(--em)}
+.rail a.on{color:var(--ink)}
+.rail .gap{height:8px}
+
+/* sections */
+.sec{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:110px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding-left:clamp(0px,4vw,48px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.eyebrow .n{color:var(--bg);background:var(--race);padding:5px 8px;border-radius:5px}
+.dntc .eyebrow .n{background:var(--dnt)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,58px);font-weight:800;letter-spacing:-.025em;line-height:1.04;max-width:20ch}
+h2 em{font-style:normal;background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dntc h2 em{background:var(--dnt);-webkit-background-clip:text;background-clip:text}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:64ch;margin:18px 0 0}
+p{margin:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt{margin-top:28px}.mt2{margin-top:44px}
+.panel{background:linear-gradient(160deg,rgba(26,31,74,.78),rgba(12,14,38,.82));border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.panel p,.panel li{color:#CDD1F2;font-size:15.5px}
+.panel h3+p,.panel h3+ul{margin-top:8px}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.clean li{padding-left:20px;position:relative}
+ul.clean li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--violet)}
+.dntc ul.clean li:before{background:var(--em)}
+.mono{font-family:var(--f-mono)}
+.big{font:800 clamp(34px,3.6vw,50px)/1 var(--f-display);letter-spacing:-.03em;background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.dntc .big{background:var(--dnt);-webkit-background-clip:text;background-clip:text}
+.lab{color:var(--mut);font-size:14px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.chip.live{color:#8CF0BD;border-color:rgba(34,199,122,.45)}
+.chip.prop{color:#C9B5FF;border-color:rgba(139,92,246,.5)}
+.chip.req{color:var(--req);border-color:rgba(255,200,97,.5)}
+.chip.ill{color:#9fdcff;border-color:rgba(120,190,255,.45)}
+.req{border:1.5px dashed rgba(255,200,97,.6);background:rgba(255,200,97,.06);border-radius:14px;padding:14px 16px;color:var(--req);font-weight:600;font-size:15px}
+.req span{color:#E9D9B3;font-weight:400}
+.note{border-left:3px solid var(--violet);padding:10px 16px;background:rgba(139,92,246,.08);border-radius:0 12px 12px 0;color:#D6D9F5;font-size:15px}
+.dntc .note{border-color:var(--em);background:rgba(34,199,122,.07)}
+.src{margin-top:22px;font-size:12.5px;color:var(--dim);max-width:110ch}
+
+/* 3D primitives */
+.stage{perspective:1600px;perspective-origin:50% 30%}
+[data-tilt]{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lift{transform:translateZ(40px)}
+.sec.in .rise{animation:rise .9s cubic-bezier(.2,.75,.2,1) both}
+.sec.in .rise:nth-child(2){animation-delay:.08s}.sec.in .rise:nth-child(3){animation-delay:.16s}.sec.in .rise:nth-child(4){animation-delay:.24s}.sec.in .rise:nth-child(5){animation-delay:.32s}.sec.in .rise:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{transform:perspective(1200px) rotateX(14deg) translateY(26px) translateZ(-60px);filter:brightness(.6)}to{transform:none;filter:none}}
+
+/* hero */
+.hero{min-height:100svh;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background:url(img/gateway.jpg) center/cover no-repeat;opacity:.55;mask-image:linear-gradient(180deg,#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
+.hero .wrap{position:relative}
+.mega{font:800 clamp(64px,13vw,190px)/.86 var(--f-display);letter-spacing:-.05em;margin:0;color:var(--ink);
+  text-shadow:0 1px 0 #c9c2ff,0 2px 0 #a99cff,0 3px 0 #8c7af2,0 4px 0 #7360dc,0 5px 0 #5b48c2,0 6px 0 #4535a3,0 8px 18px rgba(0,0,0,.6),0 0 60px rgba(139,92,246,.45)}
+.mega .amp{background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 0 #4535a3)}
+.mega .d{color:#bff3d8;text-shadow:0 1px 0 #8ee6b9,0 2px 0 #5fd497,0 3px 0 #35bd7b,0 4px 0 #23a065,0 5px 0 #188553,0 6px 0 #106a42,0 8px 18px rgba(0,0,0,.6),0 0 60px rgba(34,199,122,.4)}
+.hero .sub{font:600 clamp(18px,2vw,26px)/1.3 var(--f-display);margin-top:26px;max-width:30ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.keys{margin-top:34px;color:var(--dim);font:500 12px/1.6 var(--f-mono)}
+.keys kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--mut)}
+
+/* chapter splash */
+.splash{min-height:80svh;text-align:left}
+.splash .num{font:800 clamp(120px,22vw,300px)/.8 var(--f-display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(160,170,255,.35)}
+.splash h2{font-size:clamp(40px,7vw,96px);max-width:none}
+
+/* journey stair */
+.stair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;transform-style:preserve-3d}
+.step3d{position:relative;border-radius:20px;padding:26px 24px;min-width:0;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.step3d:nth-child(1){background:linear-gradient(165deg,#1a1d3c,#0d0f26);transform:rotateY(14deg) translateZ(-40px)}
+.step3d:nth-child(2){background:linear-gradient(165deg,#24206b,#120f3a);transform:translateZ(0)}
+.step3d:nth-child(3){background:linear-gradient(165deg,#5a1f5c,#2a0f33 60%,#3a1a12);transform:rotateY(-14deg) translateZ(-40px)}
+.step3d:hover{transform:translateZ(60px) rotateY(0);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+.step3d .when{font:700 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.step3d h3{font-size:26px;margin:10px 0 14px}
+.step3d .stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.step3d .stat span{font:700 13px/1 var(--f-mono);padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.07)}
+
+/* orchestration stack */
+.orch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.planes{height:520px;position:relative;perspective:1400px;overflow:hidden;min-width:0}
+.planes .rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.planes:hover .rig{transform:rotateX(50deg) rotateZ(-30deg)}
+.plane{position:absolute;left:12%;top:18%;width:76%;height:62%;border-radius:22px;border:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;transform-style:preserve-3d;box-shadow:0 0 50px rgba(0,0,0,.35) inset}
+.plane .pt{font:800 26px/1 var(--f-display)}
+.plane .pd{font:600 12px/1.4 var(--f-mono);letter-spacing:.06em;color:rgba(255,255,255,.8);margin-top:6px;text-transform:uppercase}
+.p1{transform:translateZ(200px);background:linear-gradient(135deg,rgba(61,107,255,.55),rgba(139,92,246,.55) 50%,rgba(226,64,158,.5))}
+.p2{transform:translateZ(100px);background:linear-gradient(135deg,rgba(34,199,122,.45),rgba(24,183,168,.45))}
+.p3{transform:translateZ(0);background:linear-gradient(135deg,rgba(255,138,61,.42),rgba(242,181,68,.38))}
+.beam{position:absolute;left:50%;top:50%;width:4px;height:200px;background:linear-gradient(0deg,rgba(255,255,255,0),#fff);transform-origin:top;transform:rotateX(-90deg);opacity:.5}
+.parties{display:grid;gap:12px}
+.party{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.party i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 16px var(--f-display);font-style:normal;color:#fff}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.strip .panel{padding:18px}
+
+/* comparison table */
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:rgba(12,14,38,.7)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.03)}
+td:first-child{font-weight:700;color:var(--ink)}
+tr.us td{background:rgba(139,92,246,.12)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.d-y{background:var(--em);box-shadow:0 0 10px rgba(34,199,122,.7)}
+.d-q{border:2px dashed var(--dim)}
+.d-p{background:var(--violet)}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;perspective:1200px}
+.rung{border-radius:14px 14px 4px 4px;border:1px solid var(--line);padding:14px 12px;background:linear-gradient(180deg,rgba(139,92,246,.18),rgba(15,18,48,.9));min-width:0;transform:rotateX(8deg);transform-origin:bottom}
+.rung .lv{font:700 11px var(--f-mono);color:var(--mut);letter-spacing:.1em}
+.rung h3{font-size:17px;margin:6px 0}
+.rung p{font-size:13.5px;color:#C5C9EC}
+.rung.r1{height:150px}.rung.r2{height:185px}.rung.r3{height:220px}.rung.r4{height:255px}.rung.r5{height:290px}
+.rung .pin{display:inline-block;margin-top:8px;font:700 10.5px var(--f-mono);padding:4px 7px;border-radius:6px;letter-spacing:.06em}
+.pin.was{background:rgba(255,255,255,.1);color:var(--mut)}
+.pin.now{background:var(--orange);color:#1a0f05}
+.pin.next{background:transparent;border:1px dashed var(--orange);color:var(--orange)}
+
+/* flywheel svg */
+.fly svg{width:100%;height:auto;display:block}
+
+/* browser frame */
+.browser{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#0b0d22;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.25);transform:rotateY(-16deg) rotateX(6deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.browser:hover{transform:none}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#14173a;border-bottom:1px solid var(--line)}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#3a3f6e}
+.browser .bar span{margin-left:12px;font:500 12px var(--f-mono);color:var(--mut);background:#0b0d22;padding:5px 12px;border-radius:7px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser img{display:block;width:100%;height:auto}
+.btabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btn{font:700 13px/1 var(--f-body);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:10px 14px;border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn[aria-pressed="true"],.btn.pri{background:var(--race);border-color:transparent;color:#fff}
+.dntc .btn[aria-pressed="true"],.dntc .btn.pri{background:var(--dnt);color:#04140c}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.feat div{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.03);min-width:0}
+.feat b{display:block;font:700 14px var(--f-display)}
+.feat small{color:var(--mut);font-size:13px;line-height:1.4;display:block;margin-top:4px}
+.video{aspect-ratio:16/9;max-width:100%;border-radius:16px;border:1.5px dashed rgba(255,200,97,.55);display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 50%,rgba(255,200,97,.08),transparent 70%)}
+.video .play{width:70px;height:70px;border-radius:50%;border:2px solid var(--req);display:grid;place-items:center;margin:0 auto 12px}
+.video .play:after{content:"";border-left:20px solid var(--req);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.chap{display:grid;gap:6px;margin-top:12px;counter-reset:c}
+.chap div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:14.5px;color:#CDD1F2}
+.chap div:before{counter-increment:c;content:counter(c,decimal-leading-zero);font:700 12px var(--f-mono);color:var(--orange);padding-top:3px}
+
+/* roadmap lanes */
+.lanes{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:10px;min-width:820px}
+.lanes .hd{font:700 11.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 4px}
+.lanes .hd b{display:block;color:var(--ink);font:700 15px var(--f-display);letter-spacing:0;text-transform:none;margin-top:4px}
+.lane-name{font:800 18px/1.15 var(--f-display);display:flex;align-items:center}
+.cell{border-radius:12px;padding:12px;font-size:14px;color:#D9DCF7;border:1px solid var(--line);min-width:0}
+.cell.a{background:linear-gradient(160deg,rgba(61,107,255,.22),rgba(15,18,48,.85))}
+.cell.m{background:linear-gradient(160deg,rgba(255,138,61,.2),rgba(15,18,48,.85))}
+
+/* adoption */
+.fatigue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.have{display:flex;flex-wrap:wrap;gap:10px}
+.have span{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.04);font-weight:600}
+
+/* miles */
+.miles-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center}
+.cardimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);transform:rotateY(-10deg) rotateX(4deg);box-shadow:0 40px 90px rgba(0,0,0,.5);transition:transform .6s}
+.cardimg:hover{transform:none}
+.cardimg img{display:block;width:100%;height:auto}
+.journey6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.j{border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;font-size:14px;min-width:0;border:1px solid var(--line)}
+.j small{display:block;font:500 11px var(--f-mono);color:var(--mut);margin-top:4px;letter-spacing:.04em}
+.j.e{background:linear-gradient(180deg,rgba(139,92,246,.35),rgba(61,107,255,.15))}
+.j.l{background:rgba(255,138,61,.14);border-style:dashed}
+.brace{display:grid;grid-template-columns:4fr 2fr;gap:8px;margin-top:10px}
+.brace div{border-top:3px solid;padding-top:10px;font-size:14px;color:#D6D9F5}
+.brace .b1{border-color:var(--violet)}.brace .b2{border-color:var(--orange)}
+.brace b{display:block;font:800 16px var(--f-display);color:var(--ink)}
+.earn{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.earnlist{display:grid;gap:6px}
+.earnrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.03);cursor:pointer;color:var(--ink);font:600 14.5px var(--f-body);text-align:left;transition:background .2s,transform .2s}
+.earnrow:hover{background:rgba(139,92,246,.16);transform:translateX(4px)}
+.earnrow .pts{font:700 14px var(--f-mono);color:var(--orange);font-variant-numeric:tabular-nums}
+.earnrow .grp{font:600 10.5px var(--f-mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.earnrow.done{border-color:rgba(255,138,61,.5);background:rgba(255,138,61,.08)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;perspective:1400px}
+.tier{border-radius:18px;padding:20px;min-width:0;border:1px solid rgba(255,255,255,.14);transform-style:preserve-3d;transition:transform .5s,box-shadow .5s;position:relative;overflow:hidden}
+.tier:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-120%);transition:transform .9s}
+.tier:hover:after{transform:translateX(120%)}
+.tier:hover{transform:translateY(-8px) rotateX(6deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.tier.t1{background:linear-gradient(150deg,#3b3f52,#1b1d2a)}
+.tier.t2{background:linear-gradient(150deg,#8a93a8,#3a4054)}
+.tier.t3{background:linear-gradient(150deg,#b98a2a,#5a3d0e)}
+.tier.t4{background:linear-gradient(150deg,#7a4bff,#d23f9c 55%,#ff8a3d)}
+.tier .tn{font:800 22px var(--f-display)}
+.tier .tr{font:700 12px var(--f-mono);opacity:.85;margin-top:2px}
+.tier ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.tier.cur{outline:3px solid #fff;outline-offset:3px}
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.demoSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dstep{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;color:var(--ink);font:700 15px var(--f-body);text-align:left;transition:all .25s}
+.dstep i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);font:700 13px var(--f-mono);flex:none}
+.dstep small{display:block;font:600 12px var(--f-mono);color:var(--orange);margin-top:2px}
+.dstep:hover{border-color:rgba(255,138,61,.6)}
+.dstep.done{background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(226,64,158,.18));border-color:transparent}
+.dstep.done i{background:var(--orange);color:#1a0f05}
+.meter{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--race);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.dntc .meter i{background:var(--dnt)}
+.lb{display:grid;gap:6px;margin-top:10px}
+.lbr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px;transition:all .4s}
+.lbr .r{font:700 12px var(--f-mono);color:var(--mut)}
+.lbr .v{font:700 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.lbr.me{background:linear-gradient(90deg,rgba(255,138,61,.3),rgba(226,64,158,.15));border:1px solid rgba(255,138,61,.5)}
+.hud{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(15,18,48,.88);border:1px solid rgba(255,138,61,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.45);transform-origin:right bottom;transition:transform .3s}
+.hud.bump{transform:scale(1.08)}
+.hud .coin{width:40px;height:40px;border-radius:12px;background:var(--race);display:grid;place-items:center;font:800 13px var(--f-display)}
+.hud .hv{font:800 20px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.hud .ht{font:600 11px var(--f-mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.hud button{background:none;border:0;color:var(--dim);cursor:pointer;font:600 11px var(--f-mono);padding:4px}
+.float{position:fixed;z-index:40;pointer-events:none;font:800 18px var(--f-display);color:var(--orange);text-shadow:0 2px 10px rgba(0,0,0,.6);animation:flt 1.1s ease-out forwards}
+@keyframes flt{from{transform:translateY(0) scale(.8)}to{transform:translateY(-70px) scale(1.15);opacity:0}}
+.props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prop{border-radius:16px;padding:22px 18px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:var(--ink);transition:all .3s}
+.prop b{display:block;font:800 clamp(20px,2vw,26px)/1.1 var(--f-display)}
+.prop small{display:block;color:var(--mut);margin-top:8px;font-size:13.5px}
+.prop[aria-pressed="true"]{background:linear-gradient(140deg,rgba(139,92,246,.35),rgba(255,138,61,.2));border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
+
+/* digital to physical */
+.d2p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.flow3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.fl{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.04);position:relative;min-width:0}
+.fl b{display:block;font:700 15px var(--f-display);margin-bottom:4px}
+.fl p{font-size:13.5px;color:#C5C9EC}
+.fl .k{font:700 11px var(--f-mono);color:var(--orange);letter-spacing:.1em}
+.pass{position:relative;border-radius:20px;overflow:hidden;transform:rotateY(12deg) rotateX(4deg);transition:transform .6s;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.pass:hover{transform:none}
+.pass img{display:block;width:100%;height:auto;filter:saturate(1.1)}
+.pass .tk{position:absolute;left:5%;bottom:7%;width:min(330px,62%);background:rgba(8,10,30,.86);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tk .row{display:flex;justify-content:space-between;gap:10px;font:600 11px var(--f-mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.tk .code{font:800 clamp(18px,2.2vw,26px)/1.1 var(--f-mono);letter-spacing:.08em;margin:6px 0;background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk .bars{display:flex;gap:2px;height:26px;margin-top:8px}
+.tk .bars i{flex:1;background:#fff;opacity:.85}
+
+/* consent mock */
+.consent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.phone{max-width:400px;width:100%;margin:0 auto;border-radius:30px;border:1px solid rgba(255,255,255,.2);padding:16px;background:linear-gradient(180deg,#141838,#0b0d24);box-shadow:0 40px 90px rgba(0,0,0,.5);transform:rotateY(10deg);transition:transform .6s}
+.phone:hover{transform:none}
+.phone .q{font:700 11px var(--f-mono);letter-spacing:.12em;color:var(--mut)}
+.phone h3{margin:6px 0 12px}
+.cbox{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);margin-top:8px;font-size:14px;color:#D6D9F5;cursor:pointer}
+.cbox input{margin-top:3px;accent-color:var(--violet);width:16px;height:16px;flex:none}
+.phone .go{width:100%;margin-top:14px;padding:12px;border-radius:12px;border:0;font:700 14px var(--f-body);background:#2a2e55;color:var(--dim);cursor:not-allowed;transition:all .3s}
+.phone .go.ok{background:var(--race);color:#fff;cursor:pointer}
+.steps6{display:flex;gap:4px;margin-bottom:14px}
+.steps6 i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+.steps6 i.on{background:var(--violet)}
+
+/* vendor */
+.venv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vcard{border-radius:16px;padding:20px;border:1px solid var(--line);min-width:0;background:rgba(255,255,255,.04)}
+.vcard .vn{font:800 24px var(--f-display)}
+.vcard .vw{font:700 11.5px var(--f-mono);color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;perspective:1200px}
+.pc{border-radius:18px;padding:22px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(31,35,84,.9),rgba(12,14,38,.9));min-width:0;transition:transform .4s}
+.pc:hover{transform:translateY(-6px) rotateX(5deg)}
+.pc.hi{border-color:rgba(255,138,61,.6);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 20px 60px rgba(226,64,158,.2)}
+.pc .amt{font:800 38px/1 var(--f-display);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.pc .per{font:600 12px var(--f-mono);color:var(--mut)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font:600 13px var(--f-body);color:var(--mut);display:flex;justify-content:space-between;gap:10px}
+.field label output{font:700 14px var(--f-mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.dntc input[type=range]{accent-color:var(--em)}
+.bars3{display:grid;gap:12px}
+.b3{display:grid;grid-template-columns:130px minmax(0,1fr) 100px;gap:12px;align-items:center;font-size:14px}
+.b3 .tr{height:26px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+.b3 .tr i{display:block;height:100%;border-radius:7px;transition:width .5s}
+.b3 .val{font:700 14px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.person{border-radius:16px;padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);min-width:0}
+.person .av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 18px var(--f-display);margin-bottom:10px}
+.person .role{font:700 11px var(--f-mono);color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+/* naming flip */
+.namebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.letters{display:flex;gap:clamp(6px,1.2vw,14px)}
+.lt{flex:1;aspect-ratio:3/4;max-width:120px;perspective:600px}
+.lt .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.lt .fa,.lt .fb{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:800 clamp(34px,6vw,80px)/1 var(--f-display);border:1px solid rgba(255,255,255,.18)}
+.lt .fa{background:linear-gradient(160deg,#24206b,#0f0d33)}
+.lt .fb{background:linear-gradient(160deg,#5a1f5c,#2a0f33);transform:rotateX(180deg)}
+.lt small{position:absolute;bottom:8%;font:700 clamp(9px,1vw,12px) var(--f-mono);color:var(--mut);letter-spacing:.04em}
+.flipped .lt:nth-child(3) .in{transform:rotateX(180deg)}
+.expansion{font:700 clamp(20px,2.2vw,28px)/1.25 var(--f-display);margin-top:18px}
+.expansion .sw{background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* DNT */
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.evo .panel{position:relative}
+.evo .yr{font:700 12px var(--f-mono);color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.imgband{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.imgband img{display:block;width:100%;height:auto}
+.imgband .cap{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(0deg,rgba(6,7,26,.95),transparent);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.tw .panel h3{display:flex;align-items:center;gap:10px}
+.tw .up{color:var(--em)}.tw .dn{color:#ff8f8f}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.funnel{position:relative;height:250px;perspective:900px}
+.funnel .wall{position:absolute;left:50%;top:20px;width:150px;height:200px;margin-left:-75px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,120,120,.25) 0 12px,rgba(255,120,120,.08) 12px 24px);border:1px solid rgba(255,120,120,.5);transform:rotateY(-24deg);display:grid;place-items:center;text-align:center;font:700 12px var(--f-mono);color:#ffb3b3;padding:10px}
+.funnel .co{position:absolute;border-radius:12px;padding:10px 12px;font:700 13px var(--f-mono);text-align:center}
+.funnel .big1{left:0;top:40px;background:rgba(255,255,255,.1)}
+.funnel .sm1{left:0;top:150px;background:rgba(242,181,68,.2);color:var(--gold)}
+.lane4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:1300px}
+.l4{border-radius:18px;padding:22px 18px;min-width:0;border:1px solid var(--line);transition:transform .45s}
+.l4:nth-child(1){background:linear-gradient(170deg,rgba(34,199,122,.3),rgba(12,14,38,.9));transform:rotateY(12deg)}
+.l4:nth-child(2){background:linear-gradient(170deg,rgba(24,183,168,.3),rgba(12,14,38,.9));transform:rotateY(5deg)}
+.l4:nth-child(3){background:linear-gradient(170deg,rgba(64,170,220,.28),rgba(12,14,38,.9));transform:rotateY(-5deg)}
+.l4:nth-child(4){background:linear-gradient(170deg,rgba(242,181,68,.28),rgba(12,14,38,.9));transform:rotateY(-12deg)}
+.l4:hover{transform:translateZ(40px)}
+.l4 .k{font:800 34px var(--f-display);opacity:.35}
+.mx{display:grid;grid-template-columns:140px repeat(2,minmax(0,1fr));gap:10px;min-width:620px}
+.mx .h{font:700 12px var(--f-mono);color:var(--mut);letter-spacing:.08em;text-transform:uppercase;padding:6px 4px;align-self:end}
+.mx .rl{font:800 17px/1.15 var(--f-display);display:flex;flex-direction:column;justify-content:center}
+.mx .rl small{font:600 12px var(--f-body);color:var(--mut)}
+.mx .c{border-radius:14px;padding:14px;min-height:96px;border:1px solid var(--line);font-size:14px;color:#D6D9F5;transition:transform .35s}
+.mx .c:hover{transform:translateY(-4px) translateZ(20px)}
+.c.g{background:rgba(34,199,122,.08)}.c.b{background:rgba(24,183,168,.16)}.c.m{background:linear-gradient(140deg,rgba(242,181,68,.3),rgba(34,199,122,.18));border-color:rgba(242,181,68,.55)}
+.tag{display:inline-block;font:700 11px var(--f-mono);padding:4px 8px;border-radius:6px;background:var(--gold);color:#1d1404;margin-top:8px}
+.target{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ring{position:relative;width:min(360px,100%);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotateX(18deg)}
+.ring .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ctr b{font:800 64px/1 var(--f-display);display:block}
+.ring .ctr small{color:var(--mut);font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.path4{display:grid;gap:10px}
+.p4{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.p4 i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px var(--f-mono);background:rgba(34,199,122,.18);color:var(--em)}
+.mapq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.query{border-radius:16px;padding:18px;border:1px solid rgba(34,199,122,.4);background:rgba(34,199,122,.06)}
+.query .qq{font:700 18px/1.35 var(--f-display);margin-top:6px}
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.nodes span{aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--dim);display:grid;place-items:center;font:800 20px var(--f-display);color:var(--dim)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fields div{border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.05);font-size:14px;border:1px solid var(--line)}
+.fields b{display:block;font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--em)}
+.track{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-top:18px}
+.track table{min-width:720px}
+.stg{display:inline-block;width:100%;height:10px;border-radius:5px}
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:a}
+.ask{border-radius:16px;padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);min-width:0;position:relative}
+.ask:before{counter-increment:a;content:counter(a,decimal-leading-zero);font:800 30px var(--f-display);color:transparent;-webkit-text-stroke:1.5px var(--orange);display:block;margin-bottom:6px}
+.ask p{font-size:14.5px;color:#CDD1F2;margin-top:6px}
+footer{position:relative;z-index:1;padding:30px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px));color:var(--dim);font-size:13px;text-align:center}
+footer a{color:var(--mut)}
+
+@media (max-width:1100px){
+  .rail{display:none}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .props,.tiers,.who{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .sec{min-height:0;padding-block:80px 60px}
+  .g2,.g3,.g4,.stair,.orch,.fatigue,.miles-hero,.earn,.demo,.d2p,.consent,.calc,.namebox,.gate,.target,.mapq,.tw,.venv,.price,.asks,.evo,.lane4,.feat{grid-template-columns:minmax(0,1fr)}
+  .step3d,.step3d:nth-child(n),.browser,.cardimg,.pass,.phone,.l4:nth-child(n),.rung{transform:none}
+  .planes{height:380px}
+  .flow3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brace{grid-template-columns:minmax(0,1fr)}
+  .ladder{grid-template-columns:minmax(0,1fr)}
+  .rung.r1,.rung.r2,.rung.r3,.rung.r4,.rung.r5{height:auto}
+  .imgband .cap{position:static;grid-template-columns:minmax(0,1fr);background:var(--panel)}
+  .demoSteps{grid-template-columns:minmax(0,1fr)}
+  .b3{grid-template-columns:96px minmax(0,1fr) 84px}
+}
+@media (max-width:520px){
+  .strip,.props,.tiers,.who{grid-template-columns:minmax(0,1fr)}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .hud .ht{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<div class="hud" id="hud" role="status" aria-live="polite" title="AI Miles earned in this demonstration">
+  <div class="coin">AI</div>
+  <div><div class="hv" id="hudv">0</div><div class="ht" id="hudt">Explorer · AI Miles</div></div>
+  <button type="button" id="hudreset" aria-label="Reset AI Miles demo">reset</button>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="sec hero" id="start" data-tone="race" data-label="Start">
+  <div class="bgimg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Extended Global Leadership Team · Redington</div>
+    <h1 class="mega">RACE<br><span class="amp">&amp;</span> <span class="d">DNT</span></h1>
+    <p class="sub">Where we began. What we have built. What it can become.</p>
+    <p class="lede">Two engines of Redington's orchestration strategy: RACE creates the demand, CloudQuarks transacts it, and Digital Native Technologies fill the catalogue.</p>
+    <div class="meta">
+      <span class="chip live">● Live: redington-ace.com</span>
+      <span class="chip live">● Live: cloudquarks.com</span>
+      <span class="chip live">● Live: DNT onboarding portal</span>
+      <span class="chip">Aditya Puri · Global Strategic Marketing</span>
+    </div>
+    <p class="keys">Scroll, or press <kbd>→</kbd> <kbd>←</kbd> to move between scenes. Actions marked with miles add to the counter in the corner.</p>
+  </div>
+</section>
+
+<!-- CHAPTER I -->
+<section class="sec splash" id="race" data-tone="race" data-label="I · RACE">
+  <div class="wrap">
+    <div class="num" aria-hidden="true">I</div>
+    <h2><em>RACE</em></h2>
+    <p class="lede">Redington AI Centre of Excellence. A journey from scattered knowledge to Redington's gateway to AI, and the two things that decide its next stage: adoption and monetisation.</p>
+  </div>
+</section>
+
+<!-- 8. JOURNEY -->
+<section class="sec" id="journey" data-tone="race" data-label="Journey">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">01</span> Inception to today</div>
+    <h2>From scattered knowledge to <em>one gateway to AI</em></h2>
+    <p class="lede">RACE started because Redington's AI knowledge was real but held by country, by team and by vendor. Customers had to travel to a centre to see anything. RACE put the whole journey online first.</p>
+    <div class="stage mt2">
+      <div class="stair">
+        <article class="step3d rise">
+          <div class="when">Where we began</div>
+          <h3>Knowledge in silos</h3>
+          <ul class="clean">
+            <li>Content held by each country and each team</li>
+            <li>Physical centres a customer had to travel to</li>
+            <li>Vendor solutions shown one vendor at a time</li>
+            <li>No shared path from a customer's problem to a solution</li>
+          </ul>
+        </article>
+        <article class="step3d rise">
+          <div class="when">What we have built</div>
+          <h3>Learn, Build, Prove</h3>
+          <ul class="clean">
+            <li><b>Learn:</b> industry walk-throughs, use-case briefs, playbooks, reels, readiness assessment, Ask RACE</li>
+            <li><b>Build:</b> the Build Zone turns a customer problem into a stack across seven layers</li>
+            <li><b>Prove:</b> the saved stack becomes a blueprint at a Physical COE</li>
+            <li>Vendor environments already built for Oracle, AWS and Cisco</li>
+          </ul>
+          <div class="stat"><span>15 industries</span><span>190+ use cases</span><span>80 playbooks</span><span>171+ ecosystem</span></div>
+        </article>
+        <article class="step3d rise">
+          <div class="when">What it can become</div>
+          <h3>Redington's AI gateway and IP</h3>
+          <ul class="clean">
+            <li>The place partners return to, rewarded through AI Miles</li>
+            <li>An agentic marketplace that matches, quotes and orders on CloudQuarks</li>
+            <li>Annual vendor programmes that fund content and centres</li>
+            <li>A knowledge asset Redington owns</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <p class="src">Platform figures from the RACE live platform, November 2026. The home page lists 171+ ISVs, agent makers and platforms in the RACE ecosystem.</p>
+  </div>
+</section>
+
+<!-- ORCHESTRATION -->
+<section class="sec" id="orchestration" data-tone="race" data-label="Orchestration">
+  <div class="wrap orch">
+    <div>
+      <div class="eyebrow"><span class="n">02</span> Orchestration</div>
+      <h2>RACE is where <em>orchestration begins</em></h2>
+      <p class="lede">Orchestration connects four parties on one path. RACE is the front end: the place a customer's business problem first enters Redington, before any product is named.</p>
+      <div class="parties mt">
+        <div class="party"><i style="background:var(--violet)">V</i><div><h3>Vendors and OEMs</h3><p class="lab">Their solutions sit side by side in one stack, and their programmes run through RACE.</p></div></div>
+        <div class="party"><i style="background:var(--em)">D</i><div><h3>Digital Native Technologies</h3><p class="lab">They fill the catalogue and appear in recommended stacks, listed on CloudQuarks.</p></div></div>
+        <div class="party"><i style="background:var(--blue)">P</i><div><h3>Partners</h3><p class="lab">They take a customer problem in and come out with a multi-vendor blueprint.</p></div></div>
+        <div class="party"><i style="background:var(--orange)">C</i><div><h3>Customers</h3><p class="lab">They see their industry's future first, then the solution that fits.</p></div></div>
+      </div>
+      <p class="note mt">Why RACE is core: without a shared front door, each vendor, partner and DNT meets the customer separately. RACE is where all four meet around one problem, and it is the only one of the three layers that creates demand.</p>
+    </div>
+    <div class="planes" aria-label="Three stacked layers: RACE creates demand, CloudQuarks transacts it, partners and customers deploy it">
+      <div class="rig" id="rig">
+        <div class="plane p3"><div class="pt">Partners &amp; customers</div><div class="pd">Sell · deploy · expand · 3,000+ resellers</div></div>
+        <div class="plane p2"><div class="pt">CloudQuarks</div><div class="pd">List · contract · bill · renew</div></div>
+        <div class="plane p1"><div class="pt">RACE</div><div class="pd">Learn · Build · Prove · creates demand</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOMORROW'S CUSTOMERS -->
+<section class="sec" id="tomorrow" data-tone="race" data-label="Tomorrow">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">03</span> Tomorrow's customers and partners</div>
+    <h2>Buyers want <em>outcomes, agents and proof</em></h2>
+    <div class="strip mt">
+      <div class="panel rise"><div class="big">90%</div><p class="lab">of B2B buying intermediated by AI agents by 2028, over US$15 trillion of spend</p></div>
+      <div class="panel rise"><div class="big">33%</div><p class="lab">of enterprise software apps include agentic AI by 2028, up from under 1% in 2024</p></div>
+      <div class="panel rise"><div class="big">&gt;50%</div><p class="lab">of enterprises favour platforms that commit to workflow results by 2028</p></div>
+      <div class="panel rise"><div class="big">34%</div><p class="lab">annual growth in AI spending, Middle East, Türkiye and Africa, US$4.5B to US$14.6B, 2024 to 2028</p></div>
+      <div class="panel rise"><div class="big">US$85B</div><p class="lab">software sold through hyperscaler marketplaces by 2028</p></div>
+    </div>
+    <div class="tbl mt">
+      <table>
+        <thead><tr><th style="width:30%">What they will expect</th><th>How RACE answers</th><th style="width:14%">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Start from the business outcome, not the product</td><td>Ask RACE and industry walk-throughs open with what is changing in the customer's industry</td><td><span class="chip live">Live</span></td></tr>
+          <tr><td>Solutions that work across vendors</td><td>Build Zone assembles a seven-layer stack from Redington marketplaces, vendors and DNTs</td><td><span class="chip live">Live</span></td></tr>
+          <tr><td>See it working before buying</td><td>Blueprint generated with the customer at a Physical COE</td><td><span class="chip live">Singapore</span></td></tr>
+          <tr><td>Agents that research and buy for them</td><td>Agent matching, quoting and ordering through CloudQuarks; agent-to-agent catalogue queries</td><td><span class="chip prop">Proposed</span></td></tr>
+          <tr><td>Confidence their data stays theirs</td><td>Data-use terms and NDA acknowledgement at account creation</td><td><span class="chip prop">Proposed</span></td></tr>
+          <tr><td>Local contracting, currency and support</td><td>Transactions close on CloudQuarks through Redington entities</td><td><span class="chip live">Live</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Sources: Gartner, Top Predictions for IT Organizations and Users in 2026 and Beyond, October 2025; Gartner press releases, June 2025 and April 2026; IDC, AI spending in the Middle East, Türkiye and Africa, January 2025; Canalys, Now and next for hyperscaler marketplaces, August 2024.</p>
+  </div>
+</section>
+
+<!-- 9. DIFFERENTIATION -->
+<section class="sec" id="edge" data-tone="race" data-label="Advantage">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">04</span> Competitive advantage</div>
+    <h2>What RACE gives Redington <em>as a distributor</em></h2>
+    <p class="lede">Global distributors have published AI enablement programmes. RACE is the only one we found that runs from a customer's problem to a transacting catalogue, with physical centres in between.</p>
+    <div class="tbl mt">
+      <table>
+        <thead><tr><th>Capability</th><th>TD SYNNEX<br>Destination AI</th><th>Ingram Micro<br>Xvantage</th><th>Mindware<br>AI unit</th><th>Redington<br>RACE</th></tr></thead>
+        <tbody>
+          <tr><td>Partner AI assessment</td><td><span class="dot d-y"></span> Published</td><td><span class="dot d-y"></span> Published</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> 20-question readiness</td></tr>
+          <tr><td>Use-case workshops and labs</td><td><span class="dot d-y"></span> Game Plan, Cloud Labs</td><td><span class="dot d-y"></span> AI Basecamps</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> 190+ use cases, 80 playbooks</td></tr>
+          <tr><td>Multi-vendor stack from a business problem</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> Build Zone, seven layers</td></tr>
+          <tr><td>Physical AI centre with blueprinting</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> Singapore open; India, Dubai next</td></tr>
+          <tr><td>Catalogue that transacts</td><td><span class="dot d-y"></span> StreamOne</td><td><span class="dot d-y"></span> Xvantage</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-y"></span> CloudQuarks</td></tr>
+          <tr class="us"><td>Agentic buying</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-q"></span> To verify</td><td><span class="dot d-p"></span> Proposed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Indicative, from published programme material: TD SYNNEX press releases, May 2025 and October 2026; Ingram Micro, June 2025; Mindware, 2025 and 2026. "To verify" means not found in published material, not absent. This is not a verified ranking; the full global and regional study is still to be completed.</p>
+
+    <h3 class="mt2">Where Redington stands on AI maturity, and how RACE moved it</h3>
+    <div class="ladder mt">
+      <div class="rung r1"><div class="lv">LEVEL 1</div><h3>Resell</h3><p>Products sold vendor by vendor</p><span class="pin was">Before RACE</span></div>
+      <div class="rung r2"><div class="lv">LEVEL 2</div><h3>Enable</h3><p>Training and content, held by team and country</p><span class="pin was">Before RACE</span></div>
+      <div class="rung r3"><div class="lv">LEVEL 3</div><h3>Assemble</h3><p>Multi-vendor stacks from a business problem</p><span class="pin now">With RACE</span></div>
+      <div class="rung r4"><div class="lv">LEVEL 4</div><h3>Prove</h3><p>Blueprints with customers at physical centres</p><span class="pin now">With RACE</span></div>
+      <div class="rung r5"><div class="lv">LEVEL 5</div><h3>Orchestrate</h3><p>Agents match, quote and order across the ecosystem</p><span class="pin next">Next stage</span></div>
+    </div>
+    <p class="src">Redington's own assessment, for discussion.</p>
+
+    <div class="grid g2 mt2">
+      <div class="imgband rise">
+        <img src="img/coe.jpg" alt="Concept of a Physical AI Centre of Excellence: five curved screens showing a layered technology blueprint, with a specialist and customers" loading="lazy">
+        <div class="cap"><div><h3>Why physical centres matter</h3><p class="lab">Online builds intent. The room builds conviction: the customer's saved stack becomes a blueprint on five large screens, beside Redington specialists. A distributor-run, multi-vendor centre is hard for a single vendor to copy.</p></div><div><p class="lab"><b style="color:var(--ink)">Singapore</b> open for bookings<br><b style="color:var(--ink)">India</b> Bengaluru, linked to AWS investment<br><b style="color:var(--ink)">Dubai</b> Middle East and Africa</p><p class="lab" style="margin-top:6px">Concept visual</p></div></div>
+      </div>
+      <div class="panel fly rise">
+        <h3>RACE as Redington's knowledge and IP</h3>
+        <p>Every action on RACE leaves an asset behind. Over time that becomes something only Redington holds.</p>
+        <svg viewBox="0 0 420 300" role="img" aria-label="Knowledge flywheel: content leads to usage, usage leads to demand signals, demand signals lead to better recommendations, which lead to more content and usage">
+          <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF8A3D"/></marker></defs>
+          <ellipse cx="210" cy="150" rx="150" ry="95" fill="none" stroke="url(#fg)" stroke-width="3" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="0" to="-130" dur="6s" repeatCount="indefinite"/></ellipse>
+          <path d="M330 92 A150 95 0 0 1 352 120" fill="none" stroke="#FF8A3D" stroke-width="3" marker-end="url(#ar)"/>
+          <path d="M90 208 A150 95 0 0 1 68 180" fill="none" stroke="#FF8A3D" stroke-width="3" marker-end="url(#ar)"/>
+          <g font-family="Sora,sans-serif" font-weight="700" font-size="14" fill="#EEF0FF" text-anchor="middle">
+            <rect x="140" y="36" width="140" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="210" y="58">Content</text>
+            <rect x="300" y="133" width="112" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="356" y="155">Usage</text>
+            <rect x="130" y="230" width="160" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="210" y="252">Demand signals</text>
+            <rect x="6" y="133" width="124" height="34" rx="10" fill="#1d2154" stroke="#8B5CF6"/><text x="68" y="155">Better advice</text>
+            <text x="210" y="146" font-size="22" font-weight="800" fill="url(#fg)">RACE IP</text>
+            <text x="210" y="168" font-size="11" font-weight="500" fill="#A3A9D6" font-family="JetBrains Mono,monospace">compounds with every visit</text>
+          </g>
+        </svg>
+        <ul class="clean mt" style="font-size:14px">
+          <li>Seven-layer stack taxonomy and use-case library</li>
+          <li>Readiness assessment and blueprint engine</li>
+          <li>Demand signals: what customers ask for, by industry and country</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PLATFORM -->
+<section class="sec" id="platform" data-tone="race" data-label="Platform">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">05</span> The platform, live</div>
+    <h2>See what it does, and <em>why it matters</em></h2>
+    <div class="grid g2 mt" style="align-items:start">
+      <div class="stage">
+        <div class="btabs" role="group" aria-label="Choose a screen">
+          <button class="btn" type="button" aria-pressed="true" data-shot="race_home" data-url="redington-ace.com">Home: Ask RACE</button>
+          <button class="btn" type="button" aria-pressed="false" data-shot="race_signup" data-url="redington-ace.com/signup">Conversational onboarding</button>
+        </div>
+        <div class="browser" data-tilt>
+          <div class="bar"><i></i><i></i><i></i><span id="burl">redington-ace.com</span></div>
+          <img id="bimg" src="img/shot_race_home.jpg" alt="RACE home page: Explore the future of your industry, with Ask RACE prompt and industry cards" loading="lazy">
+        </div>
+        <p class="src">Screens captured from redington-ace.com on 30 November 2026. <a href="https://redington-ace.com/" target="_blank" rel="noopener">Open RACE</a></p>
+      </div>
+      <div>
+        <div class="feat">
+          <div><b>Ask RACE</b><small>Questions answered from Redington's catalogue</small></div>
+          <div><b>Explore by industry</b><small>Construction, BFSI, retail, healthcare and more</small></div>
+          <div><b>Use cases</b><small>190+ briefs with the business case</small></div>
+          <div><b>Industry stories</b><small>What is changing, sector by sector</small></div>
+          <div><b>Resources and reels</b><small>Playbooks, talk tracks and short video</small></div>
+          <div><b>Build Zone</b><small>Problem in, seven-layer stack out</small></div>
+          <div><b>Virtual COE</b><small>The centre experience online</small></div>
+          <div><b>Visit an AI COE</b><small>Book a session at a physical centre</small></div>
+          <div><b>Responsible AI</b><small>Ethics guidance inside the portal</small></div>
+        </div>
+        <p class="note mt">Onboarding asks six questions and routes each person by journey: customers to industry outcomes, partners to the Build Zone, vendors to dedicated environments.</p>
+      </div>
+    </div>
+    <div class="grid g2 mt2" style="align-items:start">
+      <div class="video" role="img" aria-label="Placeholder for the walkthrough video">
+        <div><div class="play"></div><b style="color:var(--req)">Walkthrough video, to be added</b><p class="lab">Fallback to the live demonstration. Several use cases, by industry.</p></div>
+      </div>
+      <div class="panel">
+        <h3>Walkthrough storyline</h3>
+        <div class="chap">
+          <div>A leader names an industry and a customer problem from the room</div>
+          <div>Ask RACE shows what is changing in that industry</div>
+          <div>Readiness assessment scores the customer in 20 questions</div>
+          <div>Build Zone proposes the stack, layer by layer, with a DNT from CloudQuarks</div>
+          <div>The stack is saved as a customer requirement and becomes a blueprint</div>
+          <div>A Physical COE visit is booked, and the miles appear on screen</div>
+        </div>
+        <div class="req mt">Content required <span>Walkthrough video, reels to feature, and the use cases for the demo by industry</span></div>
+      </div>
+    </div>
+    <div class="panel mt">
+      <h3>Shows we can think ahead and ship</h3>
+      <p class="lab">RACE keeps changing in production. Each capability below is in the live product or on the proposed path.</p>
+      <div class="have mt">
+        <span>Ask RACE <span class="chip live">Live</span></span>
+        <span>Build Zone <span class="chip live">Live</span></span>
+        <span>Conversational onboarding <span class="chip live">Live</span></span>
+        <span>Virtual COE <span class="chip live">Live</span></span>
+        <span>COE booking <span class="chip live">Live</span></span>
+        <span>Vendor environments <span class="chip live">Oracle · AWS · Cisco</span></span>
+        <span>AI Miles <span class="chip prop">Proposed</span></span>
+        <span>Blueprint access codes <span class="chip prop">Proposed</span></span>
+        <span>Agent match, quote, order <span class="chip prop">Proposed</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. ROADMAP -->
+<section class="sec" id="roadmap" data-tone="race" data-label="Roadmap">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">06</span> The two bottlenecks</div>
+    <h2>The application is built. Now: <em>adoption and monetisation</em></h2>
+    <div class="grid g2 mt">
+      <div class="panel rise"><h3 style="color:#9db3ff">Adoption</h3><p>How do we get partners to use RACE, and to keep coming back?</p></div>
+      <div class="panel rise"><h3 style="color:#ffb27a">Monetisation</h3><p>How do we turn usage into value that vendors fund year after year?</p></div>
+    </div>
+    <div class="tbl mt" style="padding:14px">
+      <div class="lanes">
+        <div></div>
+        <div class="hd">Phase 1<b>Familiarise</b>Nov to Dec 2026</div>
+        <div class="hd">Phase 2<b>Open to partners</b>Jan to Mar 2027</div>
+        <div class="hd">Phase 3<b>Monetise</b>Apr to Sep 2027</div>
+        <div class="hd">Phase 4<b>Agentic</b>Oct 2027 to Mar 2028</div>
+        <div class="lane-name" style="color:#9db3ff">Adoption</div>
+        <div class="cell a">Every Redington team onboarded. Singapore COE taking bookings.</div>
+        <div class="cell a">Selected partners invited. AI Miles pilot. Data terms at sign-up. India COE.</div>
+        <div class="cell a">Tiers and leaderboard live. Blueprint codes carry the journey into the COE.</div>
+        <div class="cell a">Open to all partners. Agents guide each journey.</div>
+        <div class="lane-name" style="color:#ffb27a">Monetisation</div>
+        <div class="cell m">Oracle, AWS and Cisco environments used as references.</div>
+        <div class="cell m">Microsoft blueprint and funding case. Vendor programme offer defined.</div>
+        <div class="cell m">First annual vendor programmes. Dubai COE. DNT business unit starts.</div>
+        <div class="cell m">Agent matching, quoting and ordering on CloudQuarks.</div>
+      </div>
+    </div>
+    <div class="req mt">Content required <span>Confirmation of phase dates, and the opening dates for the India and Dubai Physical COEs</span></div>
+  </div>
+</section>
+
+<!-- 12. ADOPTION -->
+<section class="sec" id="adoption" data-tone="race" data-label="Adoption">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">07</span> The adoption question</div>
+    <h2>Why would a partner <em>come back</em> to RACE?</h2>
+    <p class="lede">Building an AI application has become easy. Getting people to use it, when they already feel AI fatigue, is the hard part. Features alone do not bring people back.</p>
+    <div class="fatigue mt">
+      <div class="panel">
+        <h3>What we already offer</h3>
+        <div class="have mt">
+          <span>AI Yellow Pages</span><span>Reels</span><span>Resources</span><span>Workspace creation</span><span>Use cases</span><span>Playbooks</span><span>Build Zone</span>
+        </div>
+        <h3 class="mt">What has pushed usage so far</h3>
+        <ul class="clean mt">
+          <li>An incentive programme we tested, which sent audiences to RACE</li>
+          <li>Physical COEs, which give partners a reason to build before a visit</li>
+        </ul>
+      </div>
+      <div class="panel" style="background:linear-gradient(160deg,rgba(139,92,246,.3),rgba(226,64,158,.16) 60%,rgba(12,14,38,.9))">
+        <h3>What is missing: a reason to return</h3>
+        <p class="mt">Saying "come to RACE to build your AI capabilities" starts the story but does not finish it. Partners need to see progress, earn privileges and feel recognised each time they return.</p>
+        <p class="expansion" style="font-size:clamp(24px,2.6vw,34px)">RACE should become every partner's <span class="sw">gateway to AI</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13-17. AI MILES -->
+<section class="sec" id="miles" data-tone="race" data-label="AI Miles">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">08</span> Proposed: AI Miles <span class="chip prop">Proposed · not approved</span></div>
+    <div class="miles-hero">
+      <div>
+        <h2>Earn <em>AI Miles</em> for every step of the journey</h2>
+        <p class="lede">Like airline miles, partners earn as they use RACE and move forward. The aim is to reward the early steps that lead to a deal, and not only the deal at the end.</p>
+        <p class="src">Working name in discussion: "AIles", short for AI Miles. Spelling and branding not yet confirmed.</p>
+      </div>
+      <div class="stage"><div class="cardimg" data-tilt><img src="img/miles.jpg" alt="Concept AI Miles membership cards in four tiers: Explorer, Builder, Architect, Master" loading="lazy"></div></div>
+    </div>
+
+    <h3 class="mt2">Two programmes, two parts of the journey</h3>
+    <div class="journey6 mt">
+      <div class="j e">Exploration<small>RACE</small></div>
+      <div class="j e">Experience<small>RACE · COE</small></div>
+      <div class="j e">Industry focus<small>RACE</small></div>
+      <div class="j e">Ecosystem<small>RACE</small></div>
+      <div class="j l">Pilot<small>Deal stage</small></div>
+      <div class="j l">Deployment<small>Deal stage</small></div>
+    </div>
+    <div class="brace">
+      <div class="b1"><b>AI Miles</b>Rewards usage within RACE: exploring, assessing, building, generating blueprints and visiting a COE.</div>
+      <div class="b2"><b>Deployment incentive</b>Rewards the commercial outcome, much later, through the existing partner incentive programme.</div>
+    </div>
+    <p class="src">The transcript refers to the deployment programme as "tech startup"; this may be TechCitadel, the rewards and deal registration platform on CloudQuarks. Name to confirm.</p>
+
+    <div class="earn mt2">
+      <div>
+        <h3>How miles are earned <span class="chip ill">Illustrative values</span></h3>
+        <p class="lab">Click any action to add its miles to the counter.</p>
+        <div class="earnlist mt" id="earnlist"></div>
+      </div>
+      <div>
+        <h3>Tiers and benefits <span class="chip ill">Proposed</span></h3>
+        <p class="lab">Benefits that build capability, not just cash. Who funds them is a separate decision.</p>
+        <div class="tiers mt" id="tiers" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. DEMO RUN -->
+<section class="sec" id="demo" data-tone="race" data-label="Demo miles">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">09</span> Miles during the demonstration</div>
+    <h2>Watch the journey <em>turn into miles</em></h2>
+    <p class="lede">As each step of the live demo is completed, the points add up in the background. At the end the partner sees what the journey earned, the tier it reached and what that tier unlocks.</p>
+    <div class="demo mt">
+      <div>
+        <div class="demoSteps" id="demoSteps"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn pri" type="button" id="autoplay">Play the full demo journey</button>
+          <button class="btn" type="button" id="demoReset">Start again</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="lab mono" style="letter-spacing:.1em;text-transform:uppercase">This journey</div>
+        <div class="big" id="dmiles">0</div>
+        <div class="lab" id="dtier">Explorer tier</div>
+        <div class="meter"><i id="dmeter"></i></div>
+        <p class="lab" id="dnext">2,000 miles to Builder</p>
+        <h3 class="mt" style="font-size:16px">Leaderboard <span class="chip ill">Example data</span></h3>
+        <div class="lb" id="lb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. PROPOSITION -->
+<section class="sec" id="proposition" data-tone="race" data-label="Proposition">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">10</span> The proposition</div>
+    <h2>Emirates says "Fly Better". What does <em>RACE say</em>?</h2>
+    <p class="lede">One clear line that tells a partner what they gain: better capability, and more growth, each time they use RACE. "AI Master" came up as a direction; the wording needs more thought. Candidates to test:</p>
+    <div class="props mt" id="props">
+      <button class="prop" type="button" aria-pressed="true"><b>Build Better with AI</b><small>Closest to "Fly Better". Plain and active.</small></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Become an AI Master</b><small>Ties the line to the top tier and to progression.</small></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Every step counts</b><small>Speaks to miles earned for early steps.</small></button>
+      <button class="prop" type="button" aria-pressed="false"><b>Your gateway to AI</b><small>States RACE's role in the partner's business.</small></button>
+    </div>
+    <p class="expansion mt2" id="propOut" aria-live="polite">RACE · <span class="sw">Build Better with AI</span></p>
+  </div>
+</section>
+
+<!-- 18. DIGITAL TO PHYSICAL -->
+<section class="sec" id="physical" data-tone="race" data-label="Web to COE">
+  <div class="wrap d2p">
+    <div>
+      <div class="eyebrow"><span class="n">11</span> Digital to physical</div>
+      <h2>Start online. <em>Continue in the room.</em></h2>
+      <p class="lede">RACE moves beyond a web page. The work a partner does online is recorded, and is waiting when they walk into the COE.</p>
+      <div class="flow3">
+        <div class="fl"><div class="k">ONLINE</div><b>Explore</b><p>Industry, readiness score, problem</p></div>
+        <div class="fl"><div class="k">ONLINE</div><b>Blueprint</b><p>Stack built and saved for the customer</p></div>
+        <div class="fl"><div class="k">PHASE 1</div><b>Access code</b><p>A code opens the saved blueprint at the centre</p></div>
+        <div class="fl"><div class="k">PHASE 2</div><b>Open access</b><p>Journey opens more widely, with no code needed</p></div>
+      </div>
+      <p class="note mt">The visit continues the online journey. Each COE visit also earns miles.</p>
+    </div>
+    <div class="stage">
+      <div class="pass" data-tilt>
+        <img src="img/coe.jpg" alt="" loading="lazy">
+        <div class="tk">
+          <div class="row"><span>Blueprint pass</span><span>Singapore COE</span></div>
+          <div class="code">RACE·SG·4821</div>
+          <div class="row"><span>Retail · 7 layers</span><span>Example</span></div>
+          <div class="bars" aria-hidden="true" id="barcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19. DATA TRUST -->
+<section class="sec" id="trust" data-tone="race" data-label="Data trust">
+  <div class="wrap consent">
+    <div>
+      <div class="eyebrow"><span class="n">12</span> Partner data confidence <span class="chip prop">Proposed requirement</span></div>
+      <h2>"Will my customer's details <em>reach another partner</em>?"</h2>
+      <p class="lede">A partner enters a customer's requirements to generate a blueprint. Then they worry about what Redington does with them. We answer that concern inside the experience, at account creation.</p>
+      <ul class="clean mt">
+        <li>State what data is collected, and why</li>
+        <li>Commit that a partner's customer details are never shared with another partner</li>
+        <li>Ask for an NDA acknowledgement before the first blueprint</li>
+      </ul>
+      <p class="src">Not yet in place: the terms, the NDA and the technical controls behind them still need to be confirmed and built.</p>
+    </div>
+    <div class="stage">
+      <form class="phone" id="consentForm" data-tilt>
+        <div class="steps6" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="q">QUESTION 6 / 6 · PERMISSIONS</div>
+        <h3>Your data, your customers</h3>
+        <label class="cbox"><input type="checkbox" id="c1"> I understand RACE stores my profile and the customer requirements I save, to build blueprints and book COE visits.</label>
+        <label class="cbox"><input type="checkbox" id="c2"> Redington keeps my customers' details confidential and does not share them with any other partner.</label>
+        <label class="cbox"><input type="checkbox" id="c3"> I accept the RACE non-disclosure agreement.</label>
+        <button class="go" type="submit" id="goBtn" disabled>Create my RACE access</button>
+        <p class="lab" style="font-size:12px;margin-top:8px" id="consentMsg">Mock-up. Tick all three to continue (+100 miles).</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 20-22. VENDOR -->
+<section class="sec" id="vendors" data-tone="race" data-label="Vendors">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">13</span> Monetisation</div>
+    <h2>Vendor environments, <em>funded every year</em></h2>
+    <p class="lede">Dedicated vendor environments exist already. The next step is a model where an OEM invests in its RACE environment annually, with resources, use cases, features, testimonials and a link to the physical COE.</p>
+    <div class="venv mt">
+      <div class="vcard rise"><div class="vn">Oracle</div><div class="vw">Built · supported a contract pitch</div><p class="lab mt">The reference to share with new vendors.</p></div>
+      <div class="vcard rise"><div class="vn">AWS</div><div class="vw">Built · linked to the Bengaluru COE</div><p class="lab mt">Tied to AWS's investment in the India centre.</p></div>
+      <div class="vcard rise"><div class="vn">Cisco</div><div class="vw">Built</div><p class="lab mt">Third environment in production.</p></div>
+    </div>
+
+    <h3 class="mt2">Sell a programme, not a page <span class="chip ill">Indicative · not final prices</span></h3>
+    <div class="price mt">
+      <div class="pc rise"><div class="lab mono">ENVIRONMENT</div><div class="amt">US$60K</div><div class="per">a year</div><ul class="clean mt"><li>Dedicated vendor zone and stack builder</li><li>Resources, use cases, testimonials</li><li>Workspace reporting</li></ul></div>
+      <div class="pc rise"><div class="lab mono">ENVIRONMENT + ACTIVATION</div><div class="amt">US$80K</div><div class="per">a year</div><ul class="clean mt"><li>Everything in Environment</li><li>Scheduled partner events and training</li><li>COE sessions</li></ul></div>
+      <div class="pc hi rise"><div class="lab mono">FULL PROGRAMME</div><div class="amt">US$100K</div><div class="per">a year</div><ul class="clean mt"><li>Events and partner recruitment</li><li>Technical training and demand generation</li><li>Vendor showcase at the COE</li><li>Reported: leads, recruits, people trained</li></ul></div>
+    </div>
+    <p class="src">US$60,000, US$80,000 and US$100,000 were discussed as options to explore. The earlier EGLT draft used US$30,000, US$90,000 and US$250,000; the two need to be reconciled.</p>
+
+    <div class="calc mt2 panel">
+      <div>
+        <h3>How vendor programmes justify the investment <span class="chip ill">Hypothetical</span></h3>
+        <p class="lab">The training-room model: vendor-supported sessions pay for the room. The same thinking applies to RACE and the AI COEs.</p>
+        <div class="field"><label for="ses">Vendor-supported sessions a month <output id="sesO">30</output></label><input type="range" id="ses" min="5" max="60" value="30"></div>
+        <div class="field"><label for="fee">Fee per session <output id="feeO">US$2,000</output></label><input type="range" id="fee" min="500" max="5000" step="250" value="2000"></div>
+        <div class="field"><label for="cost">Supplier cost <output id="costO">50%</output></label><input type="range" id="cost" min="20" max="80" step="5" value="50"></div>
+      </div>
+      <div class="bars3" id="calcOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23. MICROSOFT -->
+<section class="sec" id="microsoft" data-tone="race" data-label="Microsoft">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">14</span> Next opportunity <span class="chip prop">Funding not committed</span></div>
+    <h2>A Microsoft experience on <em>RACE and AI Exchange</em></h2>
+    <p class="lede">Microsoft Asia has discussed a dedicated Microsoft experience. Their contact can make a case for funding once we bring a blueprint and agree what we build together.</p>
+    <div class="who mt">
+      <div class="person rise"><div class="av" style="background:var(--orange);color:#1a0f05">N</div><h3>Nehal</h3><div class="role">Drives the engagement</div></div>
+      <div class="person rise"><div class="av" style="background:#2b6cff">S</div><h3>Shweta</h3><div class="role">Microsoft Asia</div></div>
+      <div class="person rise"><div class="av" style="background:var(--violet)">J</div><h3>Juned</h3><div class="role">For RACE</div></div>
+      <div class="person rise"><div class="av" style="background:var(--em);color:#04140c">S</div><h3>Supriya</h3><div class="role">For AI Exchange</div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="panel">
+        <h3>What the meeting must define</h3>
+        <ul class="clean mt">
+          <li>A Microsoft storefront on AI Exchange</li>
+          <li>A dedicated Microsoft environment within RACE</li>
+          <li>A plan to supply and refresh content regularly</li>
+          <li>A blueprint that supports Microsoft's funding case</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What a programme could include</h3>
+        <ul class="clean mt">
+          <li>Scheduled events and partner recruitment</li>
+          <li>Technical training and demand generation</li>
+          <li>Microsoft offerings showcased, with Microsoft use cases</li>
+          <li>Around US$100,000 a year, as an illustration</li>
+        </ul>
+        <p class="note mt">Share the Oracle environment as the reference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 24. NAMING -->
+<section class="sec" id="naming" data-tone="race" data-label="Naming">
+  <div class="wrap namebox">
+    <div>
+      <div class="eyebrow"><span class="n">15</span> The name</div>
+      <h2>RACE stays. <em>The C is open.</em></h2>
+      <p class="lede">One suggestion was to change "Centre of Excellence" to "Core of Excellence". The wording can be considered; the RACE name remains.</p>
+      <p class="expansion" id="exp">Redington AI <span class="sw" id="expC">Centre</span> of Excellence</p>
+      <button class="btn mt" type="button" id="flipBtn">Show "Core"</button>
+      <p class="src">No final decision recorded.</p>
+    </div>
+    <div class="letters" id="letters" aria-hidden="true">
+      <div class="lt"><div class="in"><div class="fa">R<small>Redington</small></div><div class="fb">R</div></div></div>
+      <div class="lt"><div class="in"><div class="fa">A<small>AI</small></div><div class="fb">A</div></div></div>
+      <div class="lt"><div class="in"><div class="fa">C<small>Centre</small></div><div class="fb">C<small>Core</small></div></div></div>
+      <div class="lt"><div class="in"><div class="fa">E<small>Excellence</small></div><div class="fb">E</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER II -->
+<section class="sec splash dntc" id="dnt" data-tone="dnt" data-label="II · DNT">
+  <div class="wrap">
+    <div class="num" aria-hidden="true" style="-webkit-text-stroke-color:rgba(34,199,122,.4)">II</div>
+    <h2><em>Digital Native Technologies</em></h2>
+    <p class="lede">Software companies born in the cloud and in AI, sold by subscription or consumption, taken to market digitally. How Redington moves from carrying ISVs to scaling an ecosystem.</p>
+  </div>
+</section>
+
+<!-- 25. EVOLUTION -->
+<section class="sec dntc" id="evolution" data-tone="dnt" data-label="ISV to DNT">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">16</span> History</div>
+    <h2>From the ISV motion to <em>DNT</em></h2>
+    <p class="lede">The earlier ISV motion ran before its two real bottlenecks were understood. The DNT approach solves those first, and sits inside Redington's orchestration strategy from day one.</p>
+    <div class="evo mt">
+      <div class="panel rise"><div class="yr">Then</div><h3>ISV motion</h3><p class="mt">Licence and renewal, tiered resale, Redington as distributor of record. Every company went through the same process.</p></div>
+      <div class="panel rise"><div class="yr">Lesson 1</div><h3>Onboarding</h3><p class="mt">A US$100M vendor and a startup with no revenue faced the same process.</p></div>
+      <div class="panel rise"><div class="yr">Lesson 2</div><h3>After onboarding</h3><p class="mt">No end-customer touch, partners busy with larger deals, no shared roadmap.</p></div>
+      <div class="panel rise" style="border-color:rgba(34,199,122,.5)"><div class="yr">Now</div><h3>DNT</h3><p class="mt">Subscription and consumption. Marketplace, partner and direct routes. Redington as orchestrator, run as a business unit.</p></div>
+    </div>
+    <div class="grid g3 mt">
+      <div class="panel"><div class="big">70</div><p class="lab">ISVs nurtured to September 2026</p></div>
+      <div class="panel"><div class="big">77</div><p class="lab">DNTs on the CloudQuarks marketplace today</p></div>
+      <div class="panel"><div class="big">90 days</div><p class="lab">Target from signature to first revenue; GoComet is the first on the clock</p></div>
+    </div>
+    <p class="src">77 from cloudquarks.com/marketplace, 30 November 2026. The earlier deck counted 25 "scale" DNTs, excluding global vendors; the two definitions need one funnel.</p>
+  </div>
+</section>
+
+<!-- 26. MARKET -->
+<section class="sec dntc" id="market" data-tone="dnt" data-label="Market">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">17</span> Market and competition</div>
+    <h2>Software buying is moving to <em>marketplaces</em></h2>
+    <div class="grid g3 mt">
+      <div class="panel rise"><div class="big">US$85B</div><p class="lab">Enterprise software through hyperscaler marketplaces by 2028, from US$16B in 2023: about 40% a year</p></div>
+      <div class="panel rise"><div class="big">&gt;50%</div><p class="lab">Share of hyperscaler marketplace sales through the channel by 2027</p></div>
+      <div class="panel rise"><div class="big">14.9%</div><p class="lab">DNT gross margin in the business plan, against 6% for SSG</p></div>
+    </div>
+    <div class="tw mt">
+      <div class="panel"><h3><span class="up">▲</span> What supports the opportunity</h3><ul class="clean mt"><li>Buyers moving to marketplaces and consumption</li><li>Wave of AI-native software companies needing new markets</li><li>Governments funding their own tech companies to go abroad</li><li>Redington entities, credit and 3,000+ resellers already in place</li></ul></div>
+      <div class="panel"><h3><span class="dn">▼</span> What could hold it back</h3><ul class="clean mt"><li>Listing revenue needs volume</li><li>Partners focus on larger opportunities</li><li>Startup credit and compliance risk across markets</li><li>We cannot yet match a DNT to the right partners</li></ul></div>
+    </div>
+    <div class="tbl mt">
+      <table>
+        <thead><tr><th>Peer ecosystem</th><th>Type</th><th>Where to compare</th></tr></thead>
+        <tbody>
+          <tr><td>AWS, Microsoft and Google Cloud marketplaces</td><td>Hyperscaler</td><td>Co-sell programmes, private offers, channel resale</td></tr>
+          <tr><td>TD SYNNEX StreamOne</td><td>Global distributor</td><td>ISV onboarding, AI Skills Marketplace</td></tr>
+          <tr><td>Ingram Micro Xvantage</td><td>Global distributor</td><td>Platform-led onboarding and partner reach</td></tr>
+          <tr><td>Pax8, AppDirect</td><td>Cloud marketplace</td><td>SaaS listing, MSP reach, billing</td></tr>
+          <tr><td>Mindware and other regional players</td><td>Regional distributor</td><td>Middle East and Africa partner coverage</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="req mt">Content required <span>Market study of peers and regional competitors: their programmes, ecosystems and the markets each covers. This table is a starting list, not findings.</span></div>
+    <p class="src">Source: Canalys, Now and next for hyperscaler marketplaces, August 2024; Redington DNT Business Plan.</p>
+  </div>
+</section>
+
+<!-- 27. ACCELERATOR -->
+<section class="sec dntc" id="accelerator" data-tone="dnt" data-label="Accelerator">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">18</span> Redington as accelerator</div>
+    <h2>The scale partner, <em>not another incubator</em></h2>
+    <div class="imgband mt rise">
+      <img src="img/ecosystem.jpg" alt="Concept: a central hub connected by light bridges to many software company islands of different sizes" loading="lazy">
+      <div class="cap">
+        <div><h3>For AI-native companies</h3><p class="lab">One agreement and one listing reach many markets. Local billing, credit and collections are handled. Channel and marketing run as services. A place in RACE stacks and at the COEs.</p></div>
+        <div><h3>For venture capital</h3><p class="lab">Portfolio companies earn revenue in new markets without opening entities. Expansion is less risky. Demand data shows where each company sells.</p></div>
+      </div>
+    </div>
+    <div class="grid g4 mt">
+      <div class="panel"><h3>Microsoft AI Accelerate</h3><p class="lab">With BLOCK71 and NUS. Up to 150 AI startups in three years.</p></div>
+      <div class="panel"><h3>HP Garage 2.0</h3><p class="lab">Hosted on HP's Singapore campus, partners in 21 countries.</p></div>
+      <div class="panel"><h3>HPE InnovateNext</h3><p class="lab">About 12 startups co-selected with the agency.</p></div>
+      <div class="panel"><h3>NVIDIA, Google AI First</h3><p class="lab">Vendor plus operator, equity-free.</p></div>
+    </div>
+    <p class="note mt">Where Redington goes further: those programmes open a network. Redington adds a route that transacts, with local contracting and billing, a marketplace listing, partner credit and renewals in each market.</p>
+  </div>
+</section>
+
+<!-- 28. ONBOARDING -->
+<section class="sec dntc" id="onboarding" data-tone="dnt" data-label="Self-Launch">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">19</span> Bottleneck 1: onboarding</div>
+    <h2>One process for a giant and a startup <em>kept startups out</em></h2>
+    <div class="gate mt">
+      <div class="panel">
+        <div class="funnel" aria-label="A US$100 million vendor and a startup with no revenue facing the same legacy onboarding wall">
+          <div class="co big1">US$100M vendor</div>
+          <div class="co sm1">Startup, US$0</div>
+          <div class="wall">SAME LEGACY PROCESS<br>for every provider</div>
+        </div>
+        <ul class="clean">
+          <li>Built processes and platforms to simplify onboarding</li>
+          <li>AI made those platforms faster to build and launch</li>
+          <li>Less friction lets far more DNTs into the ecosystem</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="browser" data-tilt style="transform:rotateY(14deg) rotateX(5deg)">
+          <div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com/workspaces</span></div>
+          <img src="img/shot_dnt_register.jpg" alt="DNT onboarding portal: put your software in front of Redington's partners, sign NDA and distribution agreement in the portal, list on CloudQuarks" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="grid g4 mt">
+      <div class="panel"><div class="lab mono">01</div><h3>Register</h3><p class="lab">The DNT registers its organisation online</p></div>
+      <div class="panel"><div class="lab mono">02</div><h3>Sign</h3><p class="lab">NDA and distribution agreement, in the portal</p></div>
+      <div class="panel"><div class="lab mono">03</div><h3>Vet</h3><p class="lab">Technical and commercial review, 5 to 7 business days</p></div>
+      <div class="panel"><div class="lab mono">04</div><h3>List</h3><p class="lab">Live on CloudQuarks, about two weeks from application</p></div>
+    </div>
+    <p class="src">Steps and timings as published on the DNT onboarding portal and cloudquarks.com/for-isvs, 30 November 2026.</p>
+  </div>
+</section>
+
+<!-- 29. SELF-SCALE -->
+<section class="sec dntc" id="selfscale" data-tone="dnt" data-label="Self-Scale">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">20</span> Bottleneck 2: after onboarding</div>
+    <h2>Open Redington's channel to the DNT, <em>as a paid service</em></h2>
+    <p class="lede">Once listed, a DNT can use Redington's core channel capabilities to scale. We open access to the channel; the services come at a fee, which creates a marketplace revenue line.</p>
+    <div class="lane4 mt">
+      <div class="l4"><div class="k">01</div><h3>Identify</h3><p class="lab">The right resellers for each solution, from Redington's channel data</p></div>
+      <div class="l4"><div class="k">02</div><h3>Recruit</h3><p class="lab">Two to three partners per region</p></div>
+      <div class="l4"><div class="k">03</div><h3>Engage</h3><p class="lab">Packaged programmes, training and joint marketing</p></div>
+      <div class="l4"><div class="k">04</div><h3>Manage</h3><p class="lab">From onboarding to revenue, with deal registration</p></div>
+    </div>
+    <p class="src">The transcript's exact label for this component is unclear; earlier material calls it Self-Scale and Channel as a Service.</p>
+  </div>
+</section>
+
+<!-- 30. CATEGORIES -->
+<section class="sec dntc" id="categories" data-tone="dnt" data-label="Categories">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">21</span> Categorisation</div>
+    <h2>Volume for the ecosystem, <em>must-haves for Redington</em></h2>
+    <p class="lede">DNTs are sorted two ways: horizontal or vertical solution, and strategic importance.</p>
+    <div class="tbl mt" style="padding:14px;border:0;background:none">
+      <div class="mx">
+        <div></div><div class="h">Horizontal · every industry</div><div class="h">Vertical · one industry, deep</div>
+        <div class="rl">Good to have<small>Smaller startups, the volume base</small></div>
+        <div class="c g">Cybersecurity, data, DevOps, integration and AI agents in volume. Listing only.</div>
+        <div class="c g">Industry startups listed for discovery. Listing only.</div>
+        <div class="rl">Better to have<small>Mid-tier companies</small></div>
+        <div class="c b">Listing plus channel services as they grow.</div>
+        <div class="c b">Listing plus services, sold into their industry.</div>
+        <div class="rl">Must-have<small>Strategically important</small></div>
+        <div class="c m">Full go-to-market with commitments on both sides.</div>
+        <div class="c m">Full go-to-market, sold direct by Redington.<br><span class="tag">GoComet · logistics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 31. REVENUE -->
+<section class="sec dntc" id="revenue" data-tone="dnt" data-label="Revenue">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">22</span> Revenue model</div>
+    <h2>Listing fees and channel services <em>only work at volume</em></h2>
+    <p class="lede">Marketplace listing fees can become a new revenue stream, and channel services a second. Building that revenue and driving adoption will be hard; the right partners and programmes have to be in place.</p>
+    <div class="calc panel mt">
+      <div>
+        <h3>Volume sensitivity <span class="chip ill">Illustrative · no final fee structure</span></h3>
+        <div class="field"><label for="nd">DNTs listed <output id="ndO">77</output></label><input type="range" id="nd" min="10" max="250" step="1" value="77"></div>
+        <div class="field"><label for="lf">Listing fee a month <output id="lfO">US$1,000</output></label><input type="range" id="lf" min="0" max="2000" step="100" value="1000"></div>
+        <div class="field"><label for="cs">Share also buying channel services <output id="csO">20%</output></label><input type="range" id="cs" min="0" max="100" step="5" value="20"></div>
+        <div class="field"><label for="cf">Channel services a month <output id="cfO">US$2,000</output></label><input type="range" id="cf" min="0" max="5000" step="250" value="2000"></div>
+        <p class="src">Default rates are the business plan's working figures (listing US$1,000 and Channel as a Service US$2,000 a month), not decisions.</p>
+      </div>
+      <div>
+        <div class="lab mono" style="text-transform:uppercase;letter-spacing:.1em">Annual platform revenue</div>
+        <div class="big" id="revOut">US$0</div>
+        <div class="bars3 mt" id="revBars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 32. TWO-WAY -->
+<section class="sec dntc" id="twoway" data-tone="dnt" data-label="Two-way">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">23</span> Two-way expansion</div>
+    <h2>Local to global, <em>and global to local</em></h2>
+    <div class="imgband mt rise">
+      <img src="img/globe.jpg" alt="Concept: globe with light arcs travelling both ways between India, the Middle East, Africa and South East Asia" loading="lazy">
+      <div class="cap">
+        <div><h3>Local → regional → global</h3><p class="lab">A DNT built in India, Singapore, Korea or Indonesia signs one agreement, lists once, and reaches the Middle East, Africa, Turkey, South Asia and South East Asia.</p></div>
+        <div><h3>Global → regional → local</h3><p class="lab">Global ISVs enter each region through Redington's entities, with local contracting, billing, collections and partners.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 33. 200 DNTs -->
+<section class="sec dntc" id="target" data-tone="dnt" data-label="200 DNTs">
+  <div class="wrap target">
+    <div>
+      <div class="eyebrow"><span class="n">24</span> The target</div>
+      <h2>Build to <em>200 DNTs</em></h2>
+      <p class="lede">Platforms, processes and real volume have to come together. With that foundation, Redington can approach governments and other bodies about grants and technology programmes.</p>
+      <div class="path4 mt">
+        <div class="p4"><i>1</i><div><h3>Platforms</h3><p class="lab">Onboarding portal and CloudQuarks marketplace</p></div><span class="chip live">Live</span></div>
+        <div class="p4"><i>2</i><div><h3>Processes</h3><p class="lab">Digital agreements, vetting, listing</p></div><span class="chip live">Live</span></div>
+        <div class="p4"><i>3</i><div><h3>Volume</h3><p class="lab">77 listed today; 200 is the stated target</p></div><span class="chip prop">In progress</span></div>
+        <div class="p4"><i>4</i><div><h3>Governments and grants</h3><p class="lab">Singapore first, through Project REDLION</p></div><span class="chip prop">To explore</span></div>
+      </div>
+      <p class="src">No deadline set for 200. Grant eligibility and funding are not confirmed.</p>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#22C77A"/><stop offset=".6" stop-color="#18B7A8"/><stop offset="1" stop-color="#F2B544"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+        <circle id="ringArc" cx="100" cy="100" r="84" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)"/>
+      </svg>
+      <div class="ctr"><div><b id="ringNum">77</b><small>of 200 DNTs</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 34. TRACKER -->
+<section class="sec dntc" id="tracker" data-tone="dnt" data-label="Partner map">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">25</span> Tracker and partner mapping</div>
+    <h2>"Give us five partners who can <em>sell GoComet</em>"</h2>
+    <p class="lede">Today we cannot answer that well. The information about our partner base is not available in a usable form. To make the DNT programme work, we need to know our partners well enough to match each DNT to the right ones.</p>
+    <div class="mapq mt">
+      <div class="query">
+        <div class="lab mono" style="text-transform:uppercase;letter-spacing:.1em">Request from a DNT</div>
+        <div class="qq">Five partners able to sell logistics SaaS in our launch markets</div>
+        <div class="nodes" aria-label="Five partner slots, not yet filled">
+          <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+        </div>
+        <p class="lab mt">Answer today: no usable data. Needed: a partner map.</p>
+      </div>
+      <div>
+        <h3>What the partner map needs to hold</h3>
+        <div class="fields mt">
+          <div><b>Industries</b>Verticals each partner serves</div>
+          <div><b>Markets</b>Countries and regions covered</div>
+          <div><b>Capabilities</b>Certifications and practices</div>
+          <div><b>Customers</b>Segments and size of accounts</div>
+          <div><b>History</b>Deals by category and DNT</div>
+          <div><b>Capacity</b>Interest in new DNTs now</div>
+        </div>
+      </div>
+    </div>
+    <div class="track">
+      <table>
+        <thead><tr><th>DNT tracker</th><th>Signed</th><th>Launched</th><th>Partners mapped</th><th>Kick-off</th><th>First billing</th></tr></thead>
+        <tbody>
+          <tr><td>GoComet</td><td>End Sep 2026</td><td>13 Oct 2026</td><td><span class="chip req">Data gap</span></td><td>1 Dec 2026</td><td>Target end Dec 2026</td></tr>
+          <tr><td>Each new DNT</td><td>Day 0</td><td>Day 15</td><td>Day 30</td><td>Day 60</td><td>Day 90</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="sec" id="decisions" data-tone="race" data-label="Decisions">
+  <div class="wrap">
+    <div class="eyebrow"><span class="n">26</span> What we ask the room</div>
+    <h2>Six decisions to <em>move both engines</em></h2>
+    <div class="asks mt">
+      <div class="ask"><h3>AI Miles</h3><p>Agree the earning logic and tier benefits to design. Settle funding separately.</p></div>
+      <div class="ask"><h3>Data confidence</h3><p>Approve data-use terms and the NDA at account creation, with controls behind them.</p></div>
+      <div class="ask"><h3>Microsoft</h3><p>Nehal, Juned and Supriya meet Shweta and return with a blueprint and proposition.</p></div>
+      <div class="ask"><h3>Vendor programmes</h3><p>Reconcile the price points and package each as a programme with measured results.</p></div>
+      <div class="ask"><h3>Partner map</h3><p>Fund the tracker and partner data so a DNT's request gets a real answer.</p></div>
+      <div class="ask"><h3>200 DNTs</h3><p>Set the date and owners for 200, then open the grants conversation.</p></div>
+    </div>
+    <div class="grid g3 mt2">
+      <a class="panel" href="https://redington-ace.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">RACE</div><h3>redington-ace.com ↗</h3></a>
+      <a class="panel" href="https://cloudquarks.com/" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">MARKETPLACE</div><h3>cloudquarks.com ↗</h3></a>
+      <a class="panel" href="https://onboardingdev.cloudquarks.com/workspaces" target="_blank" rel="noopener" style="text-decoration:none"><div class="lab mono">DNT ONBOARDING</div><h3>Onboarding portal ↗</h3></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Concept images generated for this presentation. Product screens captured from the live sites on 30 November 2026. Items marked Proposed, Illustrative or Content required are not approved or final.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+var usd=function(n){return 'US$'+fmt(n)};
+
+/* ---------- sections, rail, progress, keys ---------- */
+var secs=$$('main > section');
+var rail=$('#rail');
+secs.forEach(function(s,i){
+  if(s.id==='dnt'){var g=document.createElement('div');g.className='gap';rail.appendChild(g);}
+  var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<b></b><span>'+(s.dataset.label||s.id)+'</span>';rail.appendChild(a);
+});
+var links=$$('a',rail);
+var current=0;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
+},{threshold:.18});
+secs.forEach(function(s){io.observe(s)});
+function onScroll(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  $('#progbar').style.width=(h>0?scrollY/h*100:0)+'%';
+  var mid=innerHeight*.45,idx=0;
+  secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=mid)idx=i});
+  if(idx!==current||!links[idx].classList.contains('on')){
+    links.forEach(function(l,i){l.classList.toggle('on',i===idx)});current=idx;
+    document.body.dataset.tone=secs[idx].dataset.tone||'race';
+  }
+  scrollT=h>0?scrollY/h:0;
+}
+var scrollT=0;
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+addEventListener('keydown',function(e){
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  var k=e.key;var d=(k==='ArrowRight'||k==='PageDown')?1:(k==='ArrowLeft'||k==='PageUp')?-1:0;
+  if(!d)return;e.preventDefault();
+  var t=secs[Math.max(0,Math.min(secs.length-1,current+d))];
+  t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+});
+
+/* ---------- pointer tilt ---------- */
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+  $$('[data-tilt]').forEach(function(el){
+    var base=el.style.transform;
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transition='transform .12s';el.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg) translateZ(20px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transition='';el.style.transform=base;});
+  });
+  var rig=$('#rig'),planes=$('.planes');
+  if(rig&&planes){planes.addEventListener('pointermove',function(e){var r=planes.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;rig.style.transition='transform .2s';rig.style.transform='rotateX('+(54-y*16)+'deg) rotateZ('+(-34+x*24)+'deg)';});
+  planes.addEventListener('pointerleave',function(){rig.style.transition='';rig.style.transform='';});}
+}
+
+/* ---------- AI Miles model ---------- */
+var ACTIONS=[
+  {id:'acct',g:'Start',t:'Create account and accept data terms',p:100},
+  {id:'prof',g:'Start',t:'Complete partner profile',p:50},
+  {id:'walk',g:'Learn',t:'Industry walk-through',p:50},
+  {id:'brief',g:'Learn',t:'Read a use-case brief',p:20},
+  {id:'reel',g:'Learn',t:'Watch a reel',p:10},
+  {id:'ready',g:'Learn',t:'AI readiness assessment, 20 questions',p:250},
+  {id:'train',g:'Learn',t:'Complete a webinar or training',p:400},
+  {id:'stack',g:'Build',t:'Build a stack in the Build Zone',p:300},
+  {id:'blue',g:'Build',t:'Generate a blueprint',p:500},
+  {id:'req',g:'Build',t:'Save a customer requirement',p:200},
+  {id:'book',g:'Prove',t:'Book a Physical COE visit',p:750},
+  {id:'visit',g:'Prove',t:'Continue the blueprint at a COE',p:1500},
+  {id:'pilot',g:'Prove',t:'Register a pilot',p:1000}
+];
+var TIERS=[
+  {n:'Explorer',min:0,c:'t1',b:['Full library, reels and use cases','Monthly AI briefing','Self-serve readiness assessment']},
+  {n:'Builder',min:2000,c:'t2',b:['Early access to new Build Zone features','One free customer AI assessment a quarter','Priority COE booking']},
+  {n:'Architect',min:7500,c:'t3',b:['Two extra COE sessions a year','25% off AI readiness services','Invitations to vendor briefings']},
+  {n:'Master',min:20000,c:'t4',b:['Exclusive COE slots with specialists','Up to 50% off AI readiness or AI workload deployment services','Beta access and recognition at Redington events']}
+];
+function tierOf(m){var t=TIERS[0];TIERS.forEach(function(x){if(m>=x.min)t=x});return t}
+function nextOf(m){for(var i=0;i<TIERS.length;i++){if(TIERS[i].min>m)return TIERS[i]}return null}
+var miles=0;
+try{miles=parseInt(localStorage.getItem('raceMiles')||'0',10)||0}catch(e){}
+var shown=miles;
+function save(){try{localStorage.setItem('raceMiles',String(miles))}catch(e){}}
+function animateHud(){
+  var start=shown,end=miles,t0=performance.now(),dur=reduce?1:700;
+  function step(t){var k=Math.min(1,(t-t0)/dur);var v=start+(end-start)*(1-Math.pow(1-k,3));$('#hudv').textContent=fmt(v);if(k<1)requestAnimationFrame(step);else shown=end;}
+  requestAnimationFrame(step);
+  $('#hudt').textContent=tierOf(miles).n+' · AI Miles';
+  var h=$('#hud');h.classList.add('bump');setTimeout(function(){h.classList.remove('bump')},250);
+  renderTiers();
+}
+function earn(p,el){
+  miles+=p;save();animateHud();
+  if(el&&!reduce){var r=el.getBoundingClientRect();var f=document.createElement('div');f.className='float';f.textContent='+'+fmt(p)+' miles';f.style.left=(r.left+r.width/2-50)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},1100);}
+}
+var el=$('#earnlist');
+ACTIONS.forEach(function(a){
+  var b=document.createElement('button');b.type='button';b.className='earnrow';
+  b.innerHTML='<span>'+a.t+'</span><span class="grp">'+a.g+'</span><span class="pts">+'+fmt(a.p)+'</span>';
+  b.addEventListener('click',function(){b.classList.add('done');earn(a.p,b)});el.appendChild(b);
+});
+function renderTiers(){
+  var cur=tierOf(miles);
+  $('#tiers').innerHTML=TIERS.map(function(t){return '<div class="tier '+t.c+(t===cur?' cur':'')+'"><div class="tn">'+t.n+'</div><div class="tr">'+(t.min?fmt(t.min)+'+ miles':'From sign-up')+'</div><ul>'+t.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+}
+renderTiers();$('#hudv').textContent=fmt(miles);$('#hudt').textContent=tierOf(miles).n+' · AI Miles';
+$('#hudreset').addEventListener('click',function(){miles=0;save();animateHud();resetDemo();$$('.earnrow').forEach(function(b){b.classList.remove('done')})});
+
+/* demo run */
+var DEMO=['acct','walk','ready','stack','blue','req','book'];
+var dm=0;
+var BOARD=[{n:'Example partner, UAE',v:9200},{n:'Example partner, India',v:6100},{n:'Example partner, Singapore',v:3400},{n:'Example partner, Kenya',v:1800},{n:'Example partner, Türkiye',v:900}];
+function renderDemo(){
+  $('#dmiles').textContent=fmt(dm);
+  var t=tierOf(dm),n=nextOf(dm);
+  $('#dtier').textContent=t.n+' tier';
+  var lo=t.min,hi=n?n.min:t.min||1;
+  $('#dmeter').style.width=(n?((dm-lo)/(hi-lo)*100):100)+'%';
+  $('#dnext').textContent=n?fmt(n.min-dm)+' miles to '+n.n+'. Unlocks: '+n.b[0]+'.':'Top tier reached.';
+  var rows=BOARD.concat([{n:'You, this demo',v:dm,me:true}]).sort(function(a,b){return b.v-a.v});
+  $('#lb').innerHTML=rows.map(function(r,i){return '<div class="lbr'+(r.me?' me':'')+'"><span class="r">#'+(i+1)+'</span><span>'+r.n+'</span><span class="v">'+fmt(r.v)+'</span></div>'}).join('');
+}
+var ds=$('#demoSteps');
+DEMO.forEach(function(id,i){
+  var a=ACTIONS.filter(function(x){return x.id===id})[0];
+  var b=document.createElement('button');b.type='button';b.className='dstep';b.dataset.id=id;
+  b.innerHTML='<i>'+(i+1)+'</i><span>'+a.t+'<small>+'+fmt(a.p)+' miles</small></span>';
+  b.addEventListener('click',function(){if(b.classList.contains('done'))return;b.classList.add('done');dm+=a.p;earn(a.p,b);renderDemo();});
+  ds.appendChild(b);
+});
+function resetDemo(){dm=0;$$('.dstep').forEach(function(b){b.classList.remove('done')});renderDemo();}
+$('#demoReset').addEventListener('click',resetDemo);
+$('#autoplay').addEventListener('click',function(){
+  var btns=$$('.dstep').filter(function(b){return !b.classList.contains('done')});
+  btns.forEach(function(b,i){setTimeout(function(){b.click()},reduce?0:i*650)});
+});
+renderDemo();
+
+/* proposition */
+$$('#props .prop').forEach(function(p){p.addEventListener('click',function(){
+  $$('#props .prop').forEach(function(q){q.setAttribute('aria-pressed','false')});p.setAttribute('aria-pressed','true');
+  $('#propOut').innerHTML='RACE · <span class="sw">'+$('b',p).textContent+'</span>';
+})});
+
+/* platform screen tabs */
+$$('[data-shot]').forEach(function(b){b.addEventListener('click',function(){
+  $$('[data-shot]').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+  $('#bimg').src='img/shot_'+b.dataset.shot+'.jpg';$('#burl').textContent=b.dataset.url;
+  $('#bimg').alt=b.dataset.shot==='race_signup'?'RACE conversational onboarding: six questions, choose your journey as customer, partner or vendor':'RACE home page: Explore the future of your industry, with Ask RACE prompt and industry cards';
+})});
+
+/* barcode */
+var bc=$('#barcode');for(var i=0;i<38;i++){var s=document.createElement('i');s.style.flex=String(1+((i*7)%4));s.style.opacity=(i%3?'.9':'.35');bc.appendChild(s);}
+
+/* consent */
+var cbs=['#c1','#c2','#c3'].map(function(s){return $(s)});
+var consentEarned=false;
+cbs.forEach(function(c){c.addEventListener('change',function(){var ok=cbs.every(function(x){return x.checked});$('#goBtn').disabled=!ok;$('#goBtn').classList.toggle('ok',ok);})});
+$('#consentForm').addEventListener('submit',function(e){e.preventDefault();
+  if(!consentEarned){earn(100,$('#goBtn'));consentEarned=true;}
+  $('#consentMsg').textContent='Access created in the mock-up. The partner sees exactly what they agreed to.';});
+
+/* vendor calc */
+function calc(){
+  var s=+$('#ses').value,f=+$('#fee').value,c=+$('#cost').value;
+  $('#sesO').textContent=s;$('#feeO').textContent=usd(f);$('#costO').textContent=c+'%';
+  var rev=s*f,sup=rev*c/100,net=rev-sup,max=Math.max(rev,1);
+  $('#calcOut').innerHTML=[
+    ['Monthly revenue',rev,'var(--race)'],['Supplier cost',sup,'rgba(255,255,255,.25)'],['Remaining a month',net,'linear-gradient(90deg,#FF8A3D,#F2B544)'],['Remaining a year',net*12,'linear-gradient(90deg,#8B5CF6,#E2409E)']
+  ].map(function(r,i){var w=i===3?100:r[1]/max*100;return '<div class="b3"><span>'+r[0]+'</span><span class="tr"><i style="width:'+w+'%;background:'+r[2]+'"></i></span><span class="val">'+usd(r[1])+'</span></div>'}).join('')+'<p class="src">Before other costs. A hypothetical illustration, not reported revenue or a forecast.</p>';
+}
+['#ses','#fee','#cost'].forEach(function(s){$(s).addEventListener('input',calc)});calc();
+
+/* DNT revenue calc */
+function rev(){
+  var n=+$('#nd').value,l=+$('#lf').value,s=+$('#cs').value,c=+$('#cf').value;
+  $('#ndO').textContent=n;$('#lfO').textContent=usd(l);$('#csO').textContent=s+'%';$('#cfO').textContent=usd(c);
+  var L=n*l*12,C=Math.round(n*s/100)*c*12,T=L+C,max=Math.max(T,1);
+  $('#revOut').textContent=usd(T);
+  $('#revBars').innerHTML=[['Listing fees',L,'var(--dnt)'],['Channel services',C,'linear-gradient(90deg,#18B7A8,#3D6BFF)']].map(function(r){return '<div class="b3"><span>'+r[0]+'</span><span class="tr"><i style="width:'+(r[1]/max*100)+'%;background:'+r[2]+'"></i></span><span class="val">'+usd(r[1])+'</span></div>'}).join('')+'<p class="src">'+Math.round(n*s/100)+' of '+n+' DNTs on channel services.</p>';
+}
+['#nd','#lf','#cs','#cf'].forEach(function(s){$(s).addEventListener('input',rev)});rev();
+
+/* ring */
+var ringDone=false;
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!ringDone){ringDone=true;$('#ringArc').style.strokeDashoffset=String(527.8*(1-77/200));}})},{threshold:.3}).observe($('#target'));
+$('#ringArc').style.strokeDashoffset=reduce?String(527.8*(1-77/200)):'527.8';
+
+/* naming flip */
+var flipped=false;
+$('#flipBtn').addEventListener('click',function(){flipped=!flipped;$('#letters').classList.toggle('flipped',flipped);$('#expC').textContent=flipped?'Core':'Centre';this.textContent=flipped?'Show "Centre"':'Show "Core"';});
+
+/* ---------- Three.js particle globe ---------- */
+var cv=$('#bg');
+if(window.THREE&&cv){
+  try{
+  var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.set(0,0,9);
+  var N=innerWidth<700?1400:2600;
+  var pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=new Float32Array(N);
+  var ga=Math.PI*(3-Math.sqrt(5));
+  for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=ga*i;var rad=3.2+(Math.random()<.12?Math.random()*1.6:0);
+    pos[i*3]=Math.cos(th)*r*rad;pos[i*3+1]=y*rad;pos[i*3+2]=Math.sin(th)*r*rad;seed[i]=Math.random();}
+  var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var mat=new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending});
+  var pts=new THREE.Points(geo,mat);S.add(pts);
+  // orbit rings
+  var rings=new THREE.Group();
+  for(var k=0;k<3;k++){var rg=new THREE.RingGeometry(4.2+k*.7,4.22+k*.7,160);var rm=new THREE.MeshBasicMaterial({color:0x8B5CF6,transparent:true,opacity:.16-k*.04,side:THREE.DoubleSide});var m=new THREE.Mesh(rg,rm);m.rotation.x=Math.PI/2.3+k*.15;m.rotation.y=k*.4;rings.add(m);}
+  S.add(rings);
+  var palR=[new THREE.Color(0x3D6BFF),new THREE.Color(0x8B5CF6),new THREE.Color(0xE2409E),new THREE.Color(0xFF8A3D)];
+  var palD=[new THREE.Color(0x22C77A),new THREE.Color(0x18B7A8),new THREE.Color(0x2fd3b0),new THREE.Color(0xF2B544)];
+  var mix=0,tc=new THREE.Color();
+  function paint(){for(var i=0;i<N;i++){var y=pos[i*3+1];var u=(y/4.8+.5);var j=Math.max(0,Math.min(2.999,u*3));var a=Math.floor(j),f=j-a;
+    var c1=palR[a].clone().lerp(palR[a+1],f),c2=palD[a].clone().lerp(palD[a+1],f);tc.copy(c1).lerp(c2,mix);
+    col[i*3]=tc.r;col[i*3+1]=tc.g;col[i*3+2]=tc.b;}geo.attributes.color.needsUpdate=true;}
+  paint();
+  function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();var off=w>900?2.6:0;pts.position.x=off;rings.position.x=off;}
+  size();addEventListener('resize',size);
+  var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  var lastMix=-1,t0=performance.now();
+  function loop(t){
+    var tt=(t-t0)/1000;
+    var target=document.body.dataset.tone==='dnt'?1:0;mix+=(target-mix)*.04;
+    if(Math.abs(mix-lastMix)>.004){paint();lastMix=mix;rings.children.forEach(function(r){r.material.color.copy(palR[1]).lerp(palD[0],mix)})}
+    pts.rotation.y=tt*.06+scrollT*Math.PI*2;pts.rotation.x=.25+my*.2;
+    rings.rotation.z=tt*.03;rings.rotation.y=mx*.3;
+    C.position.z=9-Math.sin(scrollT*Math.PI)*1.6;
+    var s=1+Math.sin(tt*.8)*.015;pts.scale.set(s,s,s);
+    R.render(S,C);if(!reduce)requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  if(reduce){addEventListener('scroll',function(){requestAnimationFrame(loop)},{passive:true})}
+  }catch(err){cv.style.display='none'}
+}
+})();
+</script>
