@@ -317,6 +317,66 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 .ask:before{counter-increment:a;content:counter(a,decimal-leading-zero);font:800 54px var(--f-display);color:transparent;-webkit-text-stroke:1.5px var(--orange);margin-bottom:auto}
 .ask h3{font-size:22px}.ask p{color:var(--mut);margin:6px 0 0}
 
+/* ---------- motion ---------- */
+.slide .b{opacity:0}
+.slide.on .b{animation:bin .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes bin{from{opacity:0;transform:translateY(26px) rotateX(18deg) scale(.96);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.lit{outline:2px solid rgba(255,138,61,.85);outline-offset:4px;box-shadow:0 0 40px rgba(255,138,61,.45)!important;border-radius:14px}
+.slide.on .imgband img,.slide.on .pass img,.slide.on .cardimg img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+
+.slide.on .mcard,.slide.on .stagecard{animation:floaty 5s ease-in-out infinite alternate}
+.slide.on .mcard:nth-child(2n),.slide.on .stagecard:nth-child(2){animation-delay:-2.5s}
+@keyframes floaty{to{translate:0 -8px}}
+.clipf{position:relative}
+.clipf video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b0d22}
+.clipf.wide{width:900px}.clipf.wide video{aspect-ratio:16/6.2;object-position:top}
+.tiltr{transform:rotateY(12deg) rotateX(4deg);transition:transform .6s}.tiltr:hover{transform:none}
+.livedot{margin-left:10px;font:700 10px var(--f-mono);letter-spacing:.12em;color:#ff6b6b;display:flex;align-items:center;gap:6px}
+.livedot:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s infinite}
+.promise{font:800 76px/1.05 var(--f-display);letter-spacing:-.03em;text-align:center;max-width:1050px;background:var(--race);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:170px}
+.promise .pq{color:rgba(160,170,255,.35);-webkit-text-fill-color:rgba(160,170,255,.35)}
+.caret{display:inline-block;width:6px;height:70px;background:var(--orange);vertical-align:-8px;margin-left:4px;animation:blink 1s steps(1) infinite;-webkit-text-fill-color:initial}
+.trk{display:grid;grid-template-columns:360px 120px minmax(0,1fr);align-items:center;width:100%;gap:0}
+.tg{border-radius:26px;background:#17212b;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:perspective(900px) rotateY(10deg)}
+.tgh{display:flex;gap:10px;align-items:center;padding:14px 16px;background:#242f3d}
+.tgav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2aabee;color:#fff;font-size:18px}
+.tgh b{display:block;font:700 15px var(--f-body)}.tgh small{color:#8ea3b8;font-size:12px}
+.tgb{padding:16px;display:grid;gap:10px;min-height:300px;align-content:start;background:radial-gradient(circle at 30% 20%,#1f3b52,#0e1621)}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.35;opacity:0;transform:translateY(14px) scale(.96);transition:all .45s cubic-bezier(.2,.75,.2,1)}
+.msg.in{opacity:1;transform:none}
+.msg.me{justify-self:end;background:#2b5278;border-bottom-right-radius:4px}
+.msg.bot{background:#182533;border:1px solid rgba(42,171,238,.35);border-bottom-left-radius:4px;color:#cfe6f7}
+.beam{display:flex;gap:10px;justify-content:center}
+.beam i{width:12px;height:12px;border-radius:50%;background:var(--em);animation:hop 1.2s ease-in-out infinite}
+.beam i:nth-child(2){animation-delay:.2s}.beam i:nth-child(3){animation-delay:.4s}
+@keyframes hop{0%,100%{opacity:.25;transform:translateX(-10px)}50%{opacity:1;transform:translateX(10px)}}
+.board{position:relative;border-radius:22px;border:1px solid rgba(34,199,122,.45);background:linear-gradient(170deg,rgba(15,61,42,.6),rgba(8,14,30,.95));padding:18px;box-shadow:0 0 50px rgba(34,199,122,.18);transform:perspective(900px) rotateY(-8deg)}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.bh b{font:800 20px var(--f-display)}.bh a{font:600 13px var(--f-mono);color:var(--em)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{border-radius:14px;background:rgba(255,255,255,.04);padding:10px;min-height:250px;display:flex;flex-direction:column;gap:8px}
+.col small{font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.kc{height:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.kc.fly{position:absolute;left:30px;top:-70px;width:150px;height:auto;padding:10px 12px;font:700 13px var(--f-body);background:linear-gradient(135deg,#22C77A,#18B7A8);color:#04140c;opacity:0;transition:all 1.1s cubic-bezier(.2,.75,.2,1);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.kc.fly.to0{opacity:1;left:28px;top:200px}
+.kc.fly.to1{left:calc(28px + (100% - 36px)/4);top:154px}
+.thanks{font:800 150px/1 var(--f-display);letter-spacing:-.05em;background:linear-gradient(90deg,#8b9bff,#c6a8ff 30%,#ffb1d8 55%,#8ef0c0 80%,#f2d36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.engine2{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:30px}
+.engine2 i{font:800 28px var(--f-display);font-style:normal;color:var(--dim)}
+.eg{display:flex;flex-direction:column;padding:16px 20px;border-radius:16px;font:800 24px/1.1 var(--f-display);border:1px solid rgba(255,255,255,.16);transform:perspective(800px) rotateX(10deg)}
+.eg small{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.eg.r{background:linear-gradient(135deg,rgba(61,107,255,.5),rgba(226,64,158,.45))}.eg.c{background:linear-gradient(135deg,rgba(34,199,122,.4),rgba(24,183,168,.4))}.eg.d{background:linear-gradient(135deg,rgba(242,181,68,.4),rgba(34,199,122,.3))}
+.links{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font:600 14px var(--f-mono);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+#vpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--hud) + 14px);z-index:8;width:340px;max-width:calc(100% - 32px);padding:18px;border-radius:18px;background:#10132f;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#vpanel .lab{font-size:13px;margin:8px 0 12px}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{width:40px;height:36px;border:0;background:none;cursor:pointer;font:700 13px var(--f-mono)}
+.seg button[aria-pressed="true"]{background:var(--race);color:#fff}
+#vclose{margin-top:8px;width:100%}
+
 /* ---------- narration bar ---------- */
 #hud{position:fixed;left:0;right:0;bottom:0;height:calc(var(--hud) + env(safe-area-inset-bottom,0px));z-index:5;background:linear-gradient(180deg,rgba(10,12,34,.92),rgba(6,7,26,.98));border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #hud .who .av{width:52px;height:52px;font-size:20px}
@@ -357,19 +417,19 @@ input[type=range]{width:100%;accent-color:var(--orange)}
     <div class="cta">CLICK OR SAY "HEY REESE, BEGIN"</div>
   </button>
   <div class="doors">
-    <button class="door r" type="button" data-go="hub-race"><div class="dw">RACE</div><div class="dd">Creates the demand</div><div class="dm">5 modules · Sam, Mahesh, Priya, Arjun, Kabir</div></button>
-    <button class="door d" type="button" data-go="hub-dnt"><div class="dw">DNT</div><div class="dd">Fills the catalogue</div><div class="dm">3-stage mission · Nisha, Rohan, Meera</div></button>
+    <button class="door r" type="button" data-go="hub-race"><div class="dw">RACE</div><div class="dd">Creates the demand</div><div class="dm">5 modules · Sachin, Mansi, Janvi, Hardik, Satvik</div></button>
+    <button class="door d" type="button" data-go="hub-dnt"><div class="dw">DNT</div><div class="dd">Fills the catalogue</div><div class="dm">3-stage mission · Shruti, Rohan, Meera</div></button>
   </div>
 </section>
 
 <!-- ================= RACE HUB ================= -->
-<section class="slide" id="hub-race" data-kind="hub" data-agent="reese" data-say="RACE runs in five modules. Origin with Sam, Compass with Mahesh, Inside RACE with Priya, Momentum with Arjun, and Value with Kabir. Click a module, or say: Hey Sam, show me Origin.">
+<section class="slide" id="hub-race" data-kind="hub" data-agent="reese" data-say="RACE runs in five modules. Origin with Sachin, Compass with Mansi, Inside RACE with Janvi, Momentum with Hardik, and Value with Satvik. Click a module, or say: Hey Sachin, show me Origin.">
   <div class="head"><span class="mod">RACE</span> Redington AI Centre of Excellence</div>
   <h2>Five modules. <em>Five guides.</em></h2>
   <div class="body"><div class="mods" id="raceMods"></div></div>
 </section>
 
-<!-- ================= ORIGIN · Sam ================= -->
+<!-- ================= ORIGIN · Sachin ================= -->
 <section class="slide" data-mod="origin" data-say="Let me take you back to where RACE began. Redington's AI knowledge was real, but it was scattered: held country by country, team by team and vendor by vendor. A customer who wanted to see what AI could do had to travel to a physical centre. Vendors were shown one at a time, and there was no shared path from a customer's business problem to a solution.">
   <div class="head"><span class="mod">Origin</span> Where it began</div>
   <h2>Knowledge lived <em>in silos</em></h2>
@@ -449,7 +509,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<!-- ================= COMPASS · Mahesh ================= -->
+<!-- ================= COMPASS · Mansi ================= -->
 <section class="slide" data-mod="compass" data-say="Let's look at who will buy tomorrow. Gartner expects 90 percent of business-to-business buying to be handled by AI agents by 2028. A third of enterprise software will be agentic. AI spending in the Middle East, Türkiye and Africa grows about 34 percent a year. These buyers want six things: outcomes, multi-vendor solutions, proof, local billing, agents that buy for them, and confidence their data is safe. RACE already answers four of them. Agents and data trust are proposed.">
   <div class="head"><span class="mod">Compass</span> Tomorrow's buyers</div>
   <h2>Buyers want <em>outcomes, agents, proof</em></h2>
@@ -544,30 +604,30 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<!-- ================= INSIDE RACE · Priya ================= -->
+<!-- ================= INSIDE RACE · Janvi ================= -->
 <section class="slide" data-mod="inside" data-hold="video" data-say="Here is RACE itself, in a sixty-second film of a partner's day: from the question every customer asks, through Learn, Build and Prove, to the Physical COE. I'll play it now.">
   <div class="head"><span class="mod">Inside RACE</span> Walkthrough film</div>
   <h2>A partner's day <em>with RACE</em></h2>
   <div class="body"><div class="vframe"><video id="wt" controls playsinline preload="metadata" poster="img/walkthrough-poster.jpg" aria-label="RACE walkthrough film"><source src="img/race-walkthrough.mp4" type="video/mp4"></video></div></div>
 </section>
 
-<section class="slide" data-mod="inside" data-say="Everything starts with a question. Ask RACE answers from Redington's own catalogue. A partner can type, show me the future of banking, and see what is changing in that industry, the use cases, and the solutions to act on it. Industry cards, use cases, stories and resources sit one click away.">
-  <div class="head"><span class="mod">Inside RACE</span> Learn</div>
+<section class="slide" data-mod="inside" data-say="Everything starts with a question. Watch: a partner types, how will AI transform retail, into Ask RACE. It answers from Redington's own catalogue: what is changing in that industry, the use cases, and the solutions to act on it. Below, every industry has its own walk-through, from banking and healthcare to logistics and retail.">
+  <div class="head"><span class="mod">Inside RACE</span> Learn · live</div>
   <h2>It starts with <em>a question</em></h2>
   <div class="body">
-    <div class="feature" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)">
-      <div class="browser tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com</span></div><img src="img/shot_race_home.jpg" alt="RACE home page with the Ask RACE prompt and industry cards" loading="lazy"></div>
+    <div class="feature" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr)">
+      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/race_ask.mp4"></video></div>
       <div class="callouts"><div><i>1</i>Ask RACE</div><div><i>2</i>Industry walk-throughs</div><div><i>3</i>190+ use cases</div><div><i>4</i>80 playbooks</div></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-mod="inside" data-say="Sign-up is a conversation, not a form. RACE asks six questions, then routes each person to the right place: customers to industry outcomes, partners to the Build Zone, and vendors to their own dedicated environment.">
-  <div class="head"><span class="mod">Inside RACE</span> Onboarding</div>
+<section class="slide" data-mod="inside" data-say="Sign-up is a conversation, not a form. RACE asks six questions, one at a time. Here a partner picks their journey, then gives their name. Customers are routed to industry outcomes, partners to the Build Zone, and vendors to their own dedicated environment.">
+  <div class="head"><span class="mod">Inside RACE</span> Onboarding · live</div>
   <h2>Six questions, <em>three journeys</em></h2>
   <div class="body">
-    <div class="feature" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)">
-      <div class="browser tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com/signup</span></div><img src="img/shot_race_signup.jpg" alt="RACE conversational onboarding: choose customer, partner or vendor" loading="lazy"></div>
+    <div class="feature" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr)">
+      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com/signup</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/race_signup.mp4"></video></div>
       <div class="callouts"><div><i>C</i>Customers → outcomes</div><div><i>P</i>Partners → Build Zone</div><div><i>V</i>Vendors → environments</div></div>
     </div>
   </div>
@@ -612,7 +672,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<!-- ================= MOMENTUM · Arjun ================= -->
+<!-- ================= MOMENTUM · Hardik ================= -->
 <section class="slide" data-mod="momentum" data-say="The application is built. The two questions now are adoption, getting partners to use RACE and come back, and monetisation, turning that use into value. Here is the proposed path: familiarise our own teams this year, open to selected partners next quarter, monetise from April, and go agentic from October 2027. The dates are still to be confirmed.">
   <div class="head"><span class="mod">Momentum</span> Two bottlenecks</div>
   <h2>Built. Now: <em>adoption and monetisation</em></h2>
@@ -687,21 +747,16 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<section class="slide" data-mod="momentum" data-say="Emirates says Fly Better. What does RACE say? We have four lines to test: Build Better with AI. Become an AI Master. Every step counts. And, Your gateway to AI.">
-  <div class="head"><span class="mod">Momentum</span> The proposition</div>
-  <h2>Emirates: "Fly Better". <em>RACE: ?</em></h2>
+<section class="slide" data-mod="momentum" data-say="And the promise, in one line, the way RACE already says it on its home page: Explore the future of your industry. That is what every partner and customer gets each time they come back.">
+  <div class="head"><span class="mod">Momentum</span> The promise</div>
+  <h2>One line, <em>in Redington's words</em></h2>
   <div class="body" style="flex-direction:column">
-    <div class="props" id="props">
-      <button class="prop" type="button" aria-pressed="true">Build Better with AI</button>
-      <button class="prop" type="button" aria-pressed="false">Become an AI Master</button>
-      <button class="prop" type="button" aria-pressed="false">Every step counts</button>
-      <button class="prop" type="button" aria-pressed="false">Your gateway to AI</button>
-    </div>
-    <p class="expansion" id="propOut">RACE · <span class="sw">Build Better with AI</span></p>
+    <div class="promise"><span class="pq">“</span><span id="typed" data-text="Explore the future of your industry."></span><span class="caret"></span><span class="pq">”</span></div>
+    <div class="src" style="font-size:14px;margin-top:22px">redington-ace.com · RACE home page</div>
   </div>
 </section>
 
-<!-- ================= VALUE · Kabir ================= -->
+<!-- ================= VALUE · Satvik ================= -->
 <section class="slide" data-mod="value" data-say="Dedicated vendor environments already exist. Oracle's supported a contract pitch. AWS's is linked to its investment in the Bengaluru COE. And Cisco's is built. The next step is a model where vendors invest in their RACE environment every year.">
   <div class="head"><span class="mod">Value</span> Vendor environments</div>
   <h2>Three built. <em>Many to come.</em></h2>
@@ -741,30 +796,16 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<section class="slide" data-mod="value" data-say="One last thing, the name. Someone suggested Core of Excellence instead of Centre of Excellence. The wording is open; the RACE name stays.">
-  <div class="head"><span class="mod">Value</span> The name</div>
-  <h2>RACE stays. <em>The C is open.</em></h2>
-  <div class="body">
-    <div class="feature">
-      <div><p class="expansion" style="text-align:left">Redington AI <span class="sw" id="expC">Centre</span> of Excellence</p><button class="btn" type="button" id="flipBtn" style="margin-top:18px">Show "Core"</button></div>
-      <div class="letters" id="letters" aria-hidden="true">
-        <div class="lt"><div class="in"><div class="fa">R<small>Redington</small></div><div class="fb">R</div></div></div>
-        <div class="lt"><div class="in"><div class="fa">A<small>AI</small></div><div class="fb">A</div></div></div>
-        <div class="lt"><div class="in"><div class="fa">C<small>Centre</small></div><div class="fb">C<small>Core</small></div></div></div>
-        <div class="lt"><div class="in"><div class="fa">E<small>Excellence</small></div><div class="fb">E</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= DNT HUB ================= -->
-<section class="slide dnt" id="hub-dnt" data-kind="hub" data-agent="reese" data-say="DNT is a three-stage mission. Ignition with Nisha, Lift-off with Rohan, and Orbit with Meera. Click a stage, or say: Hey Nisha, start Ignition.">
+<section class="slide dnt" id="hub-dnt" data-kind="hub" data-agent="reese" data-say="DNT is a three-stage mission. Ignition with Shruti, Lift-off with Rohan, and Orbit with Meera. Click a stage, or say: Hey Shruti, start Ignition.">
   <div class="head"><span class="mod">DNT</span> Digital Native Technologies · mission control</div>
   <h2>A three-stage <em>launch</em></h2>
   <div class="body"><div class="rocket" id="dntMods"></div></div>
 </section>
 
-<!-- ================= IGNITION · Nisha ================= -->
+<!-- ================= IGNITION · Shruti ================= -->
 <section class="slide dnt" data-mod="ignition" data-say="Digital Native Technologies are software companies born in the cloud and in AI, sold by subscription and taken to market digitally. Our earlier ISV motion hit two bottlenecks. First, onboarding: a hundred-million-dollar vendor and a startup went through the same process. Second, life after onboarding: no customer touch and no shared roadmap. DNT fixes both, with Redington as the orchestrator.">
   <div class="head"><span class="mod">Ignition</span> From ISV to DNT</div>
   <h2>Two bottlenecks, <em>then DNT</em></h2>
@@ -815,13 +856,13 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<section class="slide dnt" data-mod="ignition" data-say="Tailwinds: marketplace buying, a wave of AI-native companies, government funding, and our three thousand resellers. Headwinds: we need volume, partners chase larger deals, startups carry risk, and we don't yet have a partner map. The peer study is still to be completed.">
+<section class="slide dnt" data-mod="ignition" data-say="Tailwinds: marketplace buying, a wave of AI-native companies, government funding, and our three thousand resellers. Headwinds: we need volume, partners chase larger deals, and startups carry risk. The peer study is still to be completed.">
   <div class="head"><span class="mod">Ignition</span> Weather check</div>
   <h2>Tailwinds and <em>headwinds</em></h2>
   <div class="body" style="flex-direction:column">
     <div class="balance" style="width:100%">
       <div class="up"><b>▲ Tailwinds</b><span>Marketplace buying</span><span>AI-native wave</span><span>Government funding</span><span>3,000+ resellers</span></div>
-      <div class="dn"><b>▼ Headwinds</b><span>Needs volume</span><span>Partner attention</span><span>Startup risk</span><span>No partner map yet</span></div>
+      <div class="dn"><b>▼ Headwinds</b><span>Needs volume</span><span>Partner attention</span><span>Startup risk</span></div>
     </div>
     <div class="peers"><span class="pk">Peers to study</span><span>Hyperscaler marketplaces</span><span>TD SYNNEX StreamOne</span><span>Ingram Micro Xvantage</span><span>Pax8</span><span>AppDirect</span><span>Mindware</span><span class="chip req">Study to complete</span></div>
   </div>
@@ -839,21 +880,24 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<section class="slide dnt" data-mod="liftoff" data-say="The first bottleneck was the gate itself: the same legacy process for a giant and a startup. Now it is digital. On the DNT portal, a company signs its NDA and distribution agreement without leaving the page.">
-  <div class="head"><span class="mod">Lift-off</span> Bottleneck 1: onboarding</div>
+<section class="slide dnt" data-mod="liftoff" data-say="The first bottleneck was the gate itself: the same legacy process for a giant and a startup. Now it is digital. Watch the DNT portal: a company signs in, or registers its organisation in one short form, then signs its NDA and distribution agreement without leaving the page.">
+  <div class="head"><span class="mod">Lift-off</span> Bottleneck 1 · live</div>
   <h2>Same gate for all. <em>Now digital.</em></h2>
   <div class="body">
-    <div class="feature" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+    <div class="feature" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr)">
       <div class="funnel" aria-label="A US$100 million vendor and a startup facing the same legacy wall"><div class="co c1">$100M vendor</div><div class="co c2">Startup, $0</div><div class="wall">SAME LEGACY PROCESS</div></div>
-      <div class="browser tilt" style="transform:rotateY(12deg) rotateX(4deg)"><div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com</span></div><img src="img/shot_dnt_register.jpg" alt="DNT onboarding portal sign-in" loading="lazy"></div>
+      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/dnt_portal.mp4"></video></div>
     </div>
   </div>
 </section>
 
-<section class="slide dnt" data-mod="liftoff" data-say="Self-Launch, in four steps. Register online. Sign the NDA and the agreement. Get vetted in five to seven business days. Go live on CloudQuarks in about two weeks.">
-  <div class="head"><span class="mod">Lift-off</span> Self-Launch</div>
+<section class="slide dnt" data-mod="liftoff" data-say="Self-Launch, in four steps. Register online. Sign the NDA and the agreement. Get vetted in five to seven business days. Go live on CloudQuarks in about two weeks. This is the CloudQuarks page every DNT sees: three thousand partners, thirty-nine countries, and application to live in two weeks.">
+  <div class="head"><span class="mod">Lift-off</span> Self-Launch · live</div>
   <h2>Live in <em>about two weeks</em></h2>
-  <div class="body"><div class="pathline"><div><b>Register</b><small>online</small></div><div><b>Sign</b><small>NDA + agreement</small></div><div><b>Vet</b><small>5–7 days</small></div><div><b>Live</b><small>~2 weeks</small></div></div></div>
+  <div class="body" style="flex-direction:column;gap:22px">
+    <div class="pathline"><div><b>Register</b><small>online</small></div><div><b>Sign</b><small>NDA + agreement</small></div><div><b>Vet</b><small>5–7 days</small></div><div><b>Live</b><small>~2 weeks</small></div></div>
+    <div class="browser clipf wide"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/for-isvs</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/cq_isv.mp4"></video></div>
+  </div>
 </section>
 
 <section class="slide dnt" data-mod="liftoff" data-say="Then Self-Scale. Once listed, a DNT can use Redington's channel as a paid service: identify the right resellers, recruit two or three per region, engage them with packaged programmes, and manage the partners from onboarding to revenue.">
@@ -872,6 +916,17 @@ input[type=range]{width:100%;accent-color:var(--orange)}
       <div class="rl">Good to have<small>volume</small></div><div class="c g">Listing</div><div class="c g">Listing</div>
       <div class="rl">Better to have<small>mid-tier</small></div><div class="c b">Listing + services</div><div class="c b">Listing + services</div>
       <div class="rl">Must-have<small>strategic</small></div><div class="c m">Full go-to-market</div><div class="c m">Full go-to-market<span class="tag">GoComet</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dnt" data-mod="orbit" data-say="This is the marketplace where it all lands. On CloudQuarks a buyer searches by business problem, filters by category, and opens a DNT. With Try a Solution, they describe the problem in plain words, here real-time shipment visibility across the GCC, and get matched to the right DNT before any sales call.">
+  <div class="head"><span class="mod">Orbit</span> The marketplace · live</div>
+  <h2>Where every DNT <em>lands</em></h2>
+  <div class="body">
+    <div class="g2" style="gap:26px">
+      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/marketplace</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/cq_market.mp4"></video></div>
+      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/try</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/cq_try.mp4"></video></div>
     </div>
   </div>
 </section>
@@ -924,33 +979,43 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   </div>
 </section>
 
-<section class="slide dnt" data-mod="orbit" data-say="Finally, the question that matters. If GoComet asks for five partners who can sell it, can we answer? Not yet. Our ISV pipeline is already live in the ISV Tracker, fed by a Telegram bot: mention an ISV in the chat and it's captured automatically. The next step is to add partner-map data to the same tracker.">
-  <div class="head"><span class="mod">Orbit</span> Tracker and partner map</div>
-  <h2>"Five partners who can <em>sell GoComet</em>?"</h2>
-  <div class="body" style="flex-direction:column;gap:34px">
-    <div class="row" style="justify-content:center;gap:30px"><div class="slots" aria-label="Five empty partner slots"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div><span class="chip req">No usable partner data yet</span></div>
-    <div class="pipe" aria-label="Telegram mention, captured by the bot, into the ISV Tracker, then the partner map">
-      <div class="pp"><span class="ico">✈</span><b>Telegram</b><small>mention an ISV</small></div><i></i>
-      <div class="pp"><span class="ico">⚙</span><b>Bot</b><small>captures it</small></div><i></i>
-      <div class="pp hi"><span class="ico">▤</span><b><a href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener">ISV Tracker ↗</a></b><small>live pipeline</small></div><i></i>
-      <div class="pp nx"><span class="ico">⊕</span><b>Partner map</b><small>next step</small></div>
+<section class="slide dnt" data-mod="orbit" data-hold="tracker" data-say="Finally, how we keep track of every ISV. We built an ISV Tracker, and the team feeds it through a Telegram bot. Someone mentions an ISV in the Telegram chat, the bot captures it, and it lands straight in the tracker's pipeline. No forms to fill, and the pipeline is always current.">
+  <div class="head"><span class="mod">Orbit</span> ISV Tracker</div>
+  <h2>Mention it on Telegram. <em>It's tracked.</em></h2>
+  <div class="body">
+    <div class="trk">
+      <div class="tg" aria-label="Telegram chat illustration">
+        <div class="tgh"><span class="tgav">✈</span><div><b>ISV Desk</b><small>Telegram · bot online</small></div></div>
+        <div class="tgb" id="tgBody">
+          <div class="msg me" data-t="0">New ISV: <b>Example AI Co</b> · logistics · India</div>
+          <div class="msg bot" data-t="1">✓ Captured. Added to <b>Sourced</b> in the ISV Tracker.</div>
+          <div class="msg me" data-t="2">Example AI Co signed the NDA</div>
+          <div class="msg bot" data-t="3">✓ Moved to <b>Onboarding</b>.</div>
+        </div>
+      </div>
+      <div class="beam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="board" aria-label="ISV Tracker pipeline illustration">
+        <div class="bh"><b>ISV Tracker</b><a href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener">tracker.redingtonx.ai ↗</a></div>
+        <div class="cols">
+          <div class="col" data-col="0"><small>Sourced</small><div class="kc"></div><div class="kc"></div><div class="kc"></div></div>
+          <div class="col" data-col="1"><small>Onboarding</small><div class="kc"></div><div class="kc"></div></div>
+          <div class="col"><small>Listed</small><div class="kc"></div><div class="kc"></div><div class="kc"></div></div>
+          <div class="col"><small>Live</small><div class="kc"></div><div class="kc"></div></div>
+        </div>
+        <div class="kc fly" id="flyCard">Example AI Co</div>
+      </div>
     </div>
-    <div class="gtl"><div><b>Signed</b><small>End Sep</small></div><div><b>Launched</b><small>13 Oct</small></div><div class="gap2"><b>Partners mapped</b><small>data gap</small></div><div><b>Kick-off</b><small>1 Dec</small></div><div class="tgt"><b>First billing</b><small>End Dec target</small></div></div>
   </div>
+  <div class="src" style="position:absolute;left:64px;bottom:14px">Illustration of the flow. Example names; the real pipeline is behind the tracker's sign-in.</div>
 </section>
 
 <!-- ================= CLOSE · Reese ================= -->
-<section class="slide" id="close" data-kind="close" data-agent="reese" data-say="Five decisions move both engines. Approve the AI Miles design. Approve data terms and an NDA at sign-up. Set the vendor programme prices. Add the partner map to the ISV Tracker. And set the date and owners for two hundred DNTs. Thank you.">
-  <div class="head"><span class="mod">ORCHESTRA</span> Decisions</div>
-  <h2>Five decisions to <em>move both engines</em></h2>
-  <div class="body">
-    <div class="asks">
-      <div class="ask"><h3>AI Miles</h3><p>Approve design</p></div>
-      <div class="ask"><h3>Data trust</h3><p>Terms + NDA</p></div>
-      <div class="ask"><h3>Vendor programmes</h3><p>Set prices</p></div>
-      <div class="ask"><h3>Partner map</h3><p>Into the ISV Tracker</p></div>
-      <div class="ask"><h3>200 DNTs</h3><p>Date and owners</p></div>
-    </div>
+<section class="slide" id="close" data-kind="close" data-agent="reese" data-say="That is ORCHESTRA: RACE creating the demand, CloudQuarks transacting it, and Digital Native Technologies filling the catalogue. Thank you.">
+  <div class="head"><span class="mod">ORCHESTRA</span> Thank you</div>
+  <div class="body" style="flex-direction:column;text-align:center">
+    <div class="thanks">Thank you</div>
+    <div class="engine2"><span class="eg r">RACE<small>creates demand</small></span><i>→</i><span class="eg c">CloudQuarks<small>transacts it</small></span><i>←</i><span class="eg d">DNTs<small>fill the catalogue</small></span></div>
+    <div class="links"><a href="https://redington-ace.com/" target="_blank" rel="noopener">redington-ace.com</a><a href="https://cloudquarks.com/" target="_blank" rel="noopener">cloudquarks.com</a><a href="https://onboardingdev.cloudquarks.com/workspaces" target="_blank" rel="noopener">DNT portal</a><a href="https://tracker.redingtonx.ai/#pipeline" target="_blank" rel="noopener">ISV Tracker</a></div>
   </div>
 </section>
 
@@ -966,11 +1031,18 @@ input[type=range]{width:100%;accent-color:var(--orange)}
     <button class="cb" type="button" id="bNext" aria-label="Next slide" title="Next (→)">▶</button>
     <button class="cb" type="button" id="bVoice" aria-label="Narration voice" aria-pressed="true" title="Narration voice">🔊</button>
     <button class="cb mic" type="button" id="bMic" aria-label="Speak a command" aria-pressed="false" title="Speak a command (V)">🎙</button>
+    <button class="cb" type="button" id="bVoices" aria-label="Voice settings" title="Voice settings">⚙</button>
     <button class="cb" type="button" id="bHome" aria-label="Home" title="Home (H)">⌂</button>
-    <form class="cmd" id="cmdForm"><label for="cmd" style="position:absolute;left:-9999px">Type a command</label><input id="cmd" placeholder="Hey Sam, show me Origin" autocomplete="off"></form>
+    <form class="cmd" id="cmdForm"><label for="cmd" style="position:absolute;left:-9999px">Type a command</label><input id="cmd" placeholder="Hey Sachin, show me Origin" autocomplete="off"></form>
   </div>
 </div>
 
+<div id="vpanel" hidden role="dialog" aria-label="Voice settings">
+  <h3>Voices</h3>
+  <p class="lab">Play each voice, then mark whether it sounds female or male. Women guides (Mansi, Janvi, Shruti, Meera, Reese) only use voices marked F; men (Sachin, Hardik, Satvik, Rohan) only M.</p>
+  <div id="vrows"></div>
+  <button class="btn pri" type="button" id="vclose">Done</button>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -983,25 +1055,25 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- agents and modules ---------------- */
 var AG={
-  reese:{name:'Reese',role:'Host',color:'linear-gradient(135deg,#8B5CF6,#FF8A3D)',voice:'glassy'},
-  sam:{name:'Sam',role:'The RACE story',color:'linear-gradient(135deg,#3D6BFF,#8B5CF6)',voice:'buttery'},
-  mahesh:{name:'Mahesh',role:'Why RACE',color:'linear-gradient(135deg,#6C4DE0,#E2409E)',voice:'rounded'},
-  priya:{name:'Priya',role:'The platform',color:'linear-gradient(135deg,#E2409E,#FF8A3D)',voice:'airy'},
-  arjun:{name:'Arjun',role:'Adoption and AI Miles',color:'linear-gradient(135deg,#FF8A3D,#F2B544)',voice:'glassy'},
-  kabir:{name:'Kabir',role:'Monetisation',color:'linear-gradient(135deg,#2F6FED,#18B7A8)',voice:'rounded'},
-  nisha:{name:'Nisha',role:'DNT story and market',color:'linear-gradient(135deg,#22C77A,#18B7A8)',voice:'airy'},
-  rohan:{name:'Rohan',role:'The DNT engine',color:'linear-gradient(135deg,#18B7A8,#2F6FED)',voice:'buttery'},
-  meera:{name:'Meera',role:'DNT growth',color:'linear-gradient(135deg,#F2B544,#22C77A)',voice:'airy'}
+  reese:{name:'Reese',role:'Host',color:'linear-gradient(135deg,#8B5CF6,#FF8A3D)',g:'f'},
+  sachin:{name:'Sachin',role:'The RACE story',color:'linear-gradient(135deg,#3D6BFF,#8B5CF6)',g:'m'},
+  mansi:{name:'Mansi',role:'Why RACE',color:'linear-gradient(135deg,#6C4DE0,#E2409E)',g:'f'},
+  janvi:{name:'Janvi',role:'The platform',color:'linear-gradient(135deg,#E2409E,#FF8A3D)',g:'f'},
+  hardik:{name:'Hardik',role:'Adoption and AI Miles',color:'linear-gradient(135deg,#FF8A3D,#F2B544)',g:'m'},
+  satvik:{name:'Satvik',role:'Monetisation',color:'linear-gradient(135deg,#2F6FED,#18B7A8)',g:'m'},
+  shruti:{name:'Shruti',role:'DNT story and market',color:'linear-gradient(135deg,#22C77A,#18B7A8)',g:'f'},
+  rohan:{name:'Rohan',role:'The DNT engine',color:'linear-gradient(135deg,#18B7A8,#2F6FED)',g:'m'},
+  meera:{name:'Meera',role:'DNT growth',color:'linear-gradient(135deg,#F2B544,#22C77A)',g:'f'}
 };
 var MODS=[
-  {id:'origin',name:'Origin',world:'race',agent:'sam',sub:'The RACE story',hello:"Hi, I'm Sam. I'll take you through Origin: where RACE began, what we built, and why it sits at the heart of orchestration."},
-  {id:'compass',name:'Compass',world:'race',agent:'mahesh',sub:'Why RACE matters',hello:"I'm Mahesh. Compass is about direction: what tomorrow's buyers want, how we compare, and why this is hard to copy."},
-  {id:'inside',name:'Inside RACE',world:'race',agent:'priya',sub:'The platform, live',hello:"I'm Priya. Let's go inside RACE: the film, the screens, the journey from web to the COE, and how we protect partner data."},
-  {id:'momentum',name:'Momentum',world:'race',agent:'arjun',sub:'Adoption and AI Miles',hello:"I'm Arjun. Momentum is about the hardest part: getting partners to use RACE and come back. That's where AI Miles comes in."},
-  {id:'value',name:'Value',world:'race',agent:'kabir',sub:'Monetisation',hello:"I'm Kabir. Value is how RACE earns: vendor environments, annual programmes, and the logic that pays for the room."},
-  {id:'ignition',name:'Ignition',world:'dnt',agent:'nisha',sub:'From ISV to DNT',hello:"I'm Nisha. Welcome to mission control. Ignition covers why DNT exists, where we stand, and the market that makes this the right moment.",t:'T-minus 3'},
+  {id:'origin',name:'Origin',world:'race',agent:'sachin',sub:'The RACE story',hello:"Hi, I'm Sachin. I'll take you through Origin: where RACE began, what we built, and why it sits at the heart of orchestration."},
+  {id:'compass',name:'Compass',world:'race',agent:'mansi',sub:'Why RACE matters',hello:"I'm Mansi. Compass is about direction: what tomorrow's buyers want, how we compare, and why this is hard to copy."},
+  {id:'inside',name:'Inside RACE',world:'race',agent:'janvi',sub:'The platform, live',hello:"I'm Janvi. Let's go inside RACE: the film, the screens, the journey from web to the COE, and how we protect partner data."},
+  {id:'momentum',name:'Momentum',world:'race',agent:'hardik',sub:'Adoption and AI Miles',hello:"I'm Hardik. Momentum is about the hardest part: getting partners to use RACE and come back. That's where AI Miles comes in."},
+  {id:'value',name:'Value',world:'race',agent:'satvik',sub:'Monetisation',hello:"I'm Satvik. Value is how RACE earns: vendor environments, annual programmes, and the logic that pays for the room."},
+  {id:'ignition',name:'Ignition',world:'dnt',agent:'shruti',sub:'From ISV to DNT',hello:"I'm Shruti. Welcome to mission control. Ignition covers why DNT exists, where we stand, and the market that makes this the right moment.",t:'T-minus 3'},
   {id:'liftoff',name:'Lift-off',world:'dnt',agent:'rohan',sub:'Launch and scale',hello:"I'm Rohan. Lift-off is how a DNT gets in and grows: Redington as accelerator, Self-Launch, and Self-Scale.",t:'T-minus 2'},
-  {id:'orbit',name:'Orbit',world:'dnt',agent:'meera',sub:'Growth and the 200 target',hello:"I'm Meera. Orbit is where the ecosystem settles: categories, revenue, two-way reach, the 200 target, and the partner map.",t:'T-minus 1'}
+  {id:'orbit',name:'Orbit',world:'dnt',agent:'meera',sub:'Growth and the 200 target',hello:"I'm Meera. Orbit is where the ecosystem settles: categories, the live marketplace, revenue, two-way reach, the 200 target, and the ISV Tracker.",t:'T-minus 1'}
 ];
 function modById(id){for(var i=0;i<MODS.length;i++)if(MODS[i].id===id)return MODS[i];return null}
 
@@ -1023,8 +1095,8 @@ MODS.forEach(function(m,mi){
     ho.dataset.say="That's "+m.name+". Next, "+na.name+" with "+next.name+(next.world!==m.world?', in the DNT mission.':'.');
     ho.innerHTML='<div class="done">✓ '+m.name.toUpperCase()+' COMPLETE</div><h2>Over to <em>'+na.name+'</em></h2><button class="nextcard" type="button" data-play="'+next.id+'"><div class="av" style="background:'+na.color+'">'+na.name[0]+'</div><div class="nx"><small>NEXT · '+(next.world==='race'?'RACE':'DNT')+'</small><b>'+next.name+'</b><span>'+na.name+' · '+next.sub+'</span></div></button>';
   } else {
-    ho.dataset.say="That completes the DNT mission. Reese will close with the decisions.";
-    ho.innerHTML='<div class="done">✓ MISSION COMPLETE</div><h2>Over to <em>Reese</em></h2><button class="nextcard" type="button" data-go="close"><div class="av" style="background:'+AG.reese.color+'">R</div><div class="nx"><small>CLOSE</small><b>Decisions</b><span>Reese · five decisions</span></div></button>';
+    ho.dataset.say="That completes the DNT mission. Over to Reese to close.";
+    ho.innerHTML='<div class="done">✓ MISSION COMPLETE</div><h2>Over to <em>Reese</em></h2><button class="nextcard" type="button" data-go="close"><div class="av" style="background:'+AG.reese.color+'">R</div><div class="nx"><small>CLOSE</small><b>Thank you</b><span>Reese</span></div></button>';
   }
   slides[slides.length-1].after(ho);
   var card=document.createElement('button');card.type='button';card.dataset.play=m.id;
@@ -1079,13 +1151,19 @@ function home(){SL[0].classList.remove('split');setAuto(false);go(0,{silent:true
 function setAuto(v){auto=v;$('#bPlay').setAttribute('aria-pressed',v?'true':'false');$('#bPlay').textContent=v?'⏸':'⏵';if(!v)clearTimeout(timer)}
 
 /* ---------------- narration and auto-advance ---------------- */
+/* voices: each agent speaks with a voice of their gender; the presenter can correct the mapping */
+var VOICES=['buttery','airy','glassy','rounded'];
+var VG={buttery:'m',airy:'f',glassy:'f',rounded:'m'};
+try{var saved=JSON.parse(localStorage.getItem('orchestraVG')||'null');if(saved)VG=saved}catch(e){}
+function voiceFor(key){var a=AG[key]||AG.reese;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
+  var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
 function readMs(t){return Math.max(4000,t.split(/\s+/).length*400)}
 function stopSpeech(){speakTok++;if(tts&&tts.active())tts.stop().catch(function(){})}
 function narrate(s){
   var say=s.dataset.say||'';if(!say)return;
-  var tok=++speakTok,a=AG[s.dataset.agent||'reese']||AG.reese;
+  var tok=++speakTok,vk=s.dataset.agent||'reese';
   var after=function(){if(tok!==speakTok)return;afterNarration(s)};
-  if(voiceOn&&tts){tts.speak(say,{voice:a.voice,language:'en'}).then(after).catch(function(e){if(e&&e.code==='stopped')return;if(e&&e.code==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}if(tok===speakTok&&auto)timer=setTimeout(after,readMs(say))})}
+  if(voiceOn&&tts){tts.speak(say,{voice:voiceFor(vk),language:'en'}).then(after).catch(function(e){if(e&&e.code==='stopped')return;if(e&&e.code==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}if(tok===speakTok&&auto)timer=setTimeout(after,readMs(say))})}
   else if(auto){timer=setTimeout(after,readMs(say))}
 }
 function afterNarration(s){
@@ -1095,7 +1173,27 @@ function afterNarration(s){
   if(s.dataset.hold==='video'){var v=$('#wt');var fwd=function(){v.removeEventListener('ended',fwd);if(auto&&SL[cur]===s)next()};v.addEventListener('ended',fwd);var p=v.play();if(p&&p.catch)p.catch(function(){timer=setTimeout(next,1500)});return}
   timer=setTimeout(next,900);
 }
+var BUILD='.callouts>div,.g4>.panel,.g3>.panel,.strip2>div,.quad>div,.ladder>.rung,.venv>.vcard,.towers>.tw1,.lane4>.l4,.mx>.c,.p4,.pathline>div,.shields>div,.tiers4>.tier,.j6>.j,.brace>div,.balance>div,.peers>span,.lanes>.cell,.pins>span,.dsteps>.dstep,.g2>.panel,.slist>span,.clipf,.imgband,.fly,.hub,.cardimg,.pass,.phone,.tbl tr,.evosvg,.growth,.loops,.ring,.feature>svg,.body>svg';
+var spot=[];
+function builds(s){spot.forEach(clearTimeout);spot=[];
+  var items=$$(BUILD,s).filter(function(el,i,arr){return !arr.some(function(o){return o!==el&&o.contains(el)&&o.matches('.clipf,.imgband,.fly,.hub,.cardimg,.pass,.phone')})});
+  var dur=readMs(s.dataset.say||''),step=Math.min(1400,dur/(items.length+1));
+  items.forEach(function(el,i){el.classList.remove('b','lit');void el.offsetWidth;el.style.setProperty('--d',(reduce?0:Math.round(200+i*Math.min(step,450)))+'ms');el.classList.add('b');
+    if(!reduce&&items.length>2)spot.push(setTimeout(function(){items.forEach(function(o){o.classList.remove('lit')});el.classList.add('lit')},600+i*step))});
+  spot.push(setTimeout(function(){items.forEach(function(o){o.classList.remove('lit')})},600+items.length*step+1200));
+}
+function countUp(s){$$('.big',s).forEach(function(el){var raw=el.dataset.raw||el.textContent;el.dataset.raw=raw;var m=raw.match(/([\d.,]+)/);if(!m||reduce)return;
+  var target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,t0=performance.now();
+  (function tick(t){var k=Math.min(1,(t-t0)/1200),v=target*(1-Math.pow(1-k,3));el.textContent=raw.replace(m[1],dec?v.toFixed(dec):fmt(v));if(k<1)requestAnimationFrame(tick);else el.textContent=raw})(t0)})}
+function typeIt(s){var el=$('#typed',s);if(!el)return;var txt=el.dataset.text,i=0;el.textContent='';clearInterval(el._t);if(reduce){el.textContent=txt;return}el._t=setInterval(function(){el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(el._t)},70)}
+var trkT=[];
+function tracker(s){trkT.forEach(clearTimeout);trkT=[];var msgs=$$('.msg',s),fc=$('#flyCard',s);msgs.forEach(function(m){m.classList.remove('in')});fc.className='kc fly';
+  var at=function(ms,f){trkT.push(setTimeout(f,reduce?0:ms))};
+  at(600,function(){msgs[0].classList.add('in')});at(2200,function(){msgs[1].classList.add('in');fc.classList.add('to0')});
+  at(5200,function(){msgs[2].classList.add('in')});at(6800,function(){msgs[3].classList.add('in');fc.classList.add('to1')})}
 function onEnter(s){
+  builds(s);countUp(s);typeIt(s);if(s.dataset.hold==='tracker')tracker(s);
+  $$('video.clip').forEach(function(v){if(s.contains(v)){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()});
   if(s.dataset.hold==='demo'&&auto){resetDemo();$('#autoplay').click()}
   if(s.dataset.hold==='ring'){setTimeout(function(){$('#ringArc').style.strokeDashoffset=String(527.8*(1-77/200))},300)}
   var v=$('#wt');if(s.dataset.hold!=='video'&&v&&!v.paused)v.pause();
@@ -1107,9 +1205,14 @@ $('#bHome').addEventListener('click',home);
 $('#bPlay').addEventListener('click',function(){setAuto(!auto);if(auto)narrate(SL[cur]);else stopSpeech()});
 $('#bVoice').addEventListener('click',function(){voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech()});
 $('#bMic').addEventListener('click',startMic);
+function drawVoices(){$('#vrows').innerHTML=VOICES.map(function(v){return '<div class="vrow"><button class="btn" type="button" data-try="'+v+'">▶ '+v+'</button><div class="seg"><button type="button" data-v="'+v+'" data-g="f" aria-pressed="'+(VG[v]==='f')+'">F</button><button type="button" data-v="'+v+'" data-g="m" aria-pressed="'+(VG[v]==='m')+'">M</button></div></div>'}).join('')}
+$('#bVoices').addEventListener('click',function(){drawVoices();$('#vpanel').hidden=!$('#vpanel').hidden});
+$('#vclose').addEventListener('click',function(){$('#vpanel').hidden=true});
+$('#vpanel').addEventListener('click',function(e){var t=e.target.closest('[data-try]');if(t&&tts){stopSpeech();tts.speak('Hello, this is the '+t.dataset.try+' voice.',{voice:t.dataset.try,language:'en'}).catch(function(){})}
+  var g=e.target.closest('[data-g]');if(g){VG[g.dataset.v]=g.dataset.g;try{localStorage.setItem('orchestraVG',JSON.stringify(VG))}catch(x){}drawVoices()}});
 function startMic(){if(!dict)return;if(dict.active()){dict.stop().catch(function(){});return}
   var p=dict.start();setAuto(false);clearTimeout(timer);stopSpeech();heardBuf='';
-  p.then(function(){setCap('<span class="heard">Listening… say “Hey Sam, show me Origin”</span>')}).catch(function(e){if(e&&(e.code==='not_granted'||e.code==='unavailable'))$('#bMic').hidden=true;setCap('Microphone unavailable. Type a command instead.')});}
+  p.then(function(){setCap('<span class="heard">Listening… say “Hey Sachin, show me Origin”</span>')}).catch(function(e){if(e&&(e.code==='not_granted'||e.code==='unavailable'))$('#bMic').hidden=true;setCap('Microphone unavailable. Type a command instead.')});}
 $('#brand').addEventListener('click',split);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-play]');if(!b)return;
   if(b.dataset.play)playModule(b.dataset.play);else{setAuto(false);goId(b.dataset.go)}});
@@ -1145,9 +1248,9 @@ function command(raw){
   if(has(/\b(pause|hold on|stop|wait)\b/)){setAuto(false);stopSpeech();return}
   if(!isQ&&has(/\b(resume|carry on|play)\b/)&&!has(/video|film/)){setAuto(true);narrate(SL[cur]);return}
   if(has(/\bhome\b/)){home();return}
-  if(has(/\b(decisions?|wrap up|closing)\b/)){setAuto(false);goId('close');return}
+  if(has(/\b(thank you|wrap up|closing|close)\b/)){setAuto(false);goId('close');return}
   if(!isQ&&has(/\b(video|film|walkthrough)\b/)){var v=$('.slide[data-hold="video"]');setAuto(true);go(idxOf(v));return}
-  if(!isQ&&has(/\b(tracker|telegram|partner map)\b/)){var tr=$$('.slide[data-mod="orbit"]').filter(function(s){return /Tracker/.test(s.dataset.say)})[0];setAuto(false);go(idxOf(tr));return}
+  if(!isQ&&has(/\b(tracker|telegram|partner map)\b/)){var tr=$('.slide[data-hold="tracker"]');setAuto(false);go(idxOf(tr));return}
   if(!isQ&&has(/\bmiles\b/)){var dm2=$('.slide[data-hold="demo"]');setAuto(true);go(idxOf(dm2));return}
   var mod=null;MODS.forEach(function(m){var n=m.name.toLowerCase();if(t.indexOf(n)>-1||t.indexOf(n.replace('-',''))>-1||t.indexOf(n.replace('-',' '))>-1||t.indexOf(m.id)>-1)mod=m.id});
   var nm=t.match(/\b(module|stage)\s+(\d|one|two|three|four|five)\b|\b(first|second|third|fourth|fifth)\s+(module|stage)\b/);
@@ -1163,14 +1266,14 @@ function command(raw){
 /* ---------------- ask an agent (Claude) ---------------- */
 function ask(agent,q){
   var a=AG[agent]||AG.reese;
-  if(!sample){setCap('<b>'+esc(a.name)+':</b> try “Hey Sam, show me Origin”, “next”, “next agent” or “pause”.');return}
+  if(!sample){setCap('<b>'+esc(a.name)+':</b> try “Hey Sachin, show me Origin”, “next”, “next agent” or “pause”.');return}
   var mods=MODS.filter(function(m){return m.agent===agent});
   var ctx=(mods.length?mods:MODS).map(function(m){return m.name+': '+$$('.slide[data-mod="'+m.id+'"]').map(function(s){return s.dataset.say}).join(' ')}).join('\n');
   setAuto(false);stopSpeech();setHud({dataset:{agent:agent,mod:mods[0]&&mods[0].id}});setCap(esc(a.name)+' is thinking…');
   var prompt='You are '+a.name+', a presenter in Redington\'s RACE and DNT presentation to its leadership team. Answer the question in two to four short spoken sentences, plain text, no markdown. Use only the material below. If the answer is not in it, say so and name the module that covers the nearest topic. Keep words like proposed, illustrative or not confirmed where the material uses them.\n\nMATERIAL:\n'+ctx+'\n\nQUESTION: '+q;
   sample(prompt,{modelTier:'quick',onText:function(e){setCap('<b>'+esc(a.name)+':</b> '+esc(e.text))}}).then(function(r){
     setCap('<b>'+esc(a.name)+':</b> '+esc(r.text));
-    if(voiceOn&&tts)tts.speak(r.text.slice(0,1900),{voice:a.voice,language:'en'}).catch(function(){});
+    if(voiceOn&&tts)tts.speak(r.text.slice(0,1900),{voice:voiceFor(agent),language:'en'}).catch(function(){});
   }).catch(function(e){setCap(e&&e.code==='not_granted'?'Questions to Claude are off for this page. Commands still work.':esc(a.name)+' couldn’t answer just now. Try again in a moment.')});
 }
 
@@ -1180,7 +1283,6 @@ var cbs=['#c1','#c2','#c3'].map(function(s){return $(s)});
 cbs.forEach(function(c){c.addEventListener('change',function(){var ok=cbs.every(function(x){return x.checked});$('#goBtn').disabled=!ok;$('#goBtn').classList.toggle('ok',ok)})});
 $('#consentForm').addEventListener('submit',function(e){e.preventDefault();$('#goBtn').textContent='Access created (mock-up)'});
 $$('#props .prop').forEach(function(p){p.addEventListener('click',function(){$$('#props .prop').forEach(function(q){q.setAttribute('aria-pressed','false')});p.setAttribute('aria-pressed','true');$('#propOut').innerHTML='RACE · <span class="sw">'+esc(p.textContent)+'</span>'})});
-var flipped=false;$('#flipBtn').addEventListener('click',function(){flipped=!flipped;$('#letters').classList.toggle('flipped',flipped);$('#expC').textContent=flipped?'Core':'Centre';this.textContent=flipped?'Show "Centre"':'Show "Core"'});
 var DEMO=[['Create account',100],['Industry walk-through',50],['Readiness assessment',250],['Build a stack',300],['Generate a blueprint',500],['Save a requirement',200],['Book a COE visit',750]];
 var TIERS=[['Explorer',0],['Builder',2000],['Architect',7500],['Master',20000]];
 var BOARD=[['Example partner, UAE',9200],['Example partner, India',6100],['Example partner, Singapore',3400],['Example partner, Kenya',1800]];
@@ -1204,7 +1306,7 @@ function rev(){var n=+$('#nd').value,l=+$('#lf').value,s=+$('#cs').value,c=+$('#
   $('#revBars').innerHTML=[['Listing fees',L,'var(--dnt)'],['Channel services',C,'linear-gradient(90deg,#18B7A8,#3D6BFF)']].map(function(r){return '<div class="b3"><span>'+r[0]+'</span><span class="tr"><i style="width:'+(r[1]/max*100)+'%;background:'+r[2]+'"></i></span><span class="val">'+usd(r[1])+'</span></div>'}).join('')}
 ['#nd','#lf','#cs','#cf'].forEach(function(s){$(s).addEventListener('input',rev)});rev();
 
-go(0,{silent:true});setCap('Click <b>ORCHESTRA</b> to begin, or press →. Say or type “Hey Sam, show me Origin” anytime.');
+go(0,{silent:true});setCap('Click <b>ORCHESTRA</b> to begin, or press →. Say or type “Hey Sachin, show me Origin” anytime.');
 window.__deck={go:go,command:command,count:function(){return SL.length},cur:function(){return cur}};
 
 /* ---------------- background particles ---------------- */
