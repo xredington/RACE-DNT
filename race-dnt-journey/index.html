@@ -26,6 +26,7 @@ button{font:inherit;color:inherit}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;transform-style:preserve-3d}
 .slide{position:absolute;inset:0;padding:54px 64px 40px;opacity:0;pointer-events:none;transform:translateX(90px) rotateY(-18deg) translateZ(-160px);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .6s;transform-style:preserve-3d;display:flex;flex-direction:column}
 .slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide:not(.on):not(.near){display:none}
 .slide.past{transform:translateX(-90px) rotateY(18deg) translateZ(-160px)}
 .head{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
 .slide .head .chip{flex:0 0 auto;font:700 11px/1 var(--f-mono);padding:6px 9px;letter-spacing:.08em}
@@ -438,7 +439,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 
 <!-- ================= HOME ================= -->
 <section class="slide home on" data-kind="home" data-agent="reese" data-say="Welcome to ORCHESTRA, Redington's AI orchestration. Two engines power it: RACE, which creates the demand, and DNT, the Digital Native Technologies that fill the catalogue. Choose a door to begin.">
-  <div class="bgv" style="--o:.7" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/home.mp4"></video></div>
+  <div class="bgv" style="--o:.7" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>
   <button class="brandbox" type="button" id="brand" aria-label="Open ORCHESTRA">
     <div class="kick">REDINGTON · EXTENDED GLOBAL LEADERSHIP TEAM</div>
     <span class="word">ORCHESTRA</span>
@@ -453,7 +454,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 
 <!-- ================= RACE HUB ================= -->
 <section class="slide" id="hub-race" data-kind="hub" data-agent="reese" data-say="RACE runs in five modules. Origin with Sachin, Compass with Mansi, Inside RACE with Janvi, Momentum with Hardik, and Value with Satvik. Click a module, or say: Hey Sachin, show me Origin.">
-  <div class="bgv" style="--o:.55" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/aurora.mp4"></video></div>
+  <div class="bgv" style="--o:.55" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/aurora.mp4"></video></div>
   <div class="head"><span class="mod">RACE</span> Redington AI Centre of Excellence</div>
   <h2>Five modules. <em>Five guides.</em></h2>
   <div class="body"><div class="mods" id="raceMods"></div></div>
@@ -463,12 +464,12 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 <section class="slide" data-mod="origin" data-say="Let me take you back to where RACE began. Redington's AI knowledge was real, but it was scattered: held country by country, team by team and vendor by vendor. A customer who wanted to see what AI could do had to travel to a physical centre. Vendors were shown one at a time, and there was no shared path from a customer's business problem to a solution.">
   <div class="head"><span class="mod">Origin</span> Where it began</div>
   <h2>Knowledge lived <em>in silos</em></h2>
-  <div class="body"><div class="cine"><video muted playsinline preload="none" src="img/v/silos.mp4"></video><div class="tags3"><span>Country</span><span>Team</span><span>Vendor</span></div><div class="cinecap">…until RACE joined them up.</div></div>
+  <div class="body"><div class="cine"><video muted playsinline preload="none" data-src="img/v/silos.mp4"></video><div class="tags3"><span>Country</span><span>Team</span><span>Vendor</span></div><div class="cinecap">…until RACE joined them up.</div></div>
   </div>
 </section>
 
 <section class="slide" data-mod="origin" data-say="So we built RACE, the Redington AI Centre of Excellence, at redington-ace.com. It works in three stages. Learn: industry walk-throughs, more than 190 use cases and 80 playbooks. Build: the Build Zone turns a customer problem into a stack across seven layers. Prove: that stack becomes a blueprint, generated with the customer at a Physical COE. Today RACE covers 15 industries and more than 171 ISVs, agent makers and platforms.">
-  <div class="bgv" style="--o:.4" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/stack.mp4"></video></div>
+  <div class="bgv" style="--o:.4" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/stack.mp4"></video></div>
   <div class="head"><span class="mod">Origin</span> What we built</div>
   <h2>One portal. <em>Learn, Build, Prove.</em></h2>
   <div class="body" style="flex-direction:column;gap:26px">
@@ -578,7 +579,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <div class="body">
     <div class="g2">
       <div class="imgband">
-        <video muted loop playsinline preload="none" src="img/v/coe.mp4" aria-label="Concept of a Physical AI Centre of Excellence with five curved screens coming alive"></video>
+        <video muted loop playsinline preload="none" data-src="img/v/coe.mp4" aria-label="Concept of a Physical AI Centre of Excellence with five curved screens coming alive"></video>
         <div class="cap one"><h3>Physical COEs</h3><div class="pins"><span>Singapore · open</span><span>Bengaluru · next</span><span>Dubai · next</span></div></div>
       </div>
       <div class="fly">
@@ -602,7 +603,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 <section class="slide" data-mod="inside" data-hold="video" data-say="Here is RACE itself, in a sixty-second film of a partner's day: from the question every customer asks, through Learn, Build and Prove, to the Physical COE. I'll play it now.">
   <div class="head"><span class="mod">Inside RACE</span> Walkthrough film</div>
   <h2>A partner's day <em>with RACE</em></h2>
-  <div class="body"><div class="vframe"><video id="wt" controls playsinline preload="metadata" poster="img/walkthrough-poster.jpg" aria-label="RACE walkthrough film"><source src="img/race-walkthrough.mp4" type="video/mp4"></video></div></div>
+  <div class="body"><div class="vframe"><video id="wt" controls playsinline preload="none" poster="img/walkthrough-poster.jpg" aria-label="RACE walkthrough film"><source data-src="img/race-walkthrough.mp4" type="video/mp4"></video></div></div>
 </section>
 
 <section class="slide" data-mod="inside" data-say="Everything starts with a question. Watch: a partner types, how will AI transform retail, into Ask RACE. It answers from Redington's own catalogue: what is changing in that industry, the use cases, and the solutions to act on it. Below, every industry has its own walk-through, from banking and healthcare to logistics and retail.">
@@ -610,7 +611,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <h2>It starts with <em>a question</em></h2>
   <div class="body">
     <div class="feature" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr)">
-      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/race_ask.mp4"></video></div>
+      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>redington-ace.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="none" data-src="img/clips/race_ask.mp4"></video></div>
       <div class="callouts"><div><i>1</i>Ask RACE</div><div><i>2</i>Industry walk-throughs</div><div><i>3</i>190+ use cases</div><div><i>4</i>80 playbooks</div></div>
     </div>
   </div>
@@ -681,7 +682,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <h2>Earn <em>AI Miles</em> for every step</h2>
   <div class="body">
     <div class="feature" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-      <div class="cardimg tilt"><video muted loop playsinline preload="none" src="img/v/miles.mp4" aria-label="Concept AI Miles cards: Explorer, Builder, Architect, Master"></video></div>
+      <div class="cardimg tilt"><video muted loop playsinline preload="none" data-src="img/v/miles.mp4" aria-label="Concept AI Miles cards: Explorer, Builder, Architect, Master"></video></div>
       <div>
         <div class="j6"><div class="j e">Explore</div><div class="j e">Experience</div><div class="j e">Industry</div><div class="j e">Ecosystem</div><div class="j l">Pilot</div><div class="j l">Deploy</div></div>
         <div class="brace"><div class="b1"><b>AI Miles</b>usage inside RACE</div><div class="b2"><b>Deployment incentive</b>the deal</div></div>
@@ -760,7 +761,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 
 <!-- ================= DNT HUB ================= -->
 <section class="slide dnt" id="hub-dnt" data-kind="hub" data-agent="reese" data-say="DNT is a three-stage mission. Ignition with Shruti, Lift-off with Rohan, and Orbit with Meera. Click a stage, or say: Hey Shruti, start Ignition.">
-  <div class="bgv" style="--o:.35" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/ignite.mp4"></video></div>
+  <div class="bgv" style="--o:.35" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/ignite.mp4"></video></div>
   <div class="head"><span class="mod">DNT</span> Digital Native Technologies · mission control</div>
   <h2>A three-stage <em>launch</em></h2>
   <div class="body"><div class="rocket" id="dntMods"></div></div>
@@ -787,7 +788,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 
 
 <section class="slide dnt" data-mod="ignition" data-say="Why now? Software sold through hyperscaler marketplaces grows from 16 billion dollars in 2023 to 85 billion in 2028, about forty percent a year, and more than half of it will flow through the channel. Our business plan shows a DNT gross margin of 14.9 percent, against 6 percent for SSG.">
-  <div class="bgv" style="--o:.3" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/orbit.mp4"></video></div>
+  <div class="bgv" style="--o:.3" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/orbit.mp4"></video></div>
   <div class="head"><span class="mod">Ignition</span> The market</div>
   <h2>Buying moves to <em>marketplaces</em></h2>
   <div class="body">
@@ -826,7 +827,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <h2>The scale partner, <em>not an incubator</em></h2>
   <div class="body">
     <div class="imgband" style="max-width:1040px">
-      <video muted loop playsinline preload="none" src="img/v/eco.mp4" aria-label="Concept: a central hub connected to many software company islands"></video>
+      <video muted loop playsinline preload="none" data-src="img/v/eco.mp4" aria-label="Concept: a central hub connected to many software company islands"></video>
       <div class="cap"><div><h3>For startups</h3><div class="pins"><span>One agreement, many markets</span><span>Local billing</span><span>Channel as a service</span></div></div><div><h3>For VCs</h3><div class="pins"><span>No new entities</span><span>Lower risk</span><span>Demand data</span></div></div></div>
     </div>
   </div>
@@ -838,7 +839,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <div class="body">
     <div class="feature" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr)">
       <div class="funnel" aria-label="A US$100 million vendor and a startup facing the same legacy wall"><div class="co c1">$100M vendor</div><div class="co c2">Startup, $0</div><div class="wall">SAME LEGACY PROCESS</div></div>
-      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/dnt_portal.mp4"></video></div>
+      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>onboardingdev.cloudquarks.com</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="none" data-src="img/clips/dnt_portal.mp4"></video></div>
     </div>
   </div>
 </section>
@@ -870,8 +871,8 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <h2>Where every DNT <em>lands</em></h2>
   <div class="body">
     <div class="g2" style="gap:26px">
-      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/marketplace</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/cq_market.mp4"></video></div>
-      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/try</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="metadata" src="img/clips/cq_try.mp4"></video></div>
+      <div class="browser clipf tilt"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/marketplace</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="none" data-src="img/clips/cq_market.mp4"></video></div>
+      <div class="browser clipf tiltr"><div class="bar"><i></i><i></i><i></i><span>cloudquarks.com/try</span><b class="livedot">LIVE SITE</b></div><video class="clip" muted loop playsinline preload="none" data-src="img/clips/cq_try.mp4"></video></div>
     </div>
   </div>
 </section>
@@ -883,7 +884,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
   <h2>Local to global, <em>global to local</em></h2>
   <div class="body">
     <div class="imgband" style="max-width:1040px">
-      <video muted loop playsinline preload="none" src="img/v/globe.mp4" aria-label="Concept: globe with light arcs both ways across India, the Middle East, Africa and South East Asia"></video>
+      <video muted loop playsinline preload="none" data-src="img/v/globe.mp4" aria-label="Concept: globe with light arcs both ways across India, the Middle East, Africa and South East Asia"></video>
       <div class="cap"><div><h3>Local → global</h3><div class="pins"><span>India · Singapore · Korea · Indonesia</span><span>→ MEA · Turkey · South Asia</span></div></div><div><h3>Global → local</h3><div class="pins"><span>Global ISVs</span><span>→ Redington entities and partners</span></div></div></div>
     </div>
   </div>
@@ -943,7 +944,7 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 
 <!-- ================= CLOSE · Reese ================= -->
 <section class="slide" id="close" data-kind="close" data-agent="reese" data-say="That is ORCHESTRA: RACE creating the demand, CloudQuarks transacting it, and Digital Native Technologies filling the catalogue. Thank you.">
-  <div class="bgv" style="--o:.5" aria-hidden="true"><video muted loop playsinline preload="none" src="img/v/home.mp4"></video></div>
+  <div class="bgv" style="--o:.5" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>
   <div class="head"><span class="mod">ORCHESTRA</span> Thank you</div>
   <div class="body" style="flex-direction:column;text-align:center">
     <div class="thanks">Thank you</div>
@@ -1013,7 +1014,7 @@ function modById(id){for(var i=0;i<MODS.length;i++)if(MODS[i].id===id)return MOD
 /* ---------------- build intro, handoff and hub cards ---------------- */
 var stage=$('#stage');
 var INTRO_BG={origin:['v','silos.mp4'],compass:['i','agents.jpg'],inside:['v','coe.mp4'],momentum:['v','miles.mp4'],value:['i','pavilions.jpg'],ignition:['v','ignite.mp4'],liftoff:['v','liftoff.mp4'],orbit:['v','orbit.mp4']};
-function bgHtml(m,o){var b=INTRO_BG[m];return '<div class="bgv" style="--o:'+o+'" aria-hidden="true">'+(b[0]==='v'?'<video muted loop playsinline preload="none" src="img/v/'+b[1]+'"></video>':'<img src="img/'+b[1]+'" alt="">')+'</div>'}
+function bgHtml(m,o){var b=INTRO_BG[m];return '<div class="bgv" style="--o:'+o+'" aria-hidden="true">'+(b[0]==='v'?'<video muted loop playsinline preload="none" data-src="img/v/'+b[1]+'"></video>':'<img src="img/'+b[1]+'" alt="">')+'</div>'}
 MODS.forEach(function(m,mi){
   var a=AG[m.agent],slides=$$('.slide[data-mod="'+m.id+'"]');
   slides.forEach(function(s){s.dataset.agent=m.agent});
@@ -1065,7 +1066,7 @@ function setHud(s){var a=AG[s.dataset.agent||'reese']||AG.reese;$('#hudAv').styl
 function go(i,opts){
   opts=opts||{};if(i<0||i>=SL.length)return;
   clearTimeout(timer);stopSpeech();
-  SL.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});
+  SL.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('past',j<i);s.classList.toggle('near',Math.abs(j-i)===1)});
   cur=i;var s=SL[i];setHud(s);setCap(esc(s.dataset.say||''));
   $('#prog').style.width=(i/(SL.length-1)*100)+'%';
   document.body.dataset.world=s.classList.contains('dnt')?'dnt':'race';
@@ -1124,10 +1125,17 @@ function tracker(s){trkT.forEach(clearTimeout);trkT=[];var msgs=$$('.msg',s),fc=
   var at=function(ms,f){trkT.push(setTimeout(f,reduce?0:ms))};
   at(600,function(){msgs[0].classList.add('in')});at(2200,function(){msgs[1].classList.add('in');fc.classList.add('to0')});
   at(5200,function(){msgs[2].classList.add('in')});at(6800,function(){msgs[3].classList.add('in');fc.classList.add('to1')})}
+function media(s){
+  $$('#stage video').forEach(function(v){
+    var here=s.contains(v),srcEl=v.querySelector('source[data-src]');
+    if(here){if(srcEl){if(!srcEl.getAttribute('src')){srcEl.setAttribute('src',srcEl.dataset.src);v.load()}}else if(v.dataset.src&&!v.getAttribute('src')){v.setAttribute('src',v.dataset.src)}}
+    else if(v.getAttribute('src')||(srcEl&&srcEl.getAttribute('src'))){v.pause();if(srcEl)srcEl.removeAttribute('src');else v.removeAttribute('src');try{v.load()}catch(x){}}
+  });
+}
 function onEnter(s){
   s.classList.remove('done');
   builds(s);countUp(s);typeIt(s);if(s.dataset.hold==='tracker')tracker(s);
-  $$('#stage video:not(#wt)').forEach(function(v){if(s.contains(v)){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()});
+  media(s);$$('#stage video:not(#wt)').forEach(function(v){if(s.contains(v)){try{v.currentTime=0}catch(x){};var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()});
   if(s.dataset.hold==='demo'&&auto){resetDemo();$('#autoplay').click()}
   if(s.dataset.hold==='ring'){setTimeout(function(){$('#ringArc').style.strokeDashoffset=String(527.8*(1-77/200))},300)}
   var v=$('#wt');if(s.dataset.hold!=='video'&&v&&!v.paused)v.pause();
@@ -1246,7 +1254,9 @@ window.__deck={go:go,command:command,count:function(){return SL.length},cur:func
 
 /* ---------------- background particles ---------------- */
 var cv=$('#bg');
-if(window.THREE&&cv){try{
+var LITE=matchMedia('(pointer:coarse)').matches||innerWidth<900;
+if(LITE&&cv){cv.style.display='none'}
+if(window.THREE&&cv&&!LITE){try{
   var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
   var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.z=9;
   var N=innerWidth<700?1200:2400,pos=new Float32Array(N*3),col=new Float32Array(N*3),ga=Math.PI*(3-Math.sqrt(5));
