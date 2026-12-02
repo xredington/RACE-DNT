@@ -1048,7 +1048,7 @@ addEventListener('resize',fit);fit();
 /* ---------------- capabilities ---------------- */
 var tts=null,dict=null,sample=null,heardBuf='';
 if(window.claude&&claude.use){
-  claude.use('tts').then(function(t){tts=t;if(!t){$('#bVoice').hidden=true;return}
+  claude.use('tts').then(function(t){tts=t;if(!t){voiceSrc=DEV?'device':'none';voiceNote();return}voiceSrc='claude';voiceNote();
     t.onState(function(e){$('#hudAv').classList.toggle('talk',e.state==='speaking')})});
   claude.use('dictation').then(function(d){dict=d;if(!d){$('#bMic').hidden=true;return}
     d.onPartial(function(e){if(e.text)setCap('<span class="heard">Heard: '+esc(e.text)+'</span>')});
@@ -1056,7 +1056,7 @@ if(window.claude&&claude.use){
     d.onState(function(e){$('#bMic').setAttribute('aria-pressed',e.state==='listening'||e.state==='starting'?'true':'false')});
   });
   claude.use('sample').then(function(s){sample=s});
-}else{$('#bVoice').hidden=true;$('#bMic').hidden=true}
+}else{voiceSrc=DEV?'device':'none';$('#bMic').hidden=true;setTimeout(voiceNote,0)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function setCap(h){$('#cap').innerHTML=h}
 
@@ -1090,20 +1090,56 @@ var VG={buttery:'m',airy:'f',glassy:'f',rounded:'m'};
 try{var saved=JSON.parse(localStorage.getItem('orchestraVG')||'null');if(saved)VG=saved}catch(e){}
 function voiceFor(key){var a=AG[key]||AG.reese;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
   var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
+var DEV=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+var voiceSrc=DEV?'device':'none',devVoices=[];
+function loadDev(){if(DEV){try{devVoices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}catch(e){}}}
+if(DEV){loadDev();try{speechSynthesis.addEventListener('voiceschanged',loadDev)}catch(e){}}
+var FEM=/female|woman|samantha|karen|victoria|moira|tessa|fiona|veena|lekha|kanya|zira|aria|jenny|susan|serena|allison|ava|kate|libby|sonia|neerja|heera|swara|google uk english female|google us english/i;
+var MAL=/\bmale\b|daniel|alex|fred|rishi|david|guy|mark|george|ryan|arthur|oliver|thomas|aaron|prabhat|ravi|google uk english male/i;
+function devVoiceFor(key){var a=AG[key]||AG.reese;if(!devVoices.length)loadDev();
+  var pick=function(list){var inV=list.filter(function(v){return /en[-_]IN/i.test(v.lang)});return inV.length?inV:list};
+  var pool=devVoices.filter(function(v){return a.g==='f'?(FEM.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/i,''))):(MAL.test(v.name)&&!/female/i.test(v.name))});
+  pool=pick(pool.length?pool:devVoices);if(!pool.length)return null;
+  var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
+function voiceNote(){var b=$('#bVoice');
+  if(voiceSrc==='claude')b.title='Narration: Claude voice';
+  else if(voiceSrc==='device')b.title='Narration: this device\'s voice (Claude voice isn\'t offered here)';
+  else{b.title='No voice available here';b.setAttribute('aria-pressed','false');voiceOn=false}}
+function sayDevice(text,key){return new Promise(function(res,rej){
+  if(!DEV){rej({code:'unavailable'});return}
+  var parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text],i=0,v=devVoiceFor(key),a=AG[key]||AG.reese;
+  try{speechSynthesis.cancel()}catch(e){}
+  (function nextPart(){if(i>=parts.length){$('#hudAv').classList.remove('talk');res();return}
+    var u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=v?v.lang:'en-IN';u.__vn=v&&v.name;if(v){try{u.voice=v}catch(e){}}
+    u.pitch=a.g==='f'?1.08:0.92;u.rate=1;
+    u.onstart=function(){$('#hudAv').classList.add('talk')};
+    u.onend=nextPart;u.onerror=function(e){$('#hudAv').classList.remove('talk');(e.error==='interrupted'||e.error==='canceled')?rej({code:'stopped'}):rej({code:'upstream_error',message:e.error})};
+    try{speechSynthesis.speak(u)}catch(e){rej({code:'upstream_error'})}})();
+})}
+var SPEAK_MSG={no_gesture:'Click anywhere on the page once, then press ▶ to hear the narration.',busy:'The microphone is in use. Narration resumes when it stops.',rate_limited:'Voice is resting for a moment (too many requests). Try again shortly.',not_granted:'Reading aloud is turned off for this page. Turn it on in the page\'s Permissions menu, or use 🔊.',unavailable:'The Claude voice isn\'t available right now; using this device\'s voice.',upstream_error:'The voice service had a hiccup. Press ▶ to try again.'};
+function speakText(text,key){
+  if(voiceSrc==='claude'&&tts)return tts.speak(text.slice(0,1990),{voice:voiceFor(key),language:'en'}).catch(function(e){
+    if(e&&e.code==='stopped')throw e;
+    if(e&&e.code==='unavailable'&&DEV){voiceSrc='device';voiceNote();return sayDevice(text,key)}
+    if(e&&e.code==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}
+    var m=SPEAK_MSG[e&&e.code]||SPEAK_MSG.upstream_error;$('#cap').insertAdjacentHTML('afterbegin','<span class="heard">🔇 '+m+'</span><br>');throw e});
+  if(voiceSrc==='device')return sayDevice(text,key);
+  return Promise.reject({code:'none'});
+}
 function readMs(t){return Math.max(4000,t.split(/\s+/).length*400)}
-function stopSpeech(){speakTok++;if(tts&&tts.active())tts.stop().catch(function(){})}
+function stopSpeech(){speakTok++;if(tts&&tts.active())tts.stop().catch(function(){});if(DEV){try{speechSynthesis.cancel()}catch(e){}}}
 function narrate(s){
   var say=s.dataset.say||'';if(!say)return;
   var tok=++speakTok,vk=s.dataset.agent||'reese';
   var after=function(){if(tok!==speakTok)return;afterNarration(s)};
-  if(voiceOn&&tts){tts.speak(say,{voice:voiceFor(vk),language:'en'}).then(after).catch(function(e){if(e&&e.code==='stopped')return;if(e&&e.code==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}if(tok===speakTok&&auto)timer=setTimeout(after,readMs(say))})}
+  if(voiceOn&&voiceSrc!=='none'){speakText(say,vk).then(after).catch(function(e){if(e&&e.code==='stopped')return;if(tok===speakTok&&auto)timer=setTimeout(after,readMs(say))})}
   else if(auto){timer=setTimeout(after,readMs(say))}
 }
 function afterNarration(s){
   if(!auto||SL[cur]!==s)return;
   var k=s.dataset.kind;
   if(k==='close'||k==='hub'||k==='home')return;
-  if(s.dataset.last){s.classList.add('done');if(voiceOn&&tts){var tk=speakTok;tts.speak(s.dataset.handoff,{voice:voiceFor(s.dataset.agent),language:'en'}).catch(function(){})}return}
+  if(s.dataset.last){s.classList.add('done');if(voiceOn&&voiceSrc!=='none'){speakText(s.dataset.handoff,s.dataset.agent).catch(function(){})}return}
   if(s.dataset.hold==='video'){var v=$('#wt');var fwd=function(){v.removeEventListener('ended',fwd);if(auto&&SL[cur]===s)next()};v.addEventListener('ended',fwd);var p=v.play();if(p&&p.catch)p.catch(function(){timer=setTimeout(next,1500)});return}
   timer=setTimeout(next,900);
 }
@@ -1145,12 +1181,12 @@ function onEnter(s){
 $('#bNext').addEventListener('click',next);$('#bPrev').addEventListener('click',prev);
 $('#bHome').addEventListener('click',home);
 $('#bPlay').addEventListener('click',function(){setAuto(!auto);if(auto)narrate(SL[cur]);else stopSpeech()});
-$('#bVoice').addEventListener('click',function(){voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech()});
+$('#bVoice').addEventListener('click',function(){if(voiceSrc==='none'){setCap('🔇 This browser has no voice. Open the deck in Chrome or Edge on a computer to hear the guides.');return}voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech();else narrate(SL[cur])});
 $('#bMic').addEventListener('click',startMic);
 function drawVoices(){$('#vrows').innerHTML=VOICES.map(function(v){return '<div class="vrow"><button class="btn" type="button" data-try="'+v+'">▶ '+v+'</button><div class="seg"><button type="button" data-v="'+v+'" data-g="f" aria-pressed="'+(VG[v]==='f')+'">F</button><button type="button" data-v="'+v+'" data-g="m" aria-pressed="'+(VG[v]==='m')+'">M</button></div></div>'}).join('')}
 $('#bVoices').addEventListener('click',function(){drawVoices();$('#vpanel').hidden=!$('#vpanel').hidden});
 $('#vclose').addEventListener('click',function(){$('#vpanel').hidden=true});
-$('#vpanel').addEventListener('click',function(e){var t=e.target.closest('[data-try]');if(t&&tts){stopSpeech();tts.speak('Hello, this is the '+t.dataset.try+' voice.',{voice:t.dataset.try,language:'en'}).catch(function(){})}
+$('#vpanel').addEventListener('click',function(e){var t=e.target.closest('[data-try]');if(t&&tts&&voiceSrc==='claude'){stopSpeech();tts.speak('Hello, this is the '+t.dataset.try+' voice.',{voice:t.dataset.try,language:'en'}).catch(function(){})}
   var g=e.target.closest('[data-g]');if(g){VG[g.dataset.v]=g.dataset.g;try{localStorage.setItem('orchestraVG',JSON.stringify(VG))}catch(x){}drawVoices()}});
 function startMic(){if(!dict)return;if(dict.active()){dict.stop().catch(function(){});return}
   var p=dict.start();setAuto(false);clearTimeout(timer);stopSpeech();heardBuf='';
@@ -1216,7 +1252,7 @@ function ask(agent,q){
   var prompt='You are '+a.name+', a presenter in Redington\'s RACE and DNT presentation to its leadership team. Answer the question in two to four short spoken sentences, plain text, no markdown. Use only the material below. If the answer is not in it, say so and name the module that covers the nearest topic. Keep words like proposed, illustrative or not confirmed where the material uses them.\n\nMATERIAL:\n'+ctx+'\n\nQUESTION: '+q;
   sample(prompt,{modelTier:'quick',onText:function(e){setCap('<b>'+esc(a.name)+':</b> '+esc(e.text))}}).then(function(r){
     setCap('<b>'+esc(a.name)+':</b> '+esc(r.text));
-    if(voiceOn&&tts)tts.speak(r.text.slice(0,1900),{voice:voiceFor(agent),language:'en'}).catch(function(){});
+    if(voiceOn&&voiceSrc!=='none')speakText(r.text.slice(0,1900),agent).catch(function(){});
   }).catch(function(e){setCap(e&&e.code==='not_granted'?'Questions to Claude are off for this page. Commands still work.':esc(a.name)+' couldn’t answer just now. Try again in a moment.')});
 }
 
