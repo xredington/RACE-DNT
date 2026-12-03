@@ -647,6 +647,74 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
 .rp.now .rd{background:#FF8A3D;border-color:#FF8A3D;box-shadow:0 0 0 6px rgba(255,138,61,.2);animation:pulseav 2s infinite}
 .rp small{font:700 11.5px var(--f-mono);letter-spacing:.12em;color:#22d3ee}.rp b{display:block;font:800 20px var(--f-display)}.rp p{margin:2px 0 0;color:#d4d8f7;font-size:14.5px}
 .rp.now{border-color:rgba(255,138,61,.6)}
+
+/* peer study */
+.pmx{width:100%;display:grid;gap:3px;margin-top:20px}
+.pmx .pr{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.15fr) 190px minmax(0,2fr);gap:12px;align-items:center;padding:4px 14px;border-radius:12px;background:linear-gradient(160deg,rgba(18,22,58,.94),rgba(7,9,26,.96));border:1px solid var(--line)}
+.pmx .ph{background:none;border:0;padding:0 14px;font:700 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#cdd2f5}
+.pmx .pn b{font:800 15px var(--f-display);display:block;line-height:1.2}.pmx .pn small{color:#c3c8ee;font-size:12px;line-height:1.2;display:block}
+.pmx .ps{font:700 14px var(--f-display);color:#9FF0C8}.pmx .pg{font-size:13.5px;color:#dfe3ff;line-height:1.3}
+.pmx .pc{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center}.pmx .pc span{font-size:11px}
+.pd{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid #5b628f;vertical-align:middle}
+.pd.f{background:#22C77A;border-color:#22C77A;box-shadow:0 0 10px rgba(34,199,122,.6)}.pd.h{background:linear-gradient(90deg,#F2B544 50%,transparent 50%);border-color:#F2B544}
+.slide.on .pmx .pd{animation:pdpop .5s cubic-bezier(.2,1.6,.4,1) both}
+.slide.on .pmx .pr:nth-child(2) .pd{animation-delay:.5s}.slide.on .pmx .pr:nth-child(3) .pd{animation-delay:.9s}.slide.on .pmx .pr:nth-child(4) .pd{animation-delay:1.3s}.slide.on .pmx .pr:nth-child(5) .pd{animation-delay:1.7s}.slide.on .pmx .pr:nth-child(6) .pd{animation-delay:2.1s}.slide.on .pmx .pr:nth-child(7) .pd{animation-delay:2.5s}.slide.on .pmx .pr:nth-child(8) .pd{animation-delay:3.2s}
+@keyframes pdpop{from{transform:scale(0)}}
+.pmx .pr{position:relative}.pmx .pr.us{border-color:rgba(34,199,122,.7);background:linear-gradient(90deg,rgba(34,199,122,.22),rgba(24,183,168,.12))}.pmx .pr.us:after{content:"";position:absolute;inset:-1px;border-radius:12px;pointer-events:none;animation:rowglow 2.6s ease-in-out infinite}
+@keyframes rowglow{50%{box-shadow:0 0 0 1px rgba(34,199,122,.6),0 0 30px rgba(34,199,122,.3)}}
+.src .pd{width:11px;height:11px}
+.pwin{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px;width:calc(100% - 290px);align-self:flex-start}
+.pwin>div{display:flex;flex-wrap:nowrap;gap:7px;align-items:center;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(10,13,36,.9)}
+.pwin b{font:800 14px var(--f-display);margin-right:4px;white-space:nowrap}.pwin .w b{color:#8CF0BD}.pwin .a b{color:#FFC861}
+.pwin span{font-size:12.5px;white-space:nowrap;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+
+/* live conversation */
+#crew{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(8,10,30,.82);border:1px solid var(--line);backdrop-filter:blur(8px)}
+#crew .crl{font:700 10px var(--f-mono);letter-spacing:.14em;color:#aab0dd;margin-right:4px}
+#crew .cr{display:grid;justify-items:center;gap:2px;background:none;border:0;color:#fff;cursor:pointer;padding:0 2px;font:inherit}
+#crew .cr i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--f-display);font-style:normal;border:2px solid transparent;transition:transform .2s}
+#crew .cr span{font:700 9.5px var(--f-mono);letter-spacing:.04em;color:#cdd2f5}
+#crew .cr.ceo i{width:36px;height:36px;font-size:15px;box-shadow:0 0 0 2px rgba(255,200,97,.8),0 0 16px rgba(255,200,97,.45)}
+#crew .cr.ceo span{color:#FFC861}
+#crew .cr:hover i,#crew .cr:focus-visible i{transform:translateY(-2px) scale(1.08)}
+#crew .cr.spk i{animation:spk .6s ease-in-out infinite alternate;border-color:#fff}
+#crew .cr.addr i{border-color:#22d3ee;box-shadow:0 0 0 4px rgba(34,211,238,.35),0 0 18px rgba(34,211,238,.6);transform:scale(1.12)}
+@keyframes spk{to{box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 20px rgba(255,255,255,.45)}}
+#conv{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--hud) + 16px);z-index:9;width:min(470px,calc(100% - 32px));max-height:calc(100% - var(--hud) - 100px);overflow:auto;padding:16px 18px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(16,20,56,.98),rgba(6,8,26,.98));border:1px solid rgba(34,211,238,.5);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04);animation:convin .35s cubic-bezier(.2,.75,.2,1)}
+@keyframes convin{from{transform:translateY(16px) scale(.97);opacity:0}}
+#conv .cvh{display:flex;align-items:center;gap:12px}
+#conv .cvh .av{width:46px;height:46px;font-size:19px;flex:none}
+#conv .cvh b{font:800 18px var(--f-display);display:block}#conv .cvh small{color:#c7ccf2;font-size:12.5px}
+#conv .cvst{margin-left:auto;font:700 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(34,211,238,.14);color:#7fe9ff;border:1px solid rgba(34,211,238,.4)}
+#conv[data-st="think"] .cvst{color:#FFC861;background:rgba(255,200,97,.12);border-color:rgba(255,200,97,.45)}
+#conv[data-st="answer"] .cvst{color:#8CF0BD;background:rgba(34,199,122,.14);border-color:rgba(34,199,122,.45)}
+#conv[data-st="listen"] .cvh .av{animation:listenring 1.4s ease-out infinite}
+@keyframes listenring{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}100%{box-shadow:0 0 0 16px rgba(34,211,238,0)}}
+#conv[data-st="think"] .cva:empty:before{content:"";display:inline-block;width:46px;height:10px;background:radial-gradient(circle,#FFC861 45%,transparent 50%) 0 0/15px 10px repeat-x;animation:dots 1s steps(3) infinite}
+@keyframes dots{from{width:0}to{width:46px}}
+#conv .cvx{background:none;border:0;color:#aab0dd;font-size:22px;cursor:pointer;padding:0 4px}
+#conv .cvq{margin:12px 0 0;padding:9px 12px;border-radius:12px 12px 12px 4px;background:rgba(255,255,255,.07);color:#e6e9ff;font-size:14.5px;font-style:italic}
+#conv .cva{margin-top:10px;font-size:17px;line-height:1.55;color:#fff;white-space:pre-wrap}
+#conv .cvf{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:#aab0dd}
+#conv .cvc{margin-left:auto;flex:none;font:700 13px var(--f-display);color:#06121a;background:linear-gradient(135deg,#22d3ee,#8CF0BD);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+#conv .cvheard{font-size:12px;color:#8a90c4;margin-top:6px;min-height:0}
+#liveHeard{position:fixed;left:50%;bottom:calc(var(--hud) + 14px);transform:translateX(-50%) translateY(10px);z-index:8;max-width:min(640px,calc(100% - 32px));padding:7px 14px;border-radius:999px;background:rgba(8,10,30,.9);border:1px solid rgba(255,90,90,.45);color:#ffd9d9;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveHeard.on{opacity:1;transform:translateX(-50%)}
+body.conv #liveHeard{left:auto;right:max(500px,calc(16px + 470px + 12px));transform:none}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-20px);z-index:10;max-width:min(620px,calc(100% - 32px));padding:10px 16px;border-radius:14px;background:rgba(8,10,30,.96);border:1px solid rgba(255,200,97,.5);color:#fff;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#bMic{width:auto;padding:0 12px;display:inline-flex;align-items:center;gap:7px;font:800 12px var(--f-mono);letter-spacing:.12em}
+.ldot{width:9px;height:9px;border-radius:50%;background:#6b7194;display:inline-block}
+body.live #bMic{background:rgba(255,60,80,.18);border-color:rgba(255,80,96,.7);color:#ffd2d6}
+body.live .ldot{background:#ff4058;animation:livedot 1.2s ease-in-out infinite}
+body.livepaused .ldot{background:#FFC861}
+@keyframes livedot{50%{box-shadow:0 0 0 6px rgba(255,64,88,.25)}}
+.beginrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.golive{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,80,96,.55);background:rgba(255,64,88,.1);color:#ffe1e4;font:800 15px var(--f-display);cursor:pointer}
+.golive:hover{background:rgba(255,64,88,.2)}
+body.live .golive .ldot{background:#ff4058}
+#cap .now{color:#fff;background:rgba(139,92,246,.28);border-radius:4px;box-shadow:0 0 0 2px rgba(139,92,246,.28)}#cap .said{color:#9aa0cc}
+@media (max-width:900px){#crew{top:auto;bottom:calc(var(--hud) + 10px);left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 24px);overflow-x:auto}#crew .crl{display:none}#crew .cr i{width:26px;height:26px}#crew .cr.ceo i{width:30px;height:30px}#conv{bottom:calc(var(--hud) + 74px)}}
 /* speaker notes */
 #notes{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:16px;z-index:9;width:min(440px,calc(100% - 32px));max-height:calc(100% - var(--hud) - 40px);overflow:auto;padding:16px 18px;border-radius:16px;background:rgba(8,10,30,.96);border:1px solid rgba(255,200,97,.45);box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #notes .nh{display:grid;gap:2px;margin-bottom:8px}#notes .nh b{font:800 16px var(--f-display)}#notes .nh span{font:700 12px var(--f-mono);color:#FFC861;letter-spacing:.06em}
@@ -668,13 +736,13 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
 
 <div id="viewport"><div id="stage">
 <!-- ================= HOME ================= -->
-<section class="slide home on" data-kind="home" data-agent="aria" data-say="Welcome to The New Age Orchestra. I'm Aria, your conductor. This is an agentic presentation: eight AI guides, each with one set role, will walk you through two worlds. RACE, where demand is created and the Outcome Network turns it into results, and DNT, where Digital Native Technologies are launched and scaled. Click Begin, or say: Hey Aria, begin.">
+<section class="slide home on" data-kind="home" data-agent="aira" data-say="Welcome to The New Age Orchestra. I'm Aira, the CEO of this team of agents and its conductor. Eight specialists report to me, and all of us report to our presenter. Together we cover two worlds: RACE, where demand is created and the Outcome Network turns it into results, and DNT, where Digital Native Technologies are launched and scaled. You can interrupt any of us at any time. Just say our name, ask your question, and tell us to continue when you're ready. Click Begin to start.">
   <div class="bgv" style="--o:.55" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>
   <div class="hero2">
     <div class="hleft">
       <div class="kick"><span class="livedot2"></span>REDINGTON · EXTENDED GLOBAL LEADERSHIP TEAM</div>
       <h1 class="naot"><span class="w1">The New Age</span><span class="w2">Orchestra</span></h1>
-      <p class="hsub">An agentic presentation. Eight AI guides, one conductor, two worlds.</p>
+      <p class="hsub">An agentic presentation. One CEO agent, eight specialists, two worlds. You lead them all.</p>
       <div class="acts">
         <div class="act"><b>ACT I</b><span class="an r">RACE</span><small>7 slides · demand to outcome</small></div>
         <div class="act"><b>ACT II</b><span class="an d">DNT</span><small>3 stages · launch to orbit</small></div>
@@ -682,14 +750,14 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
       <div class="how">
         <div><i>1</i><b>Pick a world</b><small>Click a door or say it</small></div>
         <div><i>2</i><b>An agent takes the stage</b><small>Narrates, slide by slide</small></div>
-        <div><i>3</i><b>Ask anything</b><small>"Hey Sachin, show me Origin"</small></div>
+        <div><i>3</i><b>Interrupt anyone</b><small>"Mansi, a question…"</small></div>
       </div>
-      <button class="begin" type="button" id="brand">Begin the performance <span>→</span></button>
+      <div class="beginrow"><button class="begin" type="button" id="brand">Begin the performance <span>→</span></button><button class="golive" type="button" data-live="1"><span class="ldot"></span>Go live: talk to the agents</button></div>
     </div>
-    <div class="hright" aria-label="Aria, the conductor, at the centre of eight agents, each with a set role">
+    <div class="hright" aria-label="Aira, the CEO agent, at the centre of eight specialists, each with a set role">
       <div class="stagering">
         <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-        <div class="conductor"><div class="av big" style="background:linear-gradient(135deg,#22d3ee,#8B5CF6 55%,#FF8A3D)">A</div><b>Aria</b><small>Conductor</small></div>
+        <div class="conductor"><div class="av big" style="background:linear-gradient(135deg,#22d3ee,#8B5CF6 55%,#FF8A3D)">A</div><b>Aira</b><small>CEO · Conductor</small></div>
         <div class="orbitset" id="orbitset"></div>
       </div>
     </div>
@@ -705,7 +773,7 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
 </section>
 
 <!-- ================= RACE HUB ================= -->
-<section class="slide" id="hub-race" data-kind="hub" data-agent="aria" data-say="RACE in seven slides and five guides. Sachin on where it began and what it is, Mansi on why it wins, Janvi with the live demo and the visit, Hardik on the Outcome Network, and Satvik on sponsorship and the roadmap. Click anywhere to start, or say: Hey Sachin, show me Origin.">
+<section class="slide" id="hub-race" data-kind="hub" data-agent="aira" data-say="RACE in seven slides and five specialists: first Sachin on where it began and what it is, then Mansi on why it wins, then Janvi with the live demo and the visit, then Hardik on the Outcome Network, and finally Satvik on sponsorship and the roadmap. Click anywhere to start.">
   <div class="bgv" style="--o:.55" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/aurora.mp4"></video></div>
   <div class="head"><span class="mod">ACT I · RACE</span> Redington AI Centre of Excellence</div>
   <h2>RACE in <em>seven slides</em></h2>
@@ -894,7 +962,7 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
   <div class="src abs">Sponsorship from the Outcome Network revenue plan. Roadmap dates to confirm.</div>
 </section>
 <!-- ================= DNT HUB ================= -->
-<section class="slide dnt" id="hub-dnt" data-kind="hub" data-agent="aria" data-say="DNT is a three-stage mission. Ignition with Shruti, Lift-off with Rohan, and Orbit with Meera. Click a stage, or say: Hey Shruti, start Ignition.">
+<section class="slide dnt" id="hub-dnt" data-kind="hub" data-agent="aira" data-say="DNT is a three-stage mission: Ignition with Shruti, then Lift-off with Rohan, then Orbit with Meera. Click a stage, or click anywhere to begin.">
   <div class="bgv" style="--o:.35" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/ignite.mp4"></video></div>
   <div class="head"><span class="mod">ACT II · DNT</span> Digital Native Technologies · mission control</div>
   <h2>A three-stage <em>launch</em></h2>
@@ -942,7 +1010,7 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
   <div class="src abs">Canalys, August 2024; Redington DNT Business Plan.</div>
 </section>
 
-<section class="slide dnt" data-mod="ignition" data-say="Tailwinds: marketplace buying, a wave of AI-native companies, government funding, and our three thousand resellers. Headwinds: we need volume, partners chase larger deals, and startups carry risk. The peer study is still to be completed.">
+<section class="slide dnt" data-mod="ignition" data-say="Tailwinds: marketplace buying, a wave of AI-native companies, government funding, and our three thousand resellers. Headwinds: we need volume, partners chase larger deals, and startups carry risk. The peer study is now complete, and it is next.">
   <div class="head"><span class="mod">Ignition</span> Weather check</div>
   <h2>Tailwinds and <em>headwinds</em></h2>
   <div class="body" style="flex-direction:column">
@@ -950,8 +1018,25 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
       <div class="up"><b>▲ Tailwinds</b><span>Marketplace buying</span><span>AI-native wave</span><span>Government funding</span><span>3,000+ resellers</span></div>
       <div class="dn"><b>▼ Headwinds</b><span>Needs volume</span><span>Partner attention</span><span>Startup risk</span></div>
     </div>
-    <div class="peers"><span class="pk">Peers to study</span><span>Hyperscaler marketplaces</span><span>TD SYNNEX StreamOne</span><span>Ingram Micro Xvantage</span><span>Pax8</span><span>AppDirect</span><span>Mindware</span><span class="chip req">Study to complete</span></div>
+    <div class="peers"><span class="pk">Peer study · complete</span><span>Hyperscaler marketplaces</span><span>TD SYNNEX StreamOne</span><span>Ingram Micro Xvantage</span><span>Pax8</span><span>AppDirect</span><span>Mindware</span><span class="chip live">6 peers studied →</span></div>
   </div>
+</section>
+
+
+<section class="slide dnt" data-mod="ignition" data-hold="peers" data-say="I've completed the peer study. Six peers: the hyperscaler marketplaces, TD SYNNEX StreamOne, Ingram Micro Xvantage, Pax8, AppDirect and Mindware. The hyperscalers are cheapest, at about three percent, but they sell to buyers with cloud commitments and do not recruit local resellers. Pax8 and AppDirect are big, but MSP-led or US-centric, with no presence in India, the Gulf or Africa. Mindware stops at ten countries. No single peer gives one contract with local billing across India, the Gulf, Africa, Turkey and South-East Asia, and no one sells partner recruitment as a fixed-price product. That is where we win. Where they are ahead: lower fees, deeper tooling and bigger partner bases, so our fees must be earned with partner-sourced revenue.">
+  <div class="head"><span class="mod">Ignition</span> Peer study</div>
+  <h2>Six peers. <em>One gap we fill.</em></h2>
+  <div class="body" style="flex-direction:column;gap:12px">
+    <div class="pmx">
+      <div class="pr ph"><div class="pn">Peer</div><div class="ps">Scale</div><div class="pc"><span>IN</span><span>GCC</span><span>AFR</span><span>TR</span><span>SEA</span></div><div class="pg">Gap Redington can use</div></div>
+      <div class="pr"><div class="pn"><b>Hyperscaler marketplaces</b><small>~3% fee · 1.5–3% private offers</small></div><div class="ps">AWS 30,000+ products</div><div class="pc"><i class="pd h"></i><i class="pd h"></i><i class="pd h"></i><i class="pd h"></i><i class="pd h"></i></div><div class="pg">Sells to cloud-committed buyers; no local reseller recruitment</div></div><div class="pr"><div class="pn"><b>TD SYNNEX StreamOne</b><small>Reseller platform · tiered ISV programme</small></div><div class="ps">30,000+ resellers</div><div class="pc"><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i></div><div class="pg">No India; nothing published for Middle East or Africa</div></div><div class="pr"><div class="pn"><b>Ingram Micro Xvantage</b><small>Digital distribution · vendor sign-up</small></div><div class="ps">1,500+ vendors</div><div class="pc"><i class="pd f"></i><i class="pd h"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i></div><div class="pg">Built for established vendors; no paid partner recruitment</div></div><div class="pr"><div class="pn"><b>Pax8</b><small>Curated MSP marketplace</small></div><div class="ps">47,000+ partners</div><div class="pc"><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd h"></i></div><div class="pg">MSP and SMB only; waitlist, not self-launch</div></div><div class="pr"><div class="pn"><b>AppDirect</b><small>Advisor network · telco storefronts</small></div><div class="ps">14,000+ advisors</div><div class="pc"><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i><i class="pd n"></i></div><div class="pg">US-centric; no local entities or credit</div></div><div class="pr"><div class="pn"><b>Mindware</b><small>Hyperscaler-led marketplace · AI unit</small></div><div class="ps">10 countries</div><div class="pc"><i class="pd n"></i><i class="pd f"></i><i class="pd h"></i><i class="pd n"></i><i class="pd n"></i></div><div class="pg">Microsoft-tied; no India, SE Asia or Turkey</div></div><div class="pr us"><div class="pn"><b>Redington · CloudQuarks</b><small>Self-Launch + Channel as a Service</small></div><div class="ps">16 countries · 3,000+ resellers</div><div class="pc"><i class="pd f"></i><i class="pd f"></i><i class="pd f"></i><i class="pd f"></i><i class="pd f"></i></div><div class="pg">One contract, local billing, partners recruited for you</div></div>
+    </div>
+    <div class="pwin">
+      <div class="w"><b>✓ We win</b><span>One contract, five regions</span><span>Partners recruited, US$2k/mo</span><span>AWS Marketplace route</span></div>
+      <div class="a"><b>▲ They lead</b><span>1.5–3.5% fees</span><span>Bigger bases</span></div>
+    </div>
+  </div>
+  <div class="src abs">Local presence: <i class="pd f"></i> confirmed <i class="pd h"></i> partial <i class="pd n"></i> none found. Company sites and trade press, 2024–2026; figures company-reported. Researched December 2026.</div>
 </section>
 
 <!-- ================= LIFT-OFF · Rohan ================= -->
@@ -1073,8 +1158,8 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
   <div class="src abs">Illustration of the flow. Example names; the real pipeline is behind the tracker's sign-in.</div>
 </section>
 
-<!-- ================= CLOSE · Aria ================= -->
-<section class="slide" id="close" data-kind="close" data-agent="aria" data-say="That was The New Age Orchestra. RACE and the Outcome Network create the demand and deliver the outcome, CloudQuarks transacts it, and Digital Native Technologies fill the catalogue. Thank you.">
+<!-- ================= CLOSE · Aira ================= -->
+<section class="slide" id="close" data-kind="close" data-agent="aira" data-say="That was The New Age Orchestra. RACE and the Outcome Network create the demand and deliver the outcome, CloudQuarks transacts it, and Digital Native Technologies fill the catalogue. Thank you. Your agents stay on the line: ask any of us anything.">
   <div class="bgv" style="--o:.5" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>
   <div class="head"><span class="mod">THE NEW AGE ORCHESTRA</span> Thank you</div>
   <div class="body" style="flex-direction:column;text-align:center">
@@ -1088,25 +1173,36 @@ tr.us td{animation:rowpulse 2.4s ease-in-out infinite}
 
 <!-- ================= NARRATION BAR ================= -->
 <div id="hud">
-  <div class="who"><div class="av" id="hudAv" style="background:#8B5CF6">A</div><div><b id="hudName">Aria</b><small id="hudRole">Conductor</small></div></div>
+  <div class="who"><div class="av" id="hudAv" style="background:#8B5CF6">A</div><div><b id="hudName">Aira</b><small id="hudRole">Conductor</small></div></div>
   <div id="cap" aria-live="polite">Click ORCHESTRA to begin.</div>
   <div class="ctrls">
     <button class="cb" type="button" id="bPrev" aria-label="Previous slide" title="Previous (←)">◀</button>
     <button class="cb" type="button" id="bPlay" aria-label="Auto-play" aria-pressed="false" title="Auto-play (P)">⏵</button>
     <button class="cb" type="button" id="bNext" aria-label="Next slide" title="Next (→)">▶</button>
     <button class="cb" type="button" id="bVoice" aria-label="Narration voice" aria-pressed="true" title="Narration voice">🔊</button>
-    <button class="cb mic" type="button" id="bMic" aria-label="Speak a command" aria-pressed="false" title="Speak a command (V)">🎙</button>
+    <button class="cb mic" type="button" id="bMic" aria-label="Live voice: talk to the agents" aria-pressed="false" title="Go live: talk to the agents (L)"><span class="ldot"></span>LIVE</button>
     <button class="cb" type="button" id="bVoices" aria-label="Voice settings" title="Voice settings">⚙</button>
     <button class="cb" type="button" id="bNotes" aria-label="Speaker notes" aria-pressed="false" title="Speaker notes (N)">📝</button>
     <button class="cb" type="button" id="bHome" aria-label="Home" title="Home (H)">⌂</button>
-    <form class="cmd" id="cmdForm"><label for="cmd" style="position:absolute;left:-9999px">Type a command</label><input id="cmd" placeholder="Hey Aria, begin" autocomplete="off"></form>
+    <form class="cmd" id="cmdForm"><label for="cmd" style="position:absolute;left:-9999px">Type a command</label><input id="cmd" placeholder="Mansi, a question" autocomplete="off"></form>
   </div>
 </div>
 
+<script type="application/json" id="kb">{"rules": "HOUSE RULES (the presenter's current positions; follow them):\n- RACE stands for Redington AI Centre of Excellence. Never say \"Core of Excellence\"; the RACE name stays.\n- The only RACE monetisation in focus now is vendor sponsorship (US$2,000 per customer visit, or US$10,000 a quarter for every visit at one centre, minimum ten visits; about US$240,000 a year planned). Earlier ideas (vendor annual tiers, ISV and partner subscriptions, vendor environments priced at 60, 80 or 100 thousand dollars) were explored and are parked; say so if asked.\n- Do not discuss the Microsoft opportunity; say it is being handled separately.\n- Partner data trust (confidentiality terms and an NDA tick-box at sign-up) is a proposal, not built yet.\n- AI Miles is a proposed loyalty idea for RACE usage, mentioned in the roadmap only; not approved.\n- Anything marked proposed, indicative, planned, expected or to be confirmed stays that way. Never present a target as an achievement.\n- If something is not in the material, say plainly that there is no confirmed figure yet and offer what is known.", "core": "REDINGTON ORCHESTRATION, ONE MODEL: RACE creates the demand. CloudQuarks transacts it. Digital Native Technologies (DNTs) fill the catalogue. Partners and customers sell, deploy and expand it. Orchestration connects four parties on one path: vendors, DNTs, partners and customers.\n- RACE (redington-ace.com): where a business problem becomes a technology stack, online and at a Physical Centre of Excellence (COE) / Experience Centre. Learn, Build, Prove.\n- CloudQuarks (cloudquarks.com): Redington's cloud marketplace where the stack is listed, contracted, billed and renewed in local currency. 16 countries. 3,000+ active resellers. Redington is active in about 40 markets.\n- Redington serves India, the Middle East, Africa, Turkey, South Asia and South-East Asia. SSG (Redington's software solutions group) is about US$5 billion revenue at about 6% gross margin (about US$300 million gross margin).\n- Product-led conversation starts with what is sold and ends at the price. Outcome-led conversation starts with what the business needs to change, then assembles the stack.\n- Presenter: Aditya Puri, Vice President, Global Strategic Marketing, presenting to Redington's Extended Global Leadership Team (EGLT), November/December 2026.\n- The New Age Orchestra: an agentic presentation. Aira is the CEO-agent and conductor; eight subject-matter guides each own one area: Sachin (RACE origin and what it is), Mansi (market, competition, why RACE wins), Janvi (inside RACE: live demo and the visit), Hardik (the Outcome Network and Experience Centres), Satvik (sponsorship, value and roadmap), Shruti (DNT story, market and peer study), Rohan (DNT engine: accelerator, Self-Launch, Self-Scale), Meera (DNT growth: categories, catalogue, pricing, plan, reach, grants, 200 target, ISV Tracker).", "aira": "AIRA, CEO-AGENT AND CONDUCTOR. Owns the whole story and the routing.\n- Big picture: RACE is the front end of orchestration, where demand is created; the Outcome Network turns that demand into delivered outcomes through four Experience Centres; DNT is a new business unit that launches and scales digital-native software companies on CloudQuarks.\n- Why now: buying is moving to AI agents and marketplaces. Gartner expects 90% of B2B buying (over US$15 trillion of spend) to be intermediated by AI agents by 2028; Canalys expects hyperscaler marketplace software sales to grow from US$16 billion (2023) to US$85 billion (2028), with more than half flowing through the channel by 2027.\n- What the leadership is asked for: adoption of RACE across every Redington team and partner; vendor sponsorship of Experience Centre visits; one DNT for Self-Launch and one vendor engagement named by each region.\n- Headline numbers: RACE has 15 industries, 190+ use cases, 80 playbooks, 960+ catalogue solutions, 170+ OEMs and ISVs. Outcome Network: 420 customers a year, about US$153.6 million influenced revenue a year across Singapore, Dubai, Riyadh and Bangalore. DNT: US$180 million business-unit aspiration by FY32, 14.9% gross margin against 6% for SSG, target of 200 DNTs.\n- Routing: origin, what RACE is -> Sachin; market, competitors, why we win -> Mansi; demo, features, the visit -> Janvi; centres, six stages, operating model -> Hardik; sponsorship, roadmap, adoption -> Satvik; why DNT, market, peers -> Shruti; onboarding, Self-Launch, Self-Scale, accelerator -> Rohan; categories, pricing, plan, grants, tracker -> Meera.", "sachin": "SACHIN, ORIGIN AND WHAT RACE IS.\nWHY RACE BEGAN: Redington's AI knowledge was real but scattered by country, by team and by vendor. Before RACE: content held by each country and team; physical COEs a customer had to travel to; vendor solutions shown one vendor at a time; no shared path from a problem to a solution. With RACE: one repository open to every geography; the experience begins online before the visit; Redington's capabilities shown beside every vendor's; one path from the customer's problem to a stack.\nTHE SHIFT: customers buy outcomes (a business problem solved, not a product); every problem needs an ecosystem (vendors, ISVs and partners together); buying is slow (separate meetings and pilots delay decisions). THE MANDATE: standardise Redington Experience Centres worldwide and deliver AI-led outcomes through one network: accelerate the sales cycle, create new AI demand, scale the digital network. 70% of the customer journey is digital; only the Experience Centre visit is physical.\nRACE TODAY (live platform, November 2026): 15 industries, 190+ AI use cases, 80 partner playbooks, 960+ catalogue solutions, 170+ OEMs and ISVs (171 ecosystem members). Singapore COE open for bookings; India (Bengaluru, Redington AI Launchpad) and Dubai COEs opening. Usage to date (accounts, stacks saved, bookings) is still to be compiled.\nLEARN, BUILD, PROVE: Learn = industry walk-throughs, 190+ use cases each with a brief, 80 playbooks with talk tracks and discovery questions, a 20-question AI readiness assessment, Ask RACE answered from the catalogue, plus AI Yellow Pages, reels and resources. Build = the Build Zone: describe a customer problem in plain words, RACE proposes a stack across seven layers, Redington marketplaces first then vendors; rearrange and save it as a customer requirement in a workspace. Prove = the saved stack opens at a Physical COE; a blueprint is generated with the customer on five large screens with Redington specialists; experience first, then customised pricing.\nORCHESTRATION ROLE: RACE is the only layer that creates demand; CloudQuarks transacts; partners deploy. RACE is where vendors, DNTs, partners and customers meet around one business problem. It is also becoming Redington's own knowledge resource and intellectual property: every brief, playbook and listing becomes material the agent can recommend from.\nEVOLUTION: started as a content portal, became a stack builder, now moving to an agentic marketplace (Ask RACE and Build Zone live; matching, quote-and-order and agent-to-agent proposed).", "mansi": "MANSI, MARKET, COMPETITION AND WHY RACE WINS.\nTOMORROW'S BUYERS (sources: Gartner Oct 2025, Jun 2025, Apr 2026; IDC Jan 2025):\n- 90% of business-to-business buying intermediated by AI agents, over US$15 trillion of spend, by 2028. RACE response: agentic marketplace on RACE and CloudQuarks.\n- 33% of enterprise software applications will include agentic AI by 2028, up from under 1% in 2024. Response: the DNT catalogue.\n- Over half of enterprises will favour platforms that commit to workflow results over assistive AI by 2028. Response: the outcome-led Build Zone.\n- AI spending in the Middle East, Turkey and Africa grows from US$4.5 billion (2024) to US$14.6 billion (2028), about 34% a year. Response: Physical COEs in the region.\nDISTRIBUTOR LANDSCAPE (published AI enablement programmes): TD SYNNEX Destination AI (partner AI profiling, AI Game Plan use-case workshop, Cloud Labs, AI Skills Marketplace in StreamOne). Ingram Micro Xvantage with Enable AI (AI maturity assessments, AI Basecamps, AI Growth Tracks with vendors). Mindware (dedicated AI business unit; AI, cybersecurity, cloud and data portfolio for Middle East and Africa partners). Redington RACE: 190+ use cases, 80 playbooks, multi-vendor stack builder, blueprint generated at a Physical COE, catalogue that transacts on CloudQuarks.\nCAPABILITY COMPARISON (indicative, not a verified ranking): against published peer programmes RACE shows five of six capabilities, including two no peer shows: a multi-vendor stack builder and physical Experience Centres tied to the online journey.\nCOMPETITIVE EDGE, four things in one place: 1 multi-vendor by design (Redington's marketplaces and services beside AWS, Microsoft, Oracle, Google Cloud and the ISVs); 2 problem to stack in one path; 3 online to in person (saved stack becomes a blueprint at a Physical COE); 4 a catalogue that transacts on CloudQuarks.\nWHY PHYSICAL CENTRES STRENGTHEN IT: peers stop at portals, workshops and labs; Redington lets the customer see the stack working, in person, with the ecosystem in the room, then deploy digitally.\nCENTRES AND INDUSTRY FOCUS: Bangalore, India (BFSI, IT and ITeS, professional services, manufacturing; built with AWS and Cisco); Dubai, UAE (banking, healthcare, retail, public sector, manufacturing and construction); Riyadh, Saudi Arabia (banking, healthcare, oil and gas, public sector, manufacturing and construction); Singapore, Asia Pacific (BFSI, healthcare, logistics, public sector).", "janvi": "JANVI, INSIDE RACE: THE LIVE DEMO AND THE VISIT.\nTHE DEMO (redington-ace.com, tagline \"Explore the future of your industry\"): sign up, pick an industry, take the industry walk-through, run the 20-question AI readiness assessment, browse use cases and playbooks, ask RACE a question (Ask RACE answers from Redington's catalogue), then the Build Zone turns a plain-words business problem into a seven-layer stack, proposes Redington marketplaces and vendor offers, lets you rearrange it, and saves it as a customer requirement in a workspace. A DNT listed on CloudQuarks can appear in the stack. The requirement can be booked into a Physical COE about four weeks ahead. Features also include AI Yellow Pages, reels, resources and workspaces.\nLIVE BUILD FLOW: 1 a leader names an industry and a problem; 2 Build Zone proposes the stack layer by layer; 3 a DNT on CloudQuarks appears in the stack; 4 the stack is saved as a requirement and booked into a COE.\nGAMIFIED PRE-SESSION: played by the CXO while booking the visit, 30 to 45 days ahead; probing and exploratory questions in a game format; produces exact pain points, a curated visit and an ISV shortlist. Built first for banking and finance; other industries follow. Produces the RACE home, a saved AI plan and an opportunity blueprint.\nTHE EXECUTIVE BRIEFING VISIT, six stops: 1 arrival and registration; 2 industry film and Redington film in the auditorium; 3 experience floor tour, eight pods or screens set to the visitor's industry; 4 shortlisted ISVs in the ISV lab, from the RACE responses; 5 pilot scoping in workshop rooms; 6 close with an agreed next step. Everything after the visit is digital.\nFIRST VISIT EXAMPLE, A BANK, eight screens: industry outcomes for business leaders (1 fraud and AML, 2 digital banking, 3 onboarding and KYC, 4 AI customer service), technology outcomes for CTOs (5 cloud and modernisation, 6 cybersecurity, 7 AI and infrastructure for banking), then 8 Redington's own assets: RACE, CloudQuarks, Redington AI Exchange, DigiGlass and TrackMyCloud.\nISV ZONE WORKSHOPS: design-thinking discovery (visit day: frames the problem and success measures); solution design (visit day: architecture and ISV fit); pilot scoping (before the pilot: scope, data, objective, commercial baseline); implementation deep dive (after the pilot: solution running in the customer's environment).\nWEB TO PHYSICAL: phase one, a code opens the saved blueprint at the centre; later phases open access further. Earlier work stays recorded.\nAGENTIC MARKETPLACE STAGES: 1 Ask RACE (live), 2 Build Zone (live), 3 Match each layer to offers transactable on CloudQuarks in the customer's country (proposed), 4 Quote and order, partner approves, order placed on CloudQuarks (proposed), 5 Agent to agent, customer and partner buying agents query Redington's catalogue directly (proposed). The partner stays in control.\nDATA TRUST: partners worry that customer details entered could reach another partner. The proposal is confidentiality and data-use terms plus an NDA acknowledgement at account creation. This is a proposal, not built yet.", "hardik": "HARDIK, THE OUTCOME NETWORK AND THE EXPERIENCE CENTRES.\nSIX STAGES: 01 Explore on RACE, the digital Experience Centre (output: RACE blueprint and pain points); 02 Experience at a Redington Experience Centre (shortlisted solutions and pilot scope); 03 Pilot in Blueprint Studio and Protoverse, digital (validated pilot); 04 Deploy through Tech Citadel or the Redington Marketplace, digital (order and adoption plan); 05 Adopt in the Redington Adoption Factory at the centre (adoption report and the next requirement); 06 Advocate in the Technogram Leadership Room (story and library use case). Feedback loop: stories return to the Experience Library; the next requirement returns to RACE. A Tech Citadel deal is created when the visit is booked, protected through Pilot, finalised at Deploy.\nFOUR CENTRES (customers a year / customer IT budget a month / influenced revenue a year): Singapore 36 / US$3M / US$7.2M; Dubai 144 / US$27M / US$64.8M; Riyadh 120 / US$13M / US$31.2M; Bangalore 120 / US$21M / US$50.4M. Network: 420 customers a year, US$64M IT budget a month, US$153.6M influenced revenue a year. Influenced revenue assumes 20% of the customer's IT budget is turned towards solutions sold through Redington and partners. Singapore executed; Bangalore in execution; Dubai and a Riyadh upgrade planned.\nPILOT: scoped on visit day in Blueprint Studio with shortlisted ISVs; built in Protoverse on a replica of the customer's environment; deployed digitally on the customer's go-ahead, no return visit. Protoverse has a Co-creation Module (a solution-ready sandbox per qualified deal, restricted access and an expiry date; partner, Redington and ISV test together; benefit accepted by the customer before Deploy) and an Experience Library (ready-made prototypes authored once and played at every centre; ten flagship industry use cases with film, architecture and prototype; every new customer story added as a deployed solution). The Central Hub links Singapore, Dubai, Riyadh, Bangalore and partners.\nDEPLOY: visit booked -> deal created on Tech Citadel -> Experience and Pilot, deal protected -> ready to buy, deal finalised -> order. Assisted route via Tech Citadel and the Redington sales team (proposal built from pilot results) or digital route via the Redington Marketplace (partner or customer orders directly). Tech Citadel: register deals, track progress, earn rewards.\nADOPT: adoption workshops and hands-on training after deployment, certification for customer and partner teams, adoption reviews that surface the next requirement. Teams join the Hive communities: Dev Hive, Sec Hive, Code Hive. A solution that is used gets renewed and expanded.\nADVOCATE: with each customer, a Race to Outcomes episode, a Technogram podcast, a case study published with partner, ISV and vendor, and short clips. Advocacy gives proof for the next customer, faster decisions, new AI demand, customer recognition and co-marketing.\nOPERATING MODEL: NL Outcome Network Lead (owns network, standard, targets, budget); SP Solutioning and Prototyping Lead (maps needs to products and ISVs, leads pilots); EC Experience Curation Lead (curates each visit with presales, product teams and ISVs); MK Outcome Network Marketing Lead (bookings via RACE, adoption, communities, advocacy); per centre an EH Experience Host and SA Solution Architect. Centre teams: India 5, UAE 2, Saudi Arabia 2, Singapore 1. Ten steps: visit booked, brief, reach out, shortlist, curate, run, create, sell, adopt, advocate. Only ISVs and vendors relevant to the customer's RACE responses are called; they receive the brief before, join on the day, and get a monthly report after.\nINVESTMENT (from the Outcome Network deck, for reference): one-time about US$1.245M (Dubai centre US$495k, Experience Library US$500k, Riyadh upgrade US$150k, RACE and connectivity US$100k); annual about US$283k for the Protoverse Co-creation Module; plus about US$150k a year of cloud credits from partners for 150 sandboxes, not a cash cost.", "satvik": "SATVIK, SPONSORSHIP, VALUE AND ROADMAP.\nMONETISATION NOW = VENDOR SPONSORSHIP: a vendor pays US$2,000 to be showcased in one customer visit, or US$10,000 a quarter to be showcased in every visit at one centre, with a minimum of ten customer visits. Planned at about US$240,000 a year. It is funded from the vendor's marketing or co-op funds, and it is demand generation at the centres. Position in the recommended stack is never sold: recommendations stay outcome-led, which is what gives a vendor's presence value.\nPROOF POINTS: vendor environments already exist on RACE for Oracle, AWS and Cisco. The AWS environment links to its investment in the Bengaluru COE; the Oracle environment supported a contract pitch.\nWHAT A SPONSOR GETS BACK (reported in the vendor workspace): partner accounts reached, stacks that include the vendor, customer requirements saved, COE sessions held, pipeline registered from requirements; qualitatively, presence in outcome-led conversations by industry, being shown working beside other vendors in one stack, one consistent story across 40 markets, an earlier view of customer demand, partners enabled without vendor headcount.\nBUSINESS-CASE LOGIC (illustrative): like a training room, 30 vendor-supported sessions a month at about US$2,000 is US$60,000; at 50% supplier cost about US$30,000 remains. Vendor-funded programmes justify the infrastructure.\nTHE TWO BOTTLENECKS FOR RACE: adoption and monetisation. Adoption: features alone do not bring people back, and users have AI fatigue. Drivers: every Redington team familiar first, then selected partners, then all partners, then partner targets tied to saved requirements; the COEs drive usage; a proposed AI Miles loyalty idea would reward usage steps (a blueprint, an assessment, a booked visit) with tiers and practical benefits such as extra COE visits, early access, free customer assessments or service discounts. AI Miles is a proposal, not approved.\nROADMAP (proposed, aligned to the fiscal year; dates to be confirmed): 1 Familiarise, November to December 2026: internal webinar and access for all Redington teams, Singapore COE taking bookings. 2 Open to partners, January to March 2027: selected partners invited, India COE opens, first sponsor environments built. 3 Sponsorship, April to September 2027: vendor sponsorship of visits starts, DNT business unit starts, Dubai COE. 4 Agentic, October 2027 to March 2028: agent matching, quoting and ordering through CloudQuarks.", "shruti": "SHRUTI, THE DNT STORY, MARKET AND PEERS.\nWHAT A DNT IS: Digital Native Technologies are software companies born in the cloud and in AI, sold by subscription or consumption, taken to market digitally; no legacy stack; onboarded, provisioned and billed digitally. A dedicated DNT business unit runs from April 2027 with its own P&L. Traditional ISV vs DNT: licence and renewal vs subscription and consumption; tiered resale vs marketplace, partner and direct in parallel; Redington as distributor of record vs Redington as orchestrator.\nHISTORY, FROM ISV TO DNT: the earlier ISV motion was executed before the two real bottlenecks were understood. Bottleneck 1, onboarding: every technology company went through the same process and lens whatever its size; a US$100 million vendor and a pre-revenue startup faced similar processes. Fix: Self-Launch, digital, self-driven onboarding with compliance and audit intact. Bottleneck 2, after onboarding: no end-customer touch, partners busy with larger deals, no shared roadmap with the ISV. Fix: Self-Scale, where the DNT uses Redington's channel data and services by subscription. 70 ISVs were nurtured to September 2026. Target: 90 days from signature to first revenue.\nTHE GOCOMET CLOCK: GoComet (logistics) is the first DNT on the 90-day clock: day 0 agreement signed end September 2026 (master and regional agreements); day 15 launch events 13 October 2026 in Dubai and at its home headquarters; day 60 operational kickoff 1 December 2026, customer transition and support team move; day 90 first billing through Redington, end December 2026 (to be confirmed).\nMARKET: enterprise software sold through hyperscaler cloud marketplaces grows from US$16 billion (2023) to US$85 billion (2028), about 40% a year (Canalys, August 2024). More than 50% of hyperscaler marketplace sales will flow through the channel by 2027. 33% of enterprise apps will include agentic AI by 2028 (Gartner). The DNT business unit aspiration is US$180 million by FY32, at 14.9% gross margin against 6% for SSG.\nTAILWINDS: marketplace buying; a wave of AI-native companies; government funding for startups; 3,000+ active resellers on CloudQuarks. HEADWINDS: the model needs volume; partners chase larger deals; startups carry credit and continuity risk; building listing revenue and adoption is hard.\nPEER STUDY: see the PEERS section; Shruti owns it.", "rohan": "ROHAN, THE DNT ENGINE: ACCELERATOR, SELF-LAUNCH, SELF-SCALE.\nREDINGTON AS SCALE PARTNER, NOT ANOTHER INCUBATOR. Precedents: Microsoft AI Accelerate with BLOCK71 and NUS (10-week programme, up to 150 AI startups over three years: vendor, accredited incubator and agency together); HP Garage 2.0 (hosted on HP's Singapore campus, partner network in 21 countries: hub hosted in its own space); HPE InnovateNext (about 12 startups co-selected with the agency; technology and customers, no funding); NVIDIA with Tribe, and Google AI First (vendor plus operator; equity-free three-month accelerator). Redington adopts these practices and goes further: those programmes open a partner network; Redington adds a transacting route, with local contracting and billing, a marketplace listing, partner credit and a renewal engine in each market. Equity-free for DNTs. The Singapore COE hosts the DNT Scale Hub under Project REDLION.\nWHY VCs AND STARTUPS CARE: faster, cheaper market entry across India, the Middle East, Africa, Turkey and Asia; revenue in 90 days; no need to build entities, reseller networks or collections in each country.\nGOING ALONE vs WITH REDINGTON: local entity and billing set up in each country vs existing Redington entities; reseller recruitment from scratch vs 3,000+ active resellers on CloudQuarks; credit and collections carried by the DNT vs managed by Redington; compliance market by market vs one onboarding process; marketing funded by the DNT vs Marketing as a Service; one sales motion per market vs three go-to-market models.\nSELF-LAUNCH (process not new, now digital, joined across departments and audited): 1 Register on CloudQuarks; 2 Contract: standard agreement signed digitally, compliance documents reviewed; 3 List: product, pricing and regions published; 4 Go live: provisioning and local billing active. Live in about two weeks. Phases: Self-Launch day 0 to 30 (listed and transactable), Activate day 30 to 60 (partners signed, pipeline open), Self-Scale day 60 to 90 (first revenue booked). DNT onboarding portal: onboardingdev.cloudquarks.com.\nSELF-SCALE (the DNT subscribes to Redington offerings on the same marketplace; Redington's channel data is the asset): Channel as a Service, partners identified, recruited, engaged and managed in each region with deal registration, from April 2027, US$2,000 a month; Marketing as a Service, PR, digital campaigns, partner and customer events, flagship shows, live, US$1,000 a month; Services as Software, cloud, security and AI services packaged and ordered digitally, planned; Transition to Token Economy, Redington's technical team leads the DNT from licensing to token-based consumption, planned. Channel motion: Identify the right resellers, Recruit two to three partners per region, Engage with packaged programmes, Manage from onboarding to revenue.", "meera": "MEERA, DNT GROWTH: CATEGORIES, CATALOGUE, PRICING, PLAN, REACH, GRANTS, 200 TARGET, TRACKER.\nTHREE CATEGORIES: Small = good to have, listing only, revenue = listing fee. Mid = better to have, listing plus Self-Scale subscriptions as the DNT grows. Must-have = commercial commitments on both sides (GoComet is the example), full go-to-market: long-tail accounts, channel partners and hyperscaler consumption migration; revenue = listing fee, subscriptions and go-to-market margin. Sourcing pool: 112 companies, 58 Tier 1 and 54 Tier 2 (mapping of tiers to categories to be confirmed). Pool by country: India 60, Singapore 35, Korea 7, Indonesia 6, other 4. Sourced from the Redington cloud consumption base, ASEAN Gates Summit, River Ventures, NVentures and Channelworks.\nCATALOGUE ARCHITECTURE: Horizontal (serve every industry; sold through two to three channel partners per region): cybersecurity; data and AI infrastructure; DevOps and developer tools; integration and automation; AI agents and customer experience. Vertical (deep in one industry; sold direct by Redington customer representatives): logistics and supply chain; banking and financial services; manufacturing and Industry 4.0; healthcare and life sciences; retail and commerce. Bundles: a vertical DNT with a horizontal one as one listing, e.g. GoComet with Accelpro. Best fit: recommendation by business problem through the RACE Build Zone.\nCATALOGUE TODAY (cloudquarks.com, 1 October 2026): 25 scale DNTs listed, global vendors excluded. AI agents and CX 6 listed (pipeline DevRev, Atomicwork); EdTech and HR 6; Logistics 3 (GoComet); IoT and industrial 3 (Altizon, Infinite Uptime); DevOps and cloud ops 3 (Facets.cloud, Astuto, CTRLB); Cybersecurity 1 (Accelpro, SecneurX); Fintech 1 (Uncia, Tookitaki); Data and analytics 1 (Atlan, Hevo, Neysa); AI commerce 1 (Capillary, Trax); Healthcare 0 (CogniSwitch).\nPRICING (monthly): listing on CloudQuarks US$500 Small (proposed), US$1,000 Mid and Must-have; Channel as a Service US$2,000 (Mid, Must-have); Marketing as a Service US$1,000 (Mid, Must-have); RACE featured resources add-on for Mid, included for Must-have. Go-to-market gross margin: Mid long-tail indirect 20%; Must-have long-tail direct 10%, indirect 20%, consumption migration 20%. The 1,000 and 2,000 rates apply from FY29 per the plan; whether listing fees start in FY28 or FY29 is to be decided.\nTHREE-YEAR PLAN (US$ million, FY28 starts April 2027): five DNTs signed a year, 15 active by FY30. Total revenue FY28 17.2, FY29 37.1, FY30 59.8, three years 114.1. Gross margin 2.5, 5.5, 8.9, total 17.0 (about 14.9%). Platform revenue 0.30 in FY29, 0.54 in FY30. Contribution 2.0, 5.0, 8.4, total 15.4. Growth 115.7% then 61.2%. Margin mix FY29: 0.7% of SSG revenue (US$37.1M of US$5B) but 1.8% of SSG gross margin (US$5.5M of US$300M); platform revenue carries about 72% gross margin. Three-year revenue by stream: long-tail direct US$69.5M at 10%, long-tail indirect US$29.8M at 20%, consumption migration (AWS, Microsoft, Google) US$7.9M at 20%, services US$6.0M at about 30%, platform US$0.84M at 72%.\nLOCAL TO GLOBAL, GLOBAL TO LOCAL: a DNT built in India, Singapore, Korea or Indonesia signs one agreement, lists once on CloudQuarks and reaches the Middle East, Africa, Turkey, South Asia and South-East Asia, with launch events in-region and at its home headquarters. In reverse, global vendors and hyperscaler marketplaces reach each region through Redington's entities, with local contracting, billing, collections and local partners recruited, certified and managed.\nGOVERNMENT AND GRANTS: with volume, Redington becomes a partner to governments that fund their own technology companies; Singapore first. Project REDLION kickoff January 2027; six cohorts over three years; 60 to 72 DNTs admitted; about S$27 million grants expected 2027 to 2029 (Startup SG Tech S$20M, market entry EDGE formerly MRA S$5M, Corporate Venture Launchpad S$2M), paid mainly to the DNTs, to be confirmed with Enterprise Singapore and EDB. India and Middle East replication is a 2029 option.\n200 DNTs: the stated target, which needs platforms, processes and volume together; with that volume Redington can approach governments for grants. No deadline is fixed.\nISV TRACKER: tracker.redingtonx.ai keeps every ISV and DNT pipeline current; the team simply mentions an update to the Telegram bot and it is logged. It also builds partner mapping: if GoComet asks for five partners able to sell its solution, Redington can answer from data.", "peers": "PEER STUDY (completed December 2026; public sources, company-reported figures; \"not published\" where nothing was found):\n1 HYPERSCALER MARKETPLACES (AWS, Microsoft, Google): the clouds' own app stores; purchases land on the cloud bill and count against committed cloud spend. Fees about 3%; private offers 1.5 to 3% by deal size; AWS adds 0.5% when sold through a channel partner (CPPO). AWS: 30,000+ products from 6,000+ sellers and 3,500 channel partners (re:Invent 2025); India sellers with rupee billing since November 2025; UAE and Bahrain sellers accepted. Microsoft Marketplace unified September 2025, tens of thousands of solutions, 4,000+ AI apps and agents; its multiparty private offers (reseller-led) cover nearly 40 markets including Saudi Arabia and South Africa but NOT India, the UAE, Turkey or Indonesia (November 2026). Redington is already an AWS Marketplace authorised reseller for approved ISVs (announced at GISEC 2025). Gap: they sell to buyers with cloud commitments; they do not recruit or manage local resellers for an ISV.\n2 TD SYNNEX StreamOne / StreamOne Ion: global cloud platform for resellers and MSPs; three-tier ISV programme since 2022; bought Apptium in July 2025 to harmonise vendor onboarding. 30,000+ resellers, 500,000+ end customers, 22 currencies (June 2025). No published StreamOne launch for the Middle East, Africa or India. Gap: US and Europe focus; no India; serves resellers, does not recruit partners per ISV.\n3 INGRAM MICRO XVANTAGE: AI-driven digital distribution platform that replaced the Ingram cloud marketplace; vendor self-onboarding; AWS Marketplace integrated (US first, November 2024); CloudBlue sold to HostPapa in August 2025. 1,500+ vendors, 165,000+ customers (undated). Expanding Xvantage in India, its number-two country (December 2025); Middle East presence via Aptec, no published Xvantage rollout there. Gap: built for established vendors; no paid partner-recruitment offer for small AI-native ISVs; nothing confirmed in Africa.\n4 PAX8: curated cloud marketplace for MSPs and small businesses; vendors join by waitlist and fit review. 47,000+ partners and 800,000 small businesses (April 2026); valued at US$1.7 billion in 2022. Offices in Singapore, Manila and Australia; no Middle East, Africa or India presence found. Gap: MSP-only, SMB-only, curated rather than self-launch.\n5 APPDIRECT: B2B subscription commerce platform, network of technology advisors and white-label telco marketplaces. 1,000+ providers, 14,000+ advisors, 16 million subscribers (December 2025); nearing US$1 billion gross ARR (August 2025); acquired Tackle (hyperscaler marketplace tooling, December 2025) and PartnerStack (partner management, April 2026). No Gulf or India telco deal found. Gap: US-centric advisor model; no local entities, credit or logistics in Redington markets.\n6 MINDWARE: Dubai value-added distributor; cloud marketplace since 2019 aggregating Microsoft, AWS, Google and Oracle with white-label partner storefronts; Azure ISV Hub (2022); AI business unit since January 2024. 10 countries (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Lebanon, Jordan, Morocco, Tunisia, Ivory Coast). Gap: Microsoft-tied ISV programme, hyperscaler-led, 10 countries, no India, South-East Asia or Turkey; no self-onboarding or paid partner recruitment for AI-native ISVs.\nREGIONAL: SoftwareOne with Crayon (merged July 2025, about CHF 1.6 billion revenue, 70+ countries) runs an ISV Innovation Hub supporting about 1,400 ISVs, the strongest direct competitor for the ISV-services pitch. e& enterprise in the UAE offers sovereign cloud launchpads but no third-party ISV marketplace found. Arrow ArrowSphere offers white-label storefronts, little evidence in Redington markets.\nWHERE REDINGTON WINS: 1 one contract, local billing across India, the Gulf, Africa, Turkey and South-East Asia, which no single peer covers; 2 partner recruitment sold as a fixed-price product, Channel as a Service at US$2,000 a month, which no peer publishes; 3 works with the hyperscalers, not against them: as an AWS authorised reseller Redington can route a DNT's deal through CloudQuarks or AWS Marketplace while owning the local partner relationship.\nWHERE PEERS ARE AHEAD (be honest): 1 hyperscalers are far cheaper and bigger, about 1.5 to 3.5% fees, 30,000+ listings and cloud-commitment burn-down, so Redington's monthly fees must be justified by partner-sourced revenue; 2 US platforms have deeper ISV tooling, more partners and capital (Pax8 47,000 partners, AppDirect 14,000 advisors, SoftwareOne about 1,400 ISVs); Redington's 3,000 resellers is smaller and DNT has no track record yet."}</script>
+<div id="crew" aria-label="Your agents: click one to ask a question"><span class="crl">YOUR AGENTS</span></div>
+<div id="conv" hidden role="dialog" aria-live="polite" aria-label="Conversation with an agent">
+  <div class="cvh"><div class="av" id="cvAv">A</div><div><b id="cvName">Aira</b><small id="cvRole"></small></div><span class="cvst" id="cvState">Listening</span><button type="button" class="cvx" id="cvClose" aria-label="Close">×</button></div>
+  <div class="cvq" id="cvQ" hidden></div>
+  <div class="cva" id="cvA"></div>
+  <div class="cvf"><span id="cvHint"></span><button type="button" class="cvc" id="cvCont">Continue ▸</button></div>
+  <div class="cvheard" id="cvHeard"></div>
+</div>
+<div id="liveHeard" aria-live="polite"></div>
+<div id="toast" role="status"></div>
 <aside id="notes" hidden aria-label="Speaker notes"><div class="nh"><b id="nTitle">Notes</b><span id="nWho"></span></div><div id="nBody"></div></aside>
 <div id="vpanel" hidden role="dialog" aria-label="Voice settings">
   <h3>Voices</h3>
-  <p class="lab">Play each voice, then mark whether it sounds female or male. Women guides (Aria, Mansi, Janvi, Shruti, Meera) only use voices marked F; men (Sachin, Hardik, Satvik, Rohan) only M.</p>
+  <p class="lab">Play each voice, then mark whether it sounds female or male. Women guides (Aira, Mansi, Janvi, Shruti, Meera) only use voices marked F; men (Sachin, Hardik, Satvik, Rohan) only M.</p>
   <div id="vrows"></div>
   <button class="btn pri" type="button" id="vclose">Done</button>
 </div>
@@ -1122,7 +1218,7 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- agents and modules ---------------- */
 var AG={
-  aria:{name:'Aria',role:'Conductor',color:'linear-gradient(135deg,#22d3ee,#8B5CF6 55%,#FF8A3D)',g:'f'},
+  aira:{name:'Aira',role:'CEO · Conductor',color:'linear-gradient(135deg,#22d3ee,#8B5CF6 55%,#FF8A3D)',g:'f'},
   sachin:{name:'Sachin',role:'Origin and mandate',color:'linear-gradient(135deg,#3D6BFF,#8B5CF6)',g:'m'},
   mansi:{name:'Mansi',role:'Market and centres',color:'linear-gradient(135deg,#6C4DE0,#E2409E)',g:'f'},
   janvi:{name:'Janvi',role:'Inside RACE',color:'linear-gradient(135deg,#E2409E,#FF8A3D)',g:'f'},
@@ -1160,12 +1256,12 @@ MODS.forEach(function(m,mi){
   var num=m.world==='race'?String(mi+1):m.t.replace('T-minus ','T−');
   intro.innerHTML=bgHtml(m.id,'.75')+'<div class="bignum" aria-hidden="true">'+num+'</div><div class="head"><span class="mod">'+(m.world==='race'?'RACE · Module '+(mi+1):'DNT · '+m.t)+'</span></div><div class="mt">'+m.name+'</div><div class="ms">'+m.sub+'</div><div class="who"><div class="av" style="background:'+a.color+'">'+a.name[0]+'</div><div><b>'+a.name+'</b><small>'+a.role+'</small></div></div><div class="slist">'+titles.map(function(t,i){return '<span>'+(i+1)+' · '+t+'</span>'}).join('')+'</div>';
   stage.insertBefore(intro,slides[0]);}
-  var next=MODS[mi+1],last=slides[slides.length-1],na=next?AG[next.agent]:AG.aria;
+  var next=MODS[mi+1],last=slides[slides.length-1],na=next?AG[next.agent]:AG.aira;
   last.dataset.last='1';
-  last.dataset.handoff=next?("That's "+m.name+". Next, "+na.name+" with "+next.name+"."):"That completes the DNT mission. Over to Aria.";
+  last.dataset.handoff=next?("That's "+m.name+". Next, "+na.name+" with "+next.name+"."):"That completes the DNT mission. Over to Aira.";
   var pill=document.createElement('button');pill.type='button';pill.className='nextpill';
   if(next)pill.dataset.play=next.id;else pill.dataset.go='close';
-  pill.innerHTML='<div class="av" style="background:'+na.color+'">'+na.name[0]+'</div><div><small>NEXT</small><b>'+(next?na.name+' · '+next.name:'Aria · Thank you')+'</b></div><span>→</span>';
+  pill.innerHTML='<div class="av" style="background:'+na.color+'">'+na.name[0]+'</div><div><small>NEXT</small><b>'+(next?na.name+' · '+next.name:'Aira · Thank you')+'</b></div><span>→</span>';
   last.appendChild(pill);
   var card=document.createElement('button');card.type='button';card.dataset.play=m.id;
   if(m.world==='race'){card.className='mcard';card.innerHTML='<div><div class="mn">MODULE '+(mi+1)+'</div><div class="mt">'+m.name+'</div><div class="ms">'+m.sub+'</div></div><div class="who"><div class="av" style="background:'+a.color+'">'+a.name[0]+'</div><div><b>'+a.name+'</b><small>'+slides.length+' slides</small></div></div>';$('#raceMods').appendChild(card);}
@@ -1173,7 +1269,7 @@ MODS.forEach(function(m,mi){
 });
 stage.insertBefore($('#hub-dnt'),$('.slide.intro[data-mod="ignition"]'));
 
-var os=$('#orbitset');if(os){var keys=Object.keys(AG).filter(function(k){return k!=='aria'});keys.forEach(function(k,i){var a=AG[k],ang=i/keys.length*360;var d=document.createElement('div');d.className='orb';d.style.setProperty('--a',ang+'deg');d.innerHTML='<div class="oi"><div class="oj"><div class="av" style="background:'+a.color+'">'+a.name[0]+'</div><b>'+a.name+'</b><small>'+a.role+'</small></div></div>';os.appendChild(d)})}
+var os=$('#orbitset');if(os){var keys=Object.keys(AG).filter(function(k){return k!=='aira'});keys.forEach(function(k,i){var a=AG[k],ang=i/keys.length*360;var d=document.createElement('div');d.className='orb';d.style.setProperty('--a',ang+'deg');d.innerHTML='<div class="oi"><div class="oj"><div class="av" style="background:'+a.color+'">'+a.name[0]+'</div><b>'+a.name+'</b><small>'+a.role+'</small></div></div>';os.appendChild(d)})}
 var SL=$$('.slide',stage);
 var cur=0,auto=false,voiceOn=true,timer=null,speakTok=0;
 
@@ -1182,26 +1278,24 @@ function fit(){var vp=$('#viewport');var k=Math.min(vp.clientWidth/1280,vp.clien
 addEventListener('resize',fit);fit();
 
 /* ---------------- capabilities ---------------- */
-var tts=null,dict=null,sample=null,heardBuf='';
+var tts=null,dict=null,sample=null;
 if(window.claude&&claude.use){
   claude.use('tts').then(function(t){tts=t;if(!t){voiceSrc=DEV?'device':'none';voiceNote();return}voiceSrc='claude';voiceNote();
-    t.onState(function(e){$('#hudAv').classList.toggle('talk',e.state==='speaking')})});
-  claude.use('dictation').then(function(d){dict=d;if(!d){$('#bMic').hidden=true;return}
-    d.onPartial(function(e){if(e.text)setCap('<span class="heard">Heard: '+esc(e.text)+'</span>')});
-    d.onFinal(function(e){heardBuf+=e.text;var t=heardBuf.trim();if(t){heardBuf='';d.stop().catch(function(){});command(t)}});
-    d.onState(function(e){$('#bMic').setAttribute('aria-pressed',e.state==='listening'||e.state==='starting'?'true':'false')});
-  });
+    if(t.onLine)t.onLine(function(e){var f=e.id&&LINECB[e.id];if(f){delete LINECB[e.id];f()}})});
+  claude.use('dictation').then(function(d){dict=d;if(!d){liveUnavailable();return}
+    d.onPartial(onPartial);d.onFinal(onFinal);d.onState(onDictState)});
   claude.use('sample').then(function(s){sample=s});
-}else{voiceSrc=DEV?'device':'none';$('#bMic').hidden=true;setTimeout(voiceNote,0)}
+}else{setTimeout(function(){voiceSrc=DEV?'device':'none';voiceNote();liveUnavailable()},0)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function setCap(h){$('#cap').innerHTML=h}
 
 /* ---------------- navigation ---------------- */
-function setHud(s){var a=AG[s.dataset.agent||'aria']||AG.aria;$('#hudAv').style.background=a.color;$('#hudAv').textContent=a.name[0];$('#hudName').textContent=a.name;
+function setHud(s){var a=AG[s.dataset.agent||'aira']||AG.aira;$('#hudAv').style.background=a.color;$('#hudAv').textContent=a.name[0];$('#hudName').textContent=a.name;
   var m=modById(s.dataset.mod);$('#hudRole').textContent=m?m.name+' · '+(m.world==='race'?'RACE':'DNT'):a.role;}
 function go(i,opts){
   opts=opts||{};if(i<0||i>=SL.length)return;
-  clearTimeout(timer);stopSpeech();
+  clearTimeout(timer);stopSpeech();NAR=null;
+  if(!opts.keep){CV.resume=null;if(CV.ab){var xa=CV.ab;CV.ab=null;try{xa.abort()}catch(e){}}if(CV.mode!=='idle'){CV.mode='idle';convHide()}}
   SL.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('past',j<i);s.classList.toggle('near',Math.abs(j-i)===1)});
   cur=i;var s=SL[i];setHud(s);setCap(esc(s.dataset.say||''));
   $('#prog').style.width=(i/(SL.length-1)*100)+'%';
@@ -1210,7 +1304,7 @@ function go(i,opts){
   if(!opts.silent)narrate(s);
 }
 function noteNums(t){return (t.match(/\d[\d,.]*\s?(percent|%|million|thousand|billion|days?|customers?|ISVs|DNTs|slides)?/gi)||[]).filter(function(x){return /\d/.test(x)}).slice(0,6)}
-function drawNotes(){var p=$('#notes');if(p.hidden)return;var s=SL[cur],a=AG[s.dataset.agent||'aria']||AG.aria,h=(s.querySelector('h2,.mt,.naot,.thanks')||{}).textContent||'';
+function drawNotes(){var p=$('#notes');if(p.hidden)return;var s=SL[cur],a=AG[s.dataset.agent||'aira']||AG.aira,h=(s.querySelector('h2,.mt,.naot,.thanks')||{}).textContent||'';
   $('#nTitle').textContent=(cur+1)+' / '+SL.length+' · '+h.replace(/\s+/g,' ').trim();$('#nWho').textContent=a.name+' · '+a.role;
   var nums=noteNums(s.dataset.say||'');$('#nBody').innerHTML='<p>'+esc(s.dataset.say||'')+'</p>'+(nums.length?'<div class="nk"><b>Stress</b> '+nums.map(esc).join(' · ')+'</div>':'')+'<div class="nk"><b>Next</b> click anywhere or press →</div>'}
 function idxOf(el){return SL.indexOf(el)}
@@ -1224,56 +1318,81 @@ function home(){SL[0].classList.remove('split');setAuto(false);go(0,{silent:true
 function setAuto(v){auto=v;$('#bPlay').setAttribute('aria-pressed',v?'true':'false');$('#bPlay').textContent=v?'⏸':'⏵';if(!v)clearTimeout(timer)}
 
 /* ---------------- narration and auto-advance ---------------- */
-/* voices: each agent speaks with a voice of their gender; the presenter can correct the mapping */
+/* voices: each agent speaks with a voice of their gender. Claude voices: only "buttery" reads as male, so every man uses it at his own pace. */
 var VOICES=['buttery','airy','glassy','rounded'];
-var VG={buttery:'m',airy:'f',glassy:'f',rounded:'m'};
-try{var saved=JSON.parse(localStorage.getItem('orchestraVG')||'null');if(saved)VG=saved}catch(e){}
-function voiceFor(key){var a=AG[key]||AG.aria;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
+var VG={buttery:'m',airy:'f',glassy:'f',rounded:'f'};
+try{var saved=JSON.parse(localStorage.getItem('orchestraVG2')||'null');if(saved)VG=saved}catch(e){}
+function voiceFor(key){var a=AG[key]||AG.aira;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
   var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
+var RATE={aira:1,sachin:1,mansi:1.02,janvi:1.04,hardik:.94,satvik:1.06,shruti:1,rohan:.97,meera:1.03};
+function rateFor(key){return RATE[key]||1}
 var DEV=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
 var voiceSrc=DEV?'device':'none',devVoices=[];
 function loadDev(){if(DEV){try{devVoices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}catch(e){}}}
 if(DEV){loadDev();try{speechSynthesis.addEventListener('voiceschanged',loadDev)}catch(e){}}
-var FEM=/female|woman|samantha|karen|victoria|moira|tessa|fiona|veena|lekha|kanya|zira|aria|jenny|susan|serena|allison|ava|kate|libby|sonia|neerja|heera|swara|google uk english female|google us english/i;
-var MAL=/\bmale\b|daniel|alex|fred|rishi|david|guy|mark|george|ryan|arthur|oliver|thomas|aaron|prabhat|ravi|google uk english male/i;
-function devVoiceFor(key){var a=AG[key]||AG.aria;if(!devVoices.length)loadDev();
-  var pick=function(list){var inV=list.filter(function(v){return /en[-_]IN/i.test(v.lang)});return inV.length?inV:list};
-  var pool=devVoices.filter(function(v){return a.g==='f'?(FEM.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/i,''))):(MAL.test(v.name)&&!/female/i.test(v.name))});
-  pool=pick(pool.length?pool:devVoices);if(!pool.length)return null;
-  var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
+var FEM=/female|woman|samantha|karen|victoria|moira|tessa|fiona|veena|lekha|kanya|zira|aria|jenny|susan|serena|allison|\bava\b|kate|libby|sonia|neerja|heera|swara|aashi|ananya|kavya|emma|michelle|natasha|clara|nancy|hazel|catherine|google uk english female|google us english/i;
+var MAL=/\bmale\b|daniel|alex\b|fred|rishi|david|\bguy\b|mark|george|ryan|arthur|oliver|thomas|aaron|prabhat|ravi\b|hemant|madhur|kunal|christopher|eric|roger|brian|andrew|william|liam|connor|steffan|davis|tony|jason|james|google uk english male/i;
+var PITCH={aira:1.06,sachin:.95,mansi:1.1,janvi:1.16,hardik:.82,satvik:1,shruti:1.04,rohan:.88,meera:1.12};
+function devVoiceFor(key){var a=AG[key]||AG.aira;if(!devVoices.length)loadDev();if(!devVoices.length)return {v:null,matched:false};
+  var isF=function(v){return FEM.test(v.name)&&!/\bmale\b/i.test(v.name.replace(/female/ig,''))},isM=function(v){return MAL.test(v.name)&&!/female/i.test(v.name)};
+  var pool=devVoices.filter(a.g==='f'?isF:isM),matched=pool.length>0;
+  if(!matched)pool=devVoices.filter(function(v){return a.g==='f'?!isM(v):!isF(v)});if(!pool.length)pool=devVoices;
+  var score=function(v){return (/natural|online|neural|premium|enhanced/i.test(v.name)?2:0)+(/en[-_]IN/i.test(v.lang)?1:0)};
+  pool=pool.slice().sort(function(x,y){return score(y)-score(x)});var top=score(pool[0]);var best=pool.filter(function(v){return score(v)===top});
+  var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return {v:best[same.indexOf(key)%best.length],matched:matched}}
+function devParams(key){var a=AG[key]||AG.aira,r=devVoiceFor(key),p=PITCH[key]||1;if(!r.matched&&a.g==='m')p=Math.min(p,.78);return {v:r.v,pitch:p,rate:rateFor(key)}}
 function voiceNote(){var b=$('#bVoice');
-  if(voiceSrc==='claude')b.title='Narration: Claude voice';
-  else if(voiceSrc==='device')b.title='Narration: this device\'s voice (Claude voice isn\'t offered here)';
+  if(voiceSrc==='claude')b.title='Narration: Claude voice (device voice while Live is on)';
+  else if(voiceSrc==='device')b.title='Narration: this device\'s voice';
   else{b.title='No voice available here';b.setAttribute('aria-pressed','false');voiceOn=false}}
-function sayDevice(text,key){return new Promise(function(res,rej){
-  if(!DEV){rej({code:'unavailable'});return}
-  var parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text],i=0,v=devVoiceFor(key),a=AG[key]||AG.aria;
-  try{speechSynthesis.cancel()}catch(e){}
-  (function nextPart(){if(i>=parts.length){$('#hudAv').classList.remove('talk');res();return}
-    var u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=v?v.lang:'en-IN';u.__vn=v&&v.name;if(v){try{u.voice=v}catch(e){}}
-    u.pitch=a.g==='f'?1.08:0.92;u.rate=1;
-    u.onstart=function(){$('#hudAv').classList.add('talk')};
-    u.onend=nextPart;u.onerror=function(e){$('#hudAv').classList.remove('talk');(e.error==='interrupted'||e.error==='canceled')?rej({code:'stopped'}):rej({code:'upstream_error',message:e.error})};
-    try{speechSynthesis.speak(u)}catch(e){rej({code:'upstream_error'})}})();
-})}
-var SPEAK_MSG={no_gesture:'Click anywhere on the page once, then press ▶ to hear the narration.',busy:'The microphone is in use. Narration resumes when it stops.',rate_limited:'Voice is resting for a moment (too many requests). Try again shortly.',not_granted:'Reading aloud is turned off for this page. Turn it on in the page\'s Permissions menu, or use 🔊.',unavailable:'The Claude voice isn\'t available right now; using this device\'s voice.',upstream_error:'The voice service had a hiccup. Press ▶ to try again.'};
-function speakText(text,key){
-  if(voiceSrc==='claude'&&tts)return tts.speak(text.slice(0,1990),{voice:voiceFor(key),language:'en'}).catch(function(e){
-    if(e&&e.code==='stopped')throw e;
-    if(e&&e.code==='unavailable'&&DEV){voiceSrc='device';voiceNote();return sayDevice(text,key)}
-    if(e&&e.code==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}
-    var m=SPEAK_MSG[e&&e.code]||SPEAK_MSG.upstream_error;$('#cap').insertAdjacentHTML('afterbegin','<span class="heard">🔇 '+m+'</span><br>');throw e});
-  if(voiceSrc==='device')return sayDevice(text,key);
-  return Promise.reject({code:'none'});
-}
+var SPEAK_MSG={no_gesture:'Click anywhere on the page once, then press ▶ to hear the narration.',busy:'The microphone is in use, so this line plays in the device voice.',rate_limited:'Voice is resting for a moment (too many requests). Try again shortly.',not_granted:'Reading aloud is turned off for this page. Turn it on in the page\'s Permissions menu, or use 🔊.',unavailable:'The Claude voice isn\'t available right now; using this device\'s voice.',upstream_error:'The voice service had a hiccup. Press ▶ to try again.'};
+/* sentences, keeping figures such as 14.9 together */
+function splitParts(t){return String(t||'').split(/(?<=[.!?]["')]?)\s+(?=["'(]?[A-Z0-9])/).map(function(x){return x.trim()}).filter(Boolean)}
+var LINECB={},RECENT=[],NAR=null;
+function noteSpoken(t){RECENT.push({t:t,at:Date.now()});if(RECENT.length>10)RECENT.shift()}
+function recentText(ms){var now=Date.now();return RECENT.filter(function(r){return now-r.at<(ms||15000)}).map(function(r){return r.t}).join(' ')}
+function useDev(){return DEV&&(voiceSrc==='device'||CV.live)}
+function talking(on,key){$('#hudAv').classList.toggle('talk',!!on);$$('#crew .cr').forEach(function(b){b.classList.toggle('spk',!!on&&b.dataset.k===key)})}
+/* one speaker's turn, fed sentence by sentence; stops when speakTok moves on */
+function makeTalk(key,onLine,append){
+  var tok=speakTok,dev=useDev(),n=0,started=!!append,last=Promise.resolve();
+  var live=function(){return tok===speakTok};
+  var T={tok:tok};
+  T.push=function(text){text=String(text||'').trim();if(!text||!live()||!voiceOn||voiceSrc==='none')return last;var i=n++;
+    if(dev){var vp=devParams(key);last=new Promise(function(res,rej){var u=new SpeechSynthesisUtterance(text);u.lang=vp.v?vp.v.lang:'en-IN';if(vp.v){try{u.voice=vp.v}catch(e){}}u.pitch=vp.pitch;u.rate=vp.rate;
+        u.onstart=function(){if(!live())return;noteSpoken(text);talking(true,key);if(onLine)onLine(i)};
+        u.onend=function(){res()};u.onerror=function(e){(e.error==='interrupted'||e.error==='canceled')?rej({code:'stopped'}):res()};
+        try{speechSynthesis.speak(u)}catch(e){rej({code:'upstream_error'})}});
+      last.catch(function(){});return last}
+    if(voiceSrc==='claude'&&tts){var id='L'+tok+'_'+i+'_'+Math.random().toString(36).slice(2,6);
+      LINECB[id]=function(){if(!live())return;noteSpoken(text);talking(true,key);if(onLine)onLine(i)};
+      var line={text:text.slice(0,1990),voice:voiceFor(key),rate:rateFor(key),language:'en',id:id};
+      last=(started?tts.add([line]):tts.speak([line]));started=true;
+      last=last.catch(function(e){if(e&&e.code==='busy'&&DEV&&live()){dev=true;return T.push(text)}throw e});last.catch(function(){});return last}
+    last=Promise.reject({code:'none'});last.catch(function(){});return last};
+  T.pushAll=function(arr){if(!dev&&voiceSrc==='claude'&&tts&&live()&&voiceOn&&arr.length>1){var base=n;
+      var lines=arr.map(function(text,j){var id='L'+tok+'_'+(base+j)+'_'+Math.random().toString(36).slice(2,6);LINECB[id]=function(){if(!live())return;noteSpoken(text);talking(true,key);if(onLine)onLine(base+j)};return {text:text.slice(0,1990),voice:voiceFor(key),rate:rateFor(key),language:'en',id:id}});
+      n+=arr.length;last=(started?tts.add(lines):tts.speak(lines));started=true;
+      last=last.catch(function(e){if(e&&e.code==='busy'&&DEV&&live()){dev=true;n=base;var p;arr.forEach(function(t){p=T.push(t)});return p}throw e});last.catch(function(){});return last}
+    arr.forEach(function(t){T.push(t)});return last};
+  T.done=function(){return last.then(function(v){if(live())talking(false);return v})};
+  return T}
+function speakText(text,key){var T=makeTalk(key);T.pushAll(splitParts(text));return T.done()}
+function speakFail(e){var c=e&&e.code;if(c==='none')return;
+  if(c==='unavailable'&&DEV){voiceSrc='device';voiceNote()}
+  if(c==='not_granted'){voiceOn=false;$('#bVoice').setAttribute('aria-pressed','false')}
+  toast(SPEAK_MSG[c]||SPEAK_MSG.upstream_error)}
 function readMs(t){return Math.max(4000,t.split(/\s+/).length*400)}
-function stopSpeech(){speakTok++;if(tts&&tts.active())tts.stop().catch(function(){});if(DEV){try{speechSynthesis.cancel()}catch(e){}}}
-function narrate(s){
-  var say=s.dataset.say||'';if(!say)return;
-  var tok=++speakTok,vk=s.dataset.agent||'aria';
-  var after=function(){if(tok!==speakTok)return;afterNarration(s)};
-  if(voiceOn&&voiceSrc!=='none'){speakText(say,vk).then(after).catch(function(e){if(e&&e.code==='stopped')return;if(tok===speakTok&&auto)timer=setTimeout(after,readMs(say))})}
-  else if(auto){timer=setTimeout(after,readMs(say))}
+function stopSpeech(){speakTok++;LINECB={};if(tts&&tts.active())tts.stop().catch(function(){});if(DEV){try{speechSynthesis.cancel()}catch(e){}}talking(false)}
+function capNar(){if(!NAR)return;setCap(NAR.parts.map(function(p,i){return '<span class="'+(i===NAR.idx?'now':i<NAR.idx?'said':'')+'">'+esc(p)+'</span>'}).join(' '))}
+function narrate(s,from,lead){
+  var say=s.dataset.say||'';if(!say)return;from=from||0;
+  var parts=splitParts(say);if(from>=parts.length){afterNarration(s);return}
+  NAR={s:s,parts:parts,idx:from};capNar();
+  if(!(voiceOn&&voiceSrc!=='none')){if(auto)timer=setTimeout(function(){if(NAR&&NAR.s===s)NAR=null;afterNarration(s)},readMs(parts.slice(from).join(' ')));return}
+  var T=makeTalk(s.dataset.agent||'aira',function(i){if(NAR&&NAR.s===s){NAR.idx=Math.max(from,from+i-(lead?1:0));capNar()}});
+  T.pushAll((lead?[lead]:[]).concat(parts.slice(from)));
+  T.done().then(function(){if(T.tok!==speakTok)return;NAR=null;afterNarration(s)}).catch(function(e){if(T.tok!==speakTok||(e&&e.code==='stopped'))return;talking(false);speakFail(e);if(auto)timer=setTimeout(function(){afterNarration(s)},readMs(say))});
 }
 function afterNarration(s){
   if(!auto||SL[cur]!==s)return;
@@ -1283,7 +1402,7 @@ function afterNarration(s){
   if(s.dataset.hold==='video'){var v=$('#wt');var fwd=function(){v.removeEventListener('ended',fwd);if(auto&&SL[cur]===s)next()};v.addEventListener('ended',fwd);var p=v.play();if(p&&p.catch)p.catch(function(){timer=setTimeout(next,1500)});return}
   timer=setTimeout(next,900);
 }
-var BUILD='.dash>*,.stack>*,.g2>*,.g3>*,.g4>*,.netrow>.st,.screens>.sc,.centres>.ctr4,.lbp>.node,.quad>div,.lane4>.l4,.mx>.c,.p4,.lanes>.cell,.tiers4>.tier,.dsteps>.dstep,.shields>div,.daytrack>div,.achv>span,.peers>span,.balance>div,.towers>.tw1,.venv2>div,.funnel4>div,.slist>span,.acts>.act,.how>div,.imgband,.cine,.vframe,.hub,.evosvg,.pline>div,.engine2>.eg';
+var BUILD='.dash>*,.stack>*,.g2>*,.g3>*,.g4>*,.netrow>.st,.screens>.sc,.centres>.ctr4,.lbp>.node,.quad>div,.lane4>.l4,.mx>.c,.p4,.lanes>.cell,.tiers4>.tier,.dsteps>.dstep,.shields>div,.daytrack>div,.achv>span,.peers>span,.pmx>.pr,.pwin>div,.balance>div,.towers>.tw1,.venv2>div,.funnel4>div,.slist>span,.acts>.act,.how>div,.imgband,.cine,.vframe,.hub,.evosvg,.pline>div,.engine2>.eg';
 var spot=[];
 function builds(s){spot.forEach(clearTimeout);spot=[];
   var all=$$(BUILD,s);var items=all.filter(function(el){return !all.some(function(o){return o!==el&&el.contains(o)})&&!el.closest('.clipf,.imgband,.cine,.vframe,.hub,.cardimg,.phone,.tg,.board')||el.matches('.clipf,.imgband,.cine,.vframe,.hub')});
@@ -1339,20 +1458,18 @@ function toggleNotes(){var p=$('#notes');p.hidden=!p.hidden;$('#bNotes').setAttr
 $('#bNotes').addEventListener('click',toggleNotes);
 $('#bPlay').addEventListener('click',function(){setAuto(!auto);if(auto)narrate(SL[cur]);else stopSpeech()});
 $('#bVoice').addEventListener('click',function(){if(voiceSrc==='none'){setCap('🔇 This browser has no voice. Open the deck in Chrome or Edge on a computer to hear the guides.');return}voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech();else narrate(SL[cur])});
-$('#bMic').addEventListener('click',startMic);
+$('#bMic').addEventListener('click',function(e){e.stopPropagation();toggleLive()});
 function drawVoices(){$('#vrows').innerHTML=VOICES.map(function(v){return '<div class="vrow"><button class="btn" type="button" data-try="'+v+'">▶ '+v+'</button><div class="seg"><button type="button" data-v="'+v+'" data-g="f" aria-pressed="'+(VG[v]==='f')+'">F</button><button type="button" data-v="'+v+'" data-g="m" aria-pressed="'+(VG[v]==='m')+'">M</button></div></div>'}).join('')}
 $('#bVoices').addEventListener('click',function(){drawVoices();$('#vpanel').hidden=!$('#vpanel').hidden});
 $('#vclose').addEventListener('click',function(){$('#vpanel').hidden=true});
 $('#vpanel').addEventListener('click',function(e){var t=e.target.closest('[data-try]');if(t&&tts&&voiceSrc==='claude'){stopSpeech();tts.speak('Hello, this is the '+t.dataset.try+' voice.',{voice:t.dataset.try,language:'en'}).catch(function(){})}
-  var g=e.target.closest('[data-g]');if(g){VG[g.dataset.v]=g.dataset.g;try{localStorage.setItem('orchestraVG',JSON.stringify(VG))}catch(x){}drawVoices()}});
-function startMic(){if(!dict)return;if(dict.active()){dict.stop().catch(function(){});return}
-  var p=dict.start();setAuto(false);clearTimeout(timer);stopSpeech();heardBuf='';
-  p.then(function(){setCap('<span class="heard">Listening… say “Hey Sachin, show me Origin”</span>')}).catch(function(e){if(e&&(e.code==='not_granted'||e.code==='unavailable'))$('#bMic').hidden=true;setCap('Microphone unavailable. Type a command instead.')});}
+  var g=e.target.closest('[data-g]');if(g){VG[g.dataset.v]=g.dataset.g;try{localStorage.setItem('orchestraVG2',JSON.stringify(VG))}catch(x){}drawVoices()}});
 $('#brand').addEventListener('click',split);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-play]');if(!b)return;
   if(b.dataset.play)playModule(b.dataset.play);else{setAuto(false);goId(b.dataset.go)}});
-$('#cmdForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#cmd').value.trim();$('#cmd').value='';if(v)command(v)});
+$('#cmdForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#cmd').value.trim();$('#cmd').value='';if(v)handleUtter(v,{typed:true})});
 addEventListener('keydown',function(e){
+  relive();
   if(e.target.closest&&e.target.closest('input,textarea'))return;
   var k=e.key;
   if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next()}
@@ -1360,59 +1477,227 @@ addEventListener('keydown',function(e){
   else if(k==='h'||k==='H')home();
   else if(k==='n'||k==='N')toggleNotes();
   else if(k==='p'||k==='P')$('#bPlay').click();
-  else if(k==='v'||k==='V')startMic();
+  else if(k==='v'||k==='V'||k==='l'||k==='L')toggleLive();
+  else if((k==='c'||k==='C')&&convOpen)resumeTalk(CV.agent);
+  else if(k==='Escape'&&convOpen)$('#cvClose').click();
   else if(/^[1-8]$/.test(k))playModule(MODS[+k-1].id);
 });
 if(!reduce&&matchMedia('(pointer:fine)').matches){$('#viewport').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();stage.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));stage.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
-stage.addEventListener('click',function(e){if(e.target.closest('button,a,input,label,video,form,.calc,.dsteps,#notes'))return;var s=SL[cur];if(s.dataset.kind==='home'&&s.classList.contains('split'))return;next()});
+document.addEventListener('pointerdown',relive,true);
+stage.addEventListener('click',function(e){if(e.target.closest('button,a,input,label,video,form,.calc,.dsteps,#notes'))return;if(convOpen&&(CV.mode==='hold'||CV.mode==='answered')){resumeTalk(CV.agent);return}var s=SL[cur];if(s.dataset.kind==='home'&&s.classList.contains('split'))return;next()});
 
 /* ---------------- voice / typed commands ---------------- */
 var NUM={one:1,first:1,two:2,second:2,three:3,third:3,four:4,fourth:4,five:5,fifth:5};
 var NAMES=Object.keys(AG).join('|');
-function command(raw){
+function navCommand(raw){
   var t=raw.toLowerCase().replace(/[^\w\s'-]/g,' ').replace(/\s+/g,' ').trim();
-  setCap('<span class="heard">“'+esc(raw)+'”</span>');
   t=t.replace(/^(hey|hi|ok|okay|hello)\s+/,'');
   var agent=null;Object.keys(AG).forEach(function(k){if(new RegExp('\\b'+k+'\\b').test(t))agent=k});
-  if(!agent&&/^(aria|arya|area|race|jarvis|reese)\b/.test(t))agent='aria';
+  if(!agent&&/^(aria|arya|area|race|jarvis|reese)\b/.test(t))agent='aira';
   var body=t.replace(new RegExp('^('+NAMES+'|race|jarvis|arya|area)\\b\\s*'),'');
   var isQ=/\?\s*$/.test(raw)||/^(why|what|how|who|when|where|which|can|could|should|is|are|does|do|tell me why)\b/.test(body);
   var has=function(r){return r.test(t)};
-  if(SL[cur].dataset.kind==='home'&&has(/\b(begin|open|start)\b/)&&!has(/\b(origin|compass|inside|momentum|value|ignition|lift|orbit|module|stage)\b/)&&!(agent&&agent!=='aria')){split();return}
-  if(has(/\b(next (agent|module|stage|speaker)|hand ?over)\b/)){nextModule();return}
-  if(!isQ&&has(/^(\w+ )?(next|continue|go on|forward)\b/)){next();return}
-  if(has(/\b(go back|back|previous)\b/)&&!isQ){prev();return}
-  if(has(/\b(pause|hold on|stop|wait)\b/)){setAuto(false);stopSpeech();return}
-  if(!isQ&&has(/\b(resume|carry on|play)\b/)&&!has(/video|film/)){setAuto(true);narrate(SL[cur]);return}
-  if(has(/\bhome\b/)){home();return}
-  if(has(/\b(thank you|wrap up|closing|close)\b/)){setAuto(false);goId('close');return}
-  if(!isQ&&has(/\b(video|film|walkthrough)\b/)){var v=$('.slide[data-hold="video"]');setAuto(true);go(idxOf(v));return}
-  if(!isQ&&has(/\b(tracker|telegram|partner map)\b/)){var tr=$('.slide[data-hold="tracker"]');setAuto(false);go(idxOf(tr));return}
-  if(!isQ&&has(/\bmiles\b/)){var dm2=$('.slide[data-hold="demo"]');setAuto(true);go(idxOf(dm2));return}
+  if(SL[cur].dataset.kind==='home'&&has(/\b(begin|open|start)\b/)&&!has(/\b(origin|compass|inside|momentum|value|ignition|lift|orbit|module|stage)\b/)&&!(agent&&agent!=='aira')){split();return true}
+  if(has(/\b(next (agent|module|stage|speaker)|hand ?over)\b/)){nextModule();return true}
+  if(!isQ&&has(/^(\w+ )?(next|continue|go on|forward)\b/)){next();return true}
+  if(has(/\b(go back|back|previous)\b/)&&!isQ){prev();return true}
+  if(!isQ&&has(/^(pause|hold on|stop|wait)\b/)){setAuto(false);stopSpeech();return true}
+  if(!isQ&&has(/\b(resume|carry on|play)\b/)&&!has(/video|film/)){setAuto(true);narrate(SL[cur]);return true}
+  if(!isQ&&has(/^(go )?home\b/)){home();return true}
+  if(!isQ&&has(/^(wrap up|closing|close|go to the close)\b/)){setAuto(false);goId('close');return true}
+  if(!isQ&&has(/\b(video|film|walkthrough)\b/)){var v=$('.slide[data-hold="video"]');setAuto(true);go(idxOf(v));return true}
+  if(!isQ&&has(/\b(tracker|telegram|partner map)\b/)){var tr=$('.slide[data-hold="tracker"]');setAuto(false);go(idxOf(tr));return true}
+  if(!isQ&&has(/\bmiles\b/)){var dm2=$('.slide[data-hold="demo"]');setAuto(true);go(idxOf(dm2));return true}
   var mod=null;MODS.forEach(function(m){var n=m.name.toLowerCase();if(t.indexOf(n)>-1||t.indexOf(n.replace('-',''))>-1||t.indexOf(n.replace('-',' '))>-1||t.indexOf(m.id)>-1)mod=m.id});
   var nm=t.match(/\b(module|stage)\s+(\d|one|two|three|four|five)\b|\b(first|second|third|fourth|fifth)\s+(module|stage)\b/);
   if(!mod&&nm){var n=+(nm[2]&&/\d/.test(nm[2])?nm[2]:NUM[nm[2]||nm[3]]);var world=(/stage/.test(t)||(SL[cur].classList.contains('dnt')&&!/module/.test(t)))?'dnt':'race';var list=MODS.filter(function(m){return m.world===world});if(list[n-1])mod=list[n-1].id}
-  if(!mod&&agent&&agent!=='aria'&&!isQ)MODS.forEach(function(m){if(m.agent===agent)mod=m.id});
-  if(mod&&!isQ){playModule(mod);return}
-  if(!isQ&&has(/\b(dnt|d n t|mission)\b/)){setAuto(false);SL[0].classList.add('split');goId('hub-dnt');return}
-  if(!isQ&&(has(/\bshow (me )?race\b/)||/^(race|aria|arya|jarvis)$/.test(t))){setAuto(false);SL[0].classList.add('split');goId('hub-race');return}
-  if(!body||/^(show me( this| that)?|start|begin)$/.test(body)){var m0=modById(SL[cur].dataset.mod);if(m0){playModule(m0.id);return}SL[0].classList.add('split');goId('hub-race');return}
-  ask(agent||SL[cur].dataset.agent||'aria',raw);
+  if(!mod&&agent&&agent!=='aira'&&!isQ)MODS.forEach(function(m){if(m.agent===agent)mod=m.id});
+  if(mod&&!isQ){playModule(mod);return true}
+  if(!isQ&&has(/\b(dnt|d n t|mission)\b/)){setAuto(false);SL[0].classList.add('split');goId('hub-dnt');return true}
+  if(!isQ&&(has(/\bshow (me )?race\b/)||/^(race|aria|arya|jarvis)$/.test(t))){setAuto(false);SL[0].classList.add('split');goId('hub-race');return true}
+  if(!body||/^(show me( this| that)?|start|begin)$/.test(body)){var m0=modById(SL[cur].dataset.mod);if(m0){playModule(m0.id);return true}SL[0].classList.add('split');goId('hub-race');return true}
+  return false;
 }
 
-/* ---------------- ask an agent (Claude) ---------------- */
-function ask(agent,q){
-  var a=AG[agent]||AG.aria;
-  if(!sample){setCap('<b>'+esc(a.name)+':</b> try “Hey Sachin, show me Origin”, “next”, “next agent” or “pause”.');return}
-  var mods=MODS.filter(function(m){return m.agent===agent});
-  var ctx=(mods.length?mods:MODS).map(function(m){return m.name+': '+$$('.slide[data-mod="'+m.id+'"]').map(function(s){return s.dataset.say}).join(' ')}).join('\n');
-  setAuto(false);stopSpeech();setHud({dataset:{agent:agent,mod:mods[0]&&mods[0].id}});setCap(esc(a.name)+' is thinking…');
-  var prompt='You are '+a.name+', a presenter in Redington\'s RACE and DNT presentation to its leadership team. Answer the question in two to four short spoken sentences, plain text, no markdown. Use only the material below. If the answer is not in it, say so and name the module that covers the nearest topic. Keep words like proposed, illustrative or not confirmed where the material uses them.\n\nMATERIAL:\n'+ctx+'\n\nQUESTION: '+q;
-  sample(prompt,{modelTier:'quick',onText:function(e){setCap('<b>'+esc(a.name)+':</b> '+esc(e.text))}}).then(function(r){
-    setCap('<b>'+esc(a.name)+':</b> '+esc(r.text));
-    if(voiceOn&&voiceSrc!=='none')speakText(r.text.slice(0,1900),agent).catch(function(){});
-  }).catch(function(e){setCap(e&&e.code==='not_granted'?'Questions to Claude are off for this page. Commands still work.':esc(a.name)+' couldn’t answer just now. Try again in a moment.')});
-}
+function command(raw){return handleUtter(raw,{typed:true})}
+/* ================= CONVERSATION ENGINE =================
+   The presenter leads; Aira (CEO) and eight specialists answer.
+   Say a name ("Mansi, a question") and that agent stops at once and says "Go ahead".
+   Ask; they answer from their knowledge brief and can open the slide that shows it.
+   "Mansi, continue" picks the narration up from the sentence where it stopped. */
+var KB={};try{KB=JSON.parse($('#kb').textContent)}catch(e){}
+var DOMAIN={aira:['aira'],sachin:['sachin'],mansi:['mansi'],janvi:['janvi'],hardik:['hardik'],satvik:['satvik'],shruti:['shruti','peers'],rohan:['rohan'],meera:['meera']};
+var CV={live:false,livePaused:false,mode:'idle',agent:null,resume:null,hist:[],buf:'',bufT:null,ab:null,ackN:0};
+var ALIAS={aira:'aira ira iraa ayra eira ayira aria arya hira ara airah',sachin:'sachin sachen sachine satchin sashin sachi',mansi:'mansi mansee mansey mancy mansie monsi munsi mansy maansi',janvi:'janvi jahnvi jaanvi janavi jhanvi janvie janvy',hardik:'hardik hardick hardeek hardic hardiq',satvik:'satvik sathvik saatvik satwik sathwik satvic satvick',shruti:'shruti shruthi sruti shrutee shrooti shruthy',rohan:'rohan rohaan rohn rowan rohin roan',meera:'meera mira meara mera mirah meerah'};
+var NM={};Object.keys(ALIAS).forEach(function(k){ALIAS[k].split(' ').forEach(function(w){NM[w]=k})});
+var WEAK={ara:1,mera:1,mira:1,roan:1,rowan:1,aria:1,hira:1,arya:1};
+var FILL={hey:1,hi:1,hello:1,ok:1,okay:1,so:1,um:1,uh:1,umm:1,uhm:1,and:1,yeah:1,yes:1,right:1,oh:1,well:1,now:1,listen:1,sorry:1,excuse:1,me:1,please:1,actually:1};
+var STOP={what:1,when:1,where:1,which:1,with:1,that:1,this:1,there:1,their:1,about:1,does:1,have:1,would:1,could:1,should:1,tell:1,explain:1,from:1,they:1,them:1,will:1,your:1,into:1,more:1,much:1,many:1,also:1,just:1,like:1,give:1};
+function norm(t){return String(t||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim()}
+function toks(t){return norm(t).split(' ').filter(Boolean).map(function(w){return w.replace(/'s$/,'')})}
+function overlap(words,txt){if(!words.length)return 0;var set={};toks(txt).forEach(function(w){set[w]=1});var h=0;words.forEach(function(w){if(set[w])h++});return h/words.length}
+function findCall(text,ms){
+  var w=toks(text),rec=ms?recentText(ms):'';
+  for(var i=w.length-1;i>=0;i--){var k=NM[w[i]];if(!k)continue;
+    var pre=w.slice(0,i).filter(function(x){return !FILL[x]}),post=w.slice(i+1);
+    if(pre.length&&(!rec||overlap(pre,rec)<0.6))continue;      /* a name inside a sentence is not a call */
+    if(pre.length&&!post.length)continue;                       /* a name at the end of narration echo */
+    if(WEAK[w[i]]&&pre.length)continue;
+    if(rec&&post.length>=3&&overlap(post,rec)>=0.75)continue;   /* the guide's own voice coming back through the mic */
+    return {agent:k,rest:post.join(' ')}}
+  return null}
+var RX_CONT=/^((you|we) (can|may) |please |ok |okay |alright |all right |thanks |thank you |great |good |perfect |got it |fine )*(continue|carry on|go on|resume|proceed|keep going|back to you|over to you|move on|please continue)\b/;
+var RX_WAIT=/^(wait( a (minute|second|moment|sec))?|hold on|hold|one (minute|second|sec|moment)|a (minute|second|moment)|just a (minute|second|moment)|for a (minute|second|moment)|stop|pause|i have a question|i've got a question|i got a question|there is a question|there's a question|quick question|a question|one question|question|let me ask|can i ask( you)?( something)?|i want to ask|i'd like to ask|i need to ask)\b[\s,.]*/;
+function isSpeaking(){var a=false;try{a=DEV&&speechSynthesis.speaking}catch(e){}return a||!!(tts&&tts.active&&tts.active())}
+function handleUtter(text,opts){
+  opts=opts||{};text=String(text||'').trim();if(!text)return false;
+  var typed=!!opts.typed,call=findCall(text,typed?0:20000);
+  if(call){heard(text);takeCall(call.agent,call.rest);return true}
+  var n=norm(text);
+  if(CV.mode==='soft')return false;
+  if(!typed&&isSpeaking()){
+    if(/^(stop|wait|hold on|pause)\b/.test(n)&&overlap(toks(text),recentText(12000))<0.6){heard(text);var k0=speakerNow();interrupt();CV.agent=k0;CV.mode='hold';showConv(k0);ack(k0);return true}
+    return false}
+  if(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='answer'||CV.mode==='think'){heard(text);
+    if(RX_CONT.test(n)||/^(go ahead|go on|next)$/.test(n)){resumeTalk(CV.agent);return true}
+    if(/^(show|take|go|open|play|jump|bring)\b/.test(n)&&navCommand(text))return true;
+    answer(CV.agent||speakerNow(),text);return true}
+  if(typed){if(navCommand(text))return true;answer(speakerNow(),text);return true}
+  if(/^(next|next slide|go back|back|previous|previous slide)$/.test(n)){heard(text);navCommand(text);return true}
+  return false}
+function speakerNow(){return SL[cur].dataset.agent||'aira'}
+function takeCall(k,rest){
+  interrupt();CV.agent=k;setHudAgent(k);showConv(k);
+  var n=norm(rest);
+  if(RX_CONT.test(n)||/^(go ahead|go on)$/.test(n)){resumeTalk(k);return}
+  var core=n,prev;do{prev=core;core=core.replace(RX_WAIT,'').replace(/^(please|there is|there's|for|a|um|uh|so)\b[\s,.]*/,'').trim()}while(core&&core!==prev);
+  if(!core||core.split(' ').length<2){CV.mode='hold';ack(k);return}
+  if(/^(show|take|go|open|play|jump|bring|next|back|previous|home)\b/.test(n)&&navCommand(rest)){convHide();return}
+  answer(k,rest)}
+function interrupt(){
+  clearTimeout(timer);
+  if(CV.ab){var x=CV.ab;CV.ab=null;try{x.abort()}catch(e){}}
+  if(!CV.resume){var v=$('#wt');CV.resume={slide:cur,idx:(NAR&&NAR.s===SL[cur])?NAR.idx:null,auto:auto,video:!!(v&&!v.paused&&SL[cur].contains(v))};if(CV.resume.video)v.pause()}
+  setAuto(false);stopSpeech();NAR=null}
+var ACKS=['Go ahead.','Sure, go ahead. I\'m ready.','Yes, go ahead.','Go ahead, I\'m listening.'];
+function ack(k){var line=ACKS[CV.ackN++%ACKS.length];convQ('');convA(line);convState('listen');speakText(line,k).catch(function(){})}
+function resumeTalk(k){
+  var r=CV.resume;CV.resume=null;CV.mode='idle';convHide();
+  if(CV.ab){var x=CV.ab;CV.ab=null;try{x.abort()}catch(e){}}
+  stopSpeech();
+  if(!r){narrate(SL[cur]);return}
+  if(r.slide!==cur)go(r.slide,{silent:true,keep:true});
+  if(r.auto)setAuto(true);
+  if(r.video){var v=$('#wt');if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}return}
+  if(r.idx==null){next();return}
+  narrate(SL[cur],r.idx,['Sure.','Of course.','Right, picking up.','Back to where I was.'][CV.ackN++%4])}
+function setHudAgent(k){var a=AG[k]||AG.aira;$('#hudAv').style.background=a.color;$('#hudAv').textContent=a.name[0];$('#hudName').textContent=a.name;$('#hudRole').textContent=a.role;crewMark(k)}
+
+/* ---- answering ---- */
+function answer(k,q,opts){
+  opts=opts||{};if(!AG[k])k='aira';
+  if(CV.ab){var x=CV.ab;CV.ab=null;try{x.abort()}catch(e){}}
+  CV.mode='think';CV.agent=k;setHudAgent(k);showConv(k);heard('');convQ(q);convA('');convState('think');
+  var dev=useDev(),T=null,head=null,body='',said=0,pend=[];
+  var talk=function(){if(!T)T=makeTalk(k,null,opts.append);return T};
+  var feed=function(fin){var ps=splitParts(body),upto=fin?ps.length:ps.length-1;
+    while(said<upto){var sen=ps[said++];if(dev||said===1)talk().push(sen);else{pend.push(sen);if(pend.length>=2){talk().push(pend.join(' '));pend=[]}}}
+    if(fin&&pend.length){talk().push(pend.join(' '));pend=[]}};
+  var finish=function(text){convA(text);CV.hist.push({k:k,q:q,a:text});if(CV.hist.length>8)CV.hist.shift();
+    CV.mode='answer';convState('answer');
+    var after=function(){if(CV.agent!==k||CV.mode!=='answer')return;CV.mode='answered';convState('wait');talking(false)};
+    if(T)T.done().then(after,after);else after()};
+  if(!sample){var r=offline(k,q);if(r.slide>=0&&r.slide!==cur){go(r.slide,{silent:true,keep:true});setHudAgent(k)}body=r.text;feed(true);finish(r.text);return}
+  var ab=new AbortController();CV.ab=ab;
+  var applyHead=function(h){var m=h.match(/NAV\s*(\d+)/i),f=h.match(/HANDOFF\s*([a-z]+)/i);
+    var n=m?+m[1]-1:-1;if(n>=0&&n<SL.length&&n!==cur){go(n,{silent:true,keep:true});setHudAgent(k)}
+    var to=f&&f[1].toLowerCase();if(k==='aira'&&to&&AG[to]&&to!=='aira')return to;return null};
+  var handed=null;
+  sample(buildPrompt(k,q),{modelTier:'quick',cache:false,signal:ab.signal,onText:function(e){
+      if(CV.ab!==ab||handed)return;var txt=e.text||'',nl=txt.indexOf('\n');
+      if(head===null){if(nl<0){if(txt.length<80||/^NAV/i.test(txt))return;head=''}else if(/^NAV|HANDOFF/i.test(txt.slice(0,nl))){head=txt.slice(0,nl);handed=applyHead(head)}else head=''}
+      body=(head?txt.slice(nl+1):txt).trim();
+      if(handed){var line=body.split(/(?<=[.!?])\s/)[0]||('Over to '+AG[handed].name+'.');return}
+      if(CV.mode==='think'&&body){CV.mode='answer';convState('answer')}
+      convA(body);feed(false)}})
+  .then(function(r){if(CV.ab!==ab)return;CV.ab=null;var txt=r.text||'',nl=txt.indexOf('\n');
+      if(head===null){if(nl>0&&/^NAV|HANDOFF/i.test(txt.slice(0,nl))){head=txt.slice(0,nl);handed=applyHead(head)}else head=''}
+      body=(head?txt.slice(nl+1):txt).trim();
+      if(handed){var intro=body||('That one is for '+AG[handed].name+'.');convA(intro);var to=handed;speakText(intro,'aira').catch(function(){});setTimeout(function(){answer(to,q,{append:true})},50);return}
+      if(!body)body='I don\'t have a confirmed answer on that yet. Let\'s take it offline and come back with the figure.';
+      feed(true);finish(body)})
+  .catch(function(e){if(CV.ab!==ab)return;CV.ab=null;if(e&&e.code==='not_granted')sample=null;
+      var r=offline(k,q);if(r.slide>=0&&r.slide!==cur){go(r.slide,{silent:true,keep:true});setHudAgent(k)}body=r.text;feed(true);finish(r.text)})}
+function slideTitle(s){return ((s.querySelector('h2,.mt,.naot,.thanks')||{}).textContent||'').replace(/\s+/g,' ').trim()}
+function slideText(s,max){return ('Title: '+slideTitle(s)+'. Narration: '+(s.dataset.say||'')+' On screen: '+s.textContent.replace(/\s+/g,' ').trim()).slice(0,max||1600)}
+function brief(keys){return keys.map(function(x){return KB[x]||''}).join('\n\n')}
+function buildPrompt(k,q){
+  var a=AG[k],isCEO=k==='aira',mine=SL.filter(function(s){return s.dataset.agent===k});
+  var idx=SL.map(function(s,i){var ag=AG[s.dataset.agent||'aira'];return (i+1)+'. '+slideTitle(s)+' ('+(ag?ag.name:'')+')'}).join('\n');
+  var hist=CV.hist.slice(-6).map(function(h){return 'Presenter to '+AG[h.k].name+': '+h.q+'\n'+AG[h.k].name+': '+h.a}).join('\n');
+  var others=Object.keys(KB).filter(function(x){return x!=='rules'&&x!=='core'&&DOMAIN[k].indexOf(x)<0});
+  return 'You are '+a.name+', '+a.role+(isCEO?', the CEO agent who conducts the whole team of agents':', a subject-matter expert agent who reports to Aira, the CEO agent')+', in "The New Age Orchestra", Redington\'s live agentic presentation of RACE and DNT to its Extended Global Leadership Team. Every agent reports to the presenter, who leads the team. The presenter has just stopped the presentation, live in front of the leadership room, to ask you a question.\n\n'
+  +'YOUR DOMAIN, IN DEPTH:\n'+brief(DOMAIN[k])+'\n\n'
+  +'HOW TO SPEAK: answer the presenter directly, as a confident expert colleague in a meeting would, warm and conversational. Be explanatory: lead with the answer, then the reason, then the one or two numbers that matter, and link it to Redington\'s orchestration model where it helps. Usually 3 to 6 sentences; up to 9 if asked to explain in detail; 1 or 2 for a quick fact. Plain spoken text only: no markdown, lists, headings or emoji. Say amounts as you would speak them, for example "240 thousand dollars a year" or "14.9 percent". Do not greet, do not praise the question, do not repeat it, and never begin a sentence with a guide\'s name. Use only the material below and the conversation so far. If the material does not answer it, say so in one sentence, give the closest thing you do know, and offer to confirm after the session. Keep words like proposed, indicative, planned and to be confirmed. If the question belongs to another guide, answer briefly from the material and say who owns it.\n\n'
+  +'OUTPUT FORMAT: the first line must be exactly "NAV <n> HANDOFF <key>". <n> is the number of the slide that best shows your answer, so the screen opens it while you speak; write 0 to stay on the current slide, and prefer 0 when the current slide already shows it. '+(isCEO?'<key> is none, or the lowercase name of one specialist (sachin, mansi, janvi, hardik, satvik, shruti, rohan, meera) when the presenter asks you to bring someone in or the question needs a specialist\'s depth; in that case write only one short sentence introducing them, for example "That one belongs to Rohan, who runs the DNT engine." ':'<key> is always none. ')+'Then a line break, then your spoken answer.\n\n'
+  +'SLIDES IN THE DECK:\n'+idx+'\n\nCURRENT SLIDE ('+(cur+1)+'): '+slideText(SL[cur],1800)+'\n\n'
+  +'YOUR OWN SLIDES:\n'+mine.map(function(s){return '['+(SL.indexOf(s)+1)+'] '+slideText(s,1100)}).join('\n')+'\n\n'
+  +KB.rules+'\n\nSHARED CONTEXT:\n'+KB.core+'\n\nTHE OTHER GUIDES\' MATERIAL (for cross-questions):\n'+brief(others)+'\n\n'
+  +(hist?'CONVERSATION SO FAR:\n'+hist+'\n\n':'')
+  +'THE PRESENTER ASKS '+a.name.toUpperCase()+': '+q}
+function offline(k,q){
+  var qw=toks(q).filter(function(w){return w.length>3&&!STOP[w]});
+  var best=-1,bs=0;SL.forEach(function(s,i){var t=norm((s.dataset.say||'')+' '+s.textContent),sc=0;qw.forEach(function(w){if(t.indexOf(w)>-1)sc++});if(s.dataset.agent===k)sc+=.5;if(sc>bs){bs=sc;best=i}});
+  var sents=[];Object.keys(KB).forEach(function(x){if(x==='rules')return;(KB[x]||'').split(/(?<=[.;])\s+|\n/).forEach(function(t){t=t.replace(/^[A-Z0-9 ,'&()\/\-]{6,}:\s*/,'').trim();if(t.length>30)sents.push({t:t,own:DOMAIN[k].indexOf(x)>-1})})});
+  sents.forEach(function(s){var n=norm(s.t),sc=0;qw.forEach(function(w){if(n.indexOf(w)>-1)sc++});s.sc=sc+(s.own&&sc?.5:0)});
+  var top=sents.filter(function(s){return s.sc>=1}).sort(function(a,b){return b.sc-a.sc}).slice(0,3).map(function(s){return s.t.replace(/[;:]$/,'.')});
+  return {slide:bs>=1?best:-1,text:top.length?'Here is what I have on that. '+top.join(' '):'I don\'t have a confirmed answer on that yet. Let\'s take it offline and come back with the figure.'}}
+
+/* ---- live listening ---- */
+function heard(t){var h=$('#cvHeard');if(h)h.textContent=t?'“'+t+'”':''}
+function onPartial(e){var t=(e&&e.text)||'';if(!t)return;clearTimeout(CV.bufT);var all=(CV.buf+' '+t).trim();showHeard(all);
+  if(CV.mode!=='soft'&&isSpeaking()){var c=findCall(all,20000);if(c){
+    var rec=recentText(9000),nameEcho=new RegExp('\\b('+ALIAS[c.agent].split(' ').join('|')+')\\b').test(rec),rw=c.rest?c.rest.split(' '):[];
+    if(!nameEcho||(rw.length>=2&&overlap(rw,rec)<0.5)){interrupt();CV.mode='soft';CV.agent=c.agent;setHudAgent(c.agent);showConv(c.agent);convQ('');convA('');convState('listen')}}}}
+function onFinal(e){CV.buf+=(e&&e.text)||'';clearTimeout(CV.bufT);CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?1100:650)}
+function flushBuf(){var t=CV.buf.trim();CV.buf='';showHeard('');var wasSoft=CV.mode==='soft';if(!t){if(wasSoft)resumeTalk();return}
+  var ok=handleUtter(t);if(!ok&&wasSoft)resumeTalk()}
+function showHeard(t){var el=$('#liveHeard');if(el){el.textContent=t?'🎙 '+t:'';el.classList.toggle('on',!!t)}}
+function onDictState(e){
+  if(e.state==='listening'){CV.livePaused=false;liveUI();return}
+  if(e.state!=='idle'||!CV.live)return liveUI();
+  var r=e.reason;
+  if(r==='viewer_stopped'||r==='not_granted'||r==='unavailable'||r==='stopped'){if(r!=='stopped')CV.live=false;CV.livePaused=r==='stopped'?CV.livePaused:false;if(r==='not_granted')toast('The microphone is off for this page. You can still type to any agent.');}
+  else{CV.livePaused=true;toast('Live listening paused. Click anywhere to listen again.')}
+  liveUI()}
+function liveUnavailable(){$$('[data-live]').forEach(function(b){b.title='Live voice needs Chrome or Edge on a computer, opened by someone in your organisation. You can still type to any agent.'});liveUI()}
+function liveUI(){var on=CV.live&&!CV.livePaused;document.body.classList.toggle('live',on);document.body.classList.toggle('livepaused',CV.live&&CV.livePaused);
+  var b=$('#bMic');if(b){b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Live: say a name to interrupt (L to stop)':'Go live: talk to the agents (L)'}}
+function toggleLive(){
+  if(!dict){toast('Live voice needs Chrome or Edge on a computer, inside your organisation. Type to any agent in the box below instead.');$('#cmd').focus();return}
+  if(CV.live&&!CV.livePaused){CV.live=false;dict.stop().catch(function(){});liveUI();toast('Live voice is off. You can still type to any agent.');return}
+  var p=dict.start();CV.live=true;CV.livePaused=false;liveUI();
+  if(NAR&&tts&&tts.active()){var s=NAR.s,i=NAR.idx;stopSpeech();narrate(s,i)}
+  p.then(function(){liveUI();toast('Live. Say a name to interrupt, for example: “Mansi, a question.”')}).catch(function(e){CV.live=false;liveUI();
+    toast(e&&e.code==='not_granted'?'The microphone was not allowed. Type to any agent instead.':e&&e.code==='dismissed'?'Click Go live again when you are ready.':'The microphone is not available right now. Type to any agent instead.')})}
+function relive(){if(CV.live&&CV.livePaused&&dict&&!dict.active()){dict.start().then(function(){CV.livePaused=false;liveUI()}).catch(function(){})}}
+var toastT=null;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},5200)}
+
+/* ---- conversation panel and crew ---- */
+var convOpen=false;
+function showConv(k){var a=AG[k]||AG.aira;$('#cvAv').style.background=a.color;$('#cvAv').textContent=a.name[0];$('#cvName').textContent=a.name;$('#cvRole').textContent=a.role;$('#cvCont').textContent='Continue ▸';$('#conv').hidden=false;convOpen=true;crewMark(k);document.body.classList.add('conv')}
+function convHide(){$('#conv').hidden=true;convOpen=false;document.body.classList.remove('conv');crewMark(null);heard('')}
+function convQ(q){var el=$('#cvQ');el.textContent=q?'“'+q+'”':'';el.hidden=!q}
+function convA(t){$('#cvA').textContent=t}
+function convState(st){var a=AG[CV.agent]||AG.aira,L={listen:'Listening',think:'Thinking',answer:'Answering',wait:'Your turn'};$('#cvState').textContent=L[st]||'';$('#conv').dataset.st=st;
+  $('#cvHint').textContent=st==='listen'?(CV.live?'Ask your question.':'Type your question below.'):st==='think'?'Checking '+a.name+'\'s brief and the deck…':st==='answer'?'Say “'+a.name+'” to cut in.':'Ask a follow-up, or say “'+a.name+', continue”.'}
+function crewMark(k){$$('#crew .cr').forEach(function(b){b.classList.toggle('addr',b.dataset.k===k)})}
+(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(function(k){var a=AG[k],b=document.createElement('button');b.type='button';b.className='cr'+(k==='aira'?' ceo':'');b.dataset.k=k;b.title=(k==='aira'?'Aira, CEO agent':a.name+', '+a.role)+': click to ask';b.innerHTML='<i style="background:'+a.color+'">'+a.name[0]+'</i><span>'+(k==='aira'?'CEO':a.name)+'</span>';
+  b.addEventListener('click',function(e){e.stopPropagation();relive();takeCall(k,'');$('#cmd').placeholder='Ask '+a.name+'…';$('#cmd').focus()});c.appendChild(b)})})();
+$('#cvCont').addEventListener('click',function(e){e.stopPropagation();resumeTalk(CV.agent)});
+$('#cvClose').addEventListener('click',function(e){e.stopPropagation();if(CV.ab){var x=CV.ab;CV.ab=null;try{x.abort()}catch(er){}}stopSpeech();CV.mode='idle';convHide()});
+$$('[data-live]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();toggleLive()})});
+function ask(agent,q){answer(agent,q)}
 
 /* ---------------- widgets ---------------- */
 var bc=$('#barcode');if(bc)for(var i=0;i<38;i++){var x=document.createElement('i');x.style.flex=String(1+((i*7)%4));x.style.opacity=(i%3?'.9':'.35');bc.appendChild(x)}
@@ -1443,8 +1728,8 @@ function rev(){var n=+$('#nd').value,l=+$('#lf').value,s=+$('#cs').value,c=+$('#
   $('#revBars').innerHTML=[['Listing fees',L,'var(--dnt)'],['Channel services',C,'linear-gradient(90deg,#18B7A8,#3D6BFF)']].map(function(r){return '<div class="b3"><span>'+r[0]+'</span><span class="tr"><i style="width:'+(r[1]/max*100)+'%;background:'+r[2]+'"></i></span><span class="val">'+usd(r[1])+'</span></div>'}).join('')}
 if($('#nd')){['#nd','#lf','#cs','#cf'].forEach(function(s){$(s).addEventListener('input',rev)});rev();}
 
-go(0,{silent:true});setCap('Press <b>Begin the performance</b> or →. Say or type “Hey Aria, begin” anytime.');
-window.__deck={go:go,command:command,count:function(){return SL.length},cur:function(){return cur}};
+go(0,{silent:true});setCap('Press <b>Begin the performance</b> or →. Say or type “Mansi, a question” anytime.');
+window.__deck={go:go,command:command,say:handleUtter,cv:function(){return CV},count:function(){return SL.length},cur:function(){return cur}};
 
 /* ---------------- background particles ---------------- */
 var cv=$('#bg');
