@@ -5,7 +5,7 @@ RACE and DNT for the EGLT. 26 slides: home, RACE in 7 slides, DNT in three stage
 ## How to run it
 
 - **Advance:** each click, →, Space or Enter goes to the next slide. ← goes back. **N** or 📝 shows these notes on screen.
-- **Go live (recommended):** press **Go live** on the home page or the **LIVE** button (or **L**). Allow the microphone once. Use Chrome or Edge on a laptop; Edge has the most natural Indian-English voices.
+- **Go live (recommended):** press **Go live** on the home page or the **LIVE** button (or **L**). Allow the microphone once. Use Chrome or Edge on a laptop. All narration is pre-recorded in natural studio voices, one per agent (women's voices for Aira, Mansi, Janvi, Shruti and Meera; men's for Sachin, Hardik, Satvik and Rohan), so it sounds the same on every machine.
 - **Your team:** Aira is your CEO agent. Eight specialists report to her, and all of them report to you. The strip at the top shows who is speaking; click any face to address that agent.
 
 ## Talking to your agents
@@ -19,7 +19,7 @@ RACE and DNT for the EGLT. 26 slides: home, RACE in 7 slides, DNT in three stage
 | "Aira, bring Rohan in on onboarding." | Aira hands the question to the right specialist. |
 | "Aira, take us to DNT" / "Meera, show me the tracker" | The agent navigates. |
 
-**Tips:** start with the name, which is their cue. Pause for about a second when you finish your question. Without the microphone, type the same thing in the box at the bottom right ("Mansi, a question"). In Live mode the guides use the device voice, because the Claude voice cannot speak while the microphone listens. Each agent has a full brief of the Redington material and of their domain; anything unconfirmed they will say is unconfirmed.
+**Tips:** start with the name, which is their cue. Pause for about a second when you finish your question. Without the microphone, type the same thing in the box at the bottom right ("Mansi, a question"). Live answers are spoken in a natural voice. On Edge, the natural Microsoft voices answer and the microphone stays on. Elsewhere the microphone pauses while the agent answers, because the Claude voice cannot speak while it listens. Press any key or click once to talk again; that press does not change the slide. Each agent has a full brief of the Redington material and of their domain; anything unconfirmed they will say is unconfirmed.
 
 ## Who knows what
 
