@@ -21,6 +21,33 @@ RACE and DNT for the EGLT. 26 slides: home, RACE in 7 slides, DNT in three stage
 
 **Tips:** start with the name, which is their cue. Pause for about a second when you finish your question. Without the microphone, type the same thing in the box at the bottom right ("Mansi, a question"). Live answers are spoken in a natural voice. On Edge, the natural Microsoft voices answer and the microphone stays on. Elsewhere the microphone pauses while the agent answers, because the Claude voice cannot speak while it listens. Press any key or click once to talk again; that press does not change the slide. Each agent has a full brief of the Redington material and of their domain; anything unconfirmed they will say is unconfirmed.
 
+
+## Reports your agents pull up
+
+When you ask a named agent about figures, a comparison, a plan, use cases or how they arrived at something, they open a live dashboard and talk you through it. Each dashboard shows the headline numbers, a table or chart, **How I got here** (method and sources) and **Where we lead**. If no ready-made report fits, the agent builds one on the spot from their brief. Close it with × or Escape; it also closes when you say "continue".
+
+| Agent | Report | Try asking |
+|---|---|---|
+| Mansi | Capability assessment: RACE vs distributor AI programmes | "Mansi, a question. Walk me through the capability assessment: what are TD SYNNEX and Ingram Micro doing, and where do we lead?" |
+| Mansi | Tomorrow's buyers, and how RACE answers each shift |  |
+| Mansi | Physical centres and their industry focus |  |
+| Sachin | RACE today: the live platform |  |
+| Sachin | From content portal to agentic marketplace |  |
+| Janvi | The executive briefing visit |  |
+| Janvi | Inside the RACE demo |  |
+| Hardik | Outcome Network: four centres, one plan | "Hardik, how did you get to 153.6 million?" |
+| Hardik | Six stages from a question to an advocate |  |
+| Satvik | Vendor sponsorship: the monetisation model | "Satvik, what does a sponsor actually pay and get back?" |
+| Satvik | Roadmap, aligned to the fiscal year |  |
+| Shruti | Peer study: six platforms, one gap | "Shruti, which peer is closest to us, and where are they ahead?" |
+| Shruti | The DNT market and the prize |  |
+| Rohan | Self-Launch and Self-Scale |  |
+| Rohan | Going alone vs with Redington |  |
+| Meera | DNT three-year plan | "Meera, show me the three-year numbers." |
+| Meera | Categories, catalogue and pricing |  |
+| Meera | Government, grants and Project REDLION |  |
+| Aira | The whole orchestra on one page |  |
+
 ## Who knows what
 
 | Agent | Domain |
