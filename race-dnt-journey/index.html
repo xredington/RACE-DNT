@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<link rel="icon" href="img/redington-logo.svg">
 <title>RACE and DNT Journey</title>
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -79,6 +80,7 @@ h3{font-size:21px;font-weight:700}
 .door .dd{font:600 20px var(--f-display);margin-top:6px}
 .door .dm{font:700 12px var(--f-mono);letter-spacing:.12em;color:var(--mut);margin-top:12px;text-transform:uppercase}
 .door:hover{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.25)}
+#stage:has(.home.on) #rlogo{opacity:0}
 .home.split .brandbox{transform:scale(.4) translateY(-560px);opacity:0;pointer-events:none}
 .home.split .doors{pointer-events:auto}
 .home.split .door{opacity:1;transform:none}
@@ -883,6 +885,11 @@ tr.us td{background:rgba(143,166,232,.1)}
 .links.sm{margin-top:4px;justify-content:flex-start;gap:8px}.links.sm a{font-size:12px;padding:6px 10px}
 #close .links{margin-top:10px}
 .home .acts .act small{font-size:12.5px}
+
+/* Redington logo */
+.rlogo{position:absolute;left:64px;top:20px;height:26px;width:auto;z-index:6;pointer-events:none;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.rlogo.big{position:static;display:block;height:44px;margin:0 0 18px;opacity:1}
+#report{background-image:url(img/redington-logo.svg),linear-gradient(160deg,rgba(16,19,52,.97),rgba(7,9,28,.98));background-repeat:no-repeat;background-position:right 22px bottom 14px,0 0;background-size:92px auto,auto}
 </style>
 
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -890,12 +897,14 @@ tr.us td{background:rgba(143,166,232,.1)}
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <div id="viewport"><div id="stage">
+<img class="rlogo" id="rlogo" src="img/redington-logo.svg" alt="Redington" draggable="false">
 <!-- ================= HOME ================= -->
 <section class="slide home on" data-kind="home" data-agent="aira" data-say="Welcome to The New Age Orchestra. I'm Aira, the CEO of this team of agents and its conductor. Eight specialists report to me, and all of us report to our presenter. Today we cover two parts. First RACE, where demand is created and the Outcome Network turns it into results. Then DNT, where Digital Native Technologies are onboarded and scaled. You can interrupt any of us at any time. Just say our name, ask your question, and tell us to continue when you're ready.">
   <div class="bgv" style="--o:.3" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>
   <div class="hero2">
     <div class="hleft">
-      <div class="kick"><span class="livedot2"></span>REDINGTON · EXTENDED GLOBAL LEADERSHIP TEAM</div>
+      <img class="rlogo big" src="img/redington-logo.svg" alt="Redington" draggable="false">
+      <div class="kick"><span class="livedot2"></span>EXTENDED GLOBAL LEADERSHIP TEAM</div>
       <h1 class="naot"><span class="w1">The New Age</span><span class="w2">Orchestra</span></h1>
       <p class="hsub">An agentic presentation on RACE and DNT. One CEO agent, eight specialists.</p>
       <div class="acts">
@@ -1093,7 +1102,7 @@ tr.us td{background:rgba(143,166,232,.1)}
 </section>
 
 <section class="slide" data-mod="value" data-say="This is what a vendor environment looks like. RACE for Oracle is live. It maps every Oracle offering Redington brings to market to industry outcomes, with the questions a customer would actually ask, like how a bank can use Oracle AI to speed up loan decisions, or which Oracle services keep government data in country. The AWS environment is tied to AWS's investment in our Bangalore centre, which is built with AWS and Cisco. Underneath both sits the Build Zone. Describe one business problem, and RACE assembles the stack layer by layer, the vendor's services alongside ISVs. Next, we turn each environment into a yearly programme with the vendor: events, partner recruitment, training and demand generation, with RACE as the medium and a physical centre to prove it.">
-  <div class="head"><span class="mod">RACE</span> Vendor environments and the Build Zone</div>
+  <div class="head"><span class="mod">RACE</span> Vendor environments</div>
   <h2>A home on RACE <em>for every vendor</em></h2>
   <div class="body" style="flex-direction:column;gap:12px">
     <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr)">
