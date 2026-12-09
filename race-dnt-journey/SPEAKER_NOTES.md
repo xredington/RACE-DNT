@@ -1,50 +1,49 @@
 # The New Age Orchestra: speaker notes
 
-RACE and DNT for the EGLT. 26 slides: home, RACE in 7 slides, DNT in three stages (Ignition, Lift-off, Orbit), then close.
+RACE and DNT for the EGLT. 21 slides: Aira opens, then the RACE part (9 slides), the DNT part (10 slides), and Aira closes with the summary and how we track.
 
 ## How to run it
 
-- **Advance:** each click, →, Space or Enter goes to the next slide. ← goes back. **N** or 📝 shows these notes on screen.
-- **Go live (recommended):** press **Go live** on the home page or the **LIVE** button (or **L**). Allow the microphone once. Use Chrome or Edge on a laptop. All narration is pre-recorded in natural studio voices, one per agent (women's voices for Aira, Mansi, Janvi, Shruti and Meera; men's for Sachin, Hardik, Satvik and Rohan), so it sounds the same on every machine.
-- **Your team:** Aira is your CEO agent. Eight specialists report to her, and all of them report to you. The strip at the top shows who is speaking; click any face to address that agent.
+- **Start:** press **Begin**. Aira introduces the session once, then the RACE part starts on its own. The microphone switches on with Begin.
+- **Advance:** each click, →, Space or Enter goes to the next slide; ← goes back. At the end of each agent's section a **Next** button hands over to the next agent. **N** or 📝 shows these notes on screen.
+- **Voices:** all narration is pre-recorded in natural studio voices, one per agent, played slightly faster than before. Aira, Mansi, Janvi, Shruti and Meera have women's voices; Sachin, Hardik, Satvik and Rohan have men's voices.
+- **The film:** on Janvi's demo slide, the film plays automatically when she finishes. Nobody talks over it.
 
 ## Talking to your agents
 
 | You say | What happens |
 |---|---|
 | "Mansi, wait a minute, there is a question." | Mansi stops mid-sentence and says "Go ahead." |
-| "What is the AI spending growth in the Middle East?" | Mansi answers, opening the slide that shows it if needed. You can ask follow-ups without her name. |
+| "Where do peers lead us?" | Mansi answers, opening her capability study report. You can ask follow-ups without her name. |
 | "Mansi, you can continue." | Mansi picks up from the sentence where she stopped. |
-| "Rohan, how fast can a DNT go live?" (any time, any slide) | Rohan cuts in and answers, then waits for you. |
-| "Aira, bring Rohan in on onboarding." | Aira hands the question to the right specialist. |
+| "Rohan, where does the partner platform stand?" (any time, any slide) | Rohan cuts in and answers, then waits for you. |
 | "Aira, take us to DNT" / "Meera, show me the tracker" | The agent navigates. |
 
-**Tips:** start with the name, which is their cue. Pause for about a second when you finish your question. Without the microphone, type the same thing in the box at the bottom right ("Mansi, a question"). Live answers are spoken in a natural voice. On Edge, the natural Microsoft voices answer and the microphone stays on. Elsewhere the microphone pauses while the agent answers, because the Claude voice cannot speak while it listens. Press any key or click once to talk again; that press does not change the slide. Each agent has a full brief of the Redington material and of their domain; anything unconfirmed they will say is unconfirmed.
-
+**Tips:** start with the name; it is their cue. Pause for about a second when you finish. Without a microphone, type the same thing in the box at the bottom right. Press any key or click once to talk again after an answer; that press does not change the slide. Agents do not give RACE prices, sponsorship amounts or roadmap dates. If asked, they say these are being finalised.
 
 ## Reports your agents pull up
 
-When you ask a named agent about figures, a comparison, a plan, use cases or how they arrived at something, they open a live dashboard and talk you through it. Each dashboard shows the headline numbers, a table or chart, **How I got here** (method and sources) and **Where we lead**. If no ready-made report fits, the agent builds one on the spot from their brief. Close it with × or Escape; it also closes when you say "continue".
-
 | Agent | Report | Try asking |
 |---|---|---|
-| Mansi | Capability assessment: RACE vs distributor AI programmes | "Mansi, a question. Walk me through the capability assessment: what are TD SYNNEX and Ingram Micro doing, and where do we lead?" |
+| Mansi | Capability study: RACE against five global distributors | "Mansi, a question. Walk me through the capability study: what are TD SYNNEX and Ingram Micro doing, and where do we lead?" |
 | Mansi | Tomorrow's buyers, and how RACE answers each shift |  |
 | Mansi | Physical centres and their industry focus |  |
 | Sachin | RACE today: the live platform |  |
 | Sachin | From content portal to agentic marketplace |  |
 | Janvi | The executive briefing visit |  |
 | Janvi | Inside the RACE demo |  |
-| Hardik | Outcome Network: four centres, one plan | "Hardik, how did you get to 153.6 million?" |
-| Hardik | Six stages from a question to an advocate |  |
-| Satvik | Vendor sponsorship: the monetisation model | "Satvik, what does a sponsor actually pay and get back?" |
-| Satvik | Roadmap, aligned to the fiscal year |  |
+| Hardik | Outcome Network: four centres, one plan |  |
+| Hardik | Six stages from a question to an advocate | "Hardik, what does the customer leave each stage with?" |
+| Satvik | RACE strategy: one connected content layer | "Satvik, how does RACE give us a return?" |
+| Satvik | Vendor environments and the Build Zone | "Satvik, show me what the Oracle environment looks like." |
 | Shruti | Peer study: six platforms, one gap | "Shruti, which peer is closest to us, and where are they ahead?" |
 | Shruti | The DNT market and the prize |  |
 | Rohan | Self-Launch and Self-Scale |  |
 | Rohan | Going alone vs with Redington |  |
-| Meera | DNT three-year plan | "Meera, show me the three-year numbers." |
+| Rohan | White-label partner platform: Channlworks on CloudQuarks | "Rohan, where does each module of the partner platform stand?" |
+| Meera | DNT three-year plan |  |
 | Meera | Categories, catalogue and pricing |  |
+| Meera | DNT categories, with live CloudQuarks examples | "Meera, give me examples of must-have DNTs." |
 | Meera | Government, grants and Project REDLION |  |
 | Aira | The whole orchestra on one page |  |
 
@@ -52,219 +51,183 @@ When you ask a named agent about figures, a comparison, a plan, use cases or how
 
 | Agent | Domain |
 |---|---|
-| Aira (CEO) | Whole strategy, orchestration model, headline numbers, routes questions |
-| Sachin | Why RACE began, Learn/Build/Prove, RACE today, orchestration role |
-| Mansi | Tomorrow's buyers (Gartner, IDC), distributor landscape, competitive edge, centres by industry |
-| Janvi | Live demo and features, gamified pre-session, the visit, eight screens, agentic marketplace, data trust (proposal) |
-| Hardik | Six stages, four centres and their numbers, Protoverse, Tech Citadel, Adoption Factory, operating model |
-| Satvik | Vendor sponsorship, proof points, adoption, AI Miles (proposal), roadmap |
-| Shruti | DNT definition and history, two bottlenecks, GoComet clock, market, **peer study** |
-| Rohan | Accelerator precedents, going alone vs with Redington, Self-Launch, Self-Scale |
-| Meera | Categories, catalogue, pricing, three-year plan, margin mix, two-way reach, grants, 200 target, ISV Tracker |
+| Aira (CEO) | The whole story, routing, the closing summary and the ISV Tracker |
+| Sachin | Why RACE began, the market data, Learn / Build / Prove |
+| Mansi | The capability study against TD SYNNEX, Ingram Micro, Arrow, Mindware and Westcon-Comstor; where we lead, where peers are ahead |
+| Janvi | The demo film; the customer's view of the future of their industry |
+| Hardik | The Outcome Network: six stages, the four centres, Protoverse, Tech Citadel, Adoption Factory, Technogram |
+| Satvik | RACE strategy and return, content repository, vendor environments (Oracle, AWS, Cisco), the Build Zone |
+| Shruti | Why ISV to DNT, the two bottlenecks, marketplaces, tailwinds and headwinds, peers, our advantage |
+| Rohan | Value to the ecosystem, how onboarding works, the Channlworks white-label partner platform, the SOP, module status |
+| Meera | Categories with CloudQuarks examples, where every DNT lands, local to global, government funding conversations |
 
-Timing below assumes about 150 words a minute.
-Total talk time is about 9 minutes, plus the demo video and questions.
+## The slides
 
 ### 1. The New Age Orchestra
-*Presenter: Aira · CEO, Conductor · about 35s*
 
-Welcome to The New Age Orchestra. I'm Aira, the CEO of this team of agents and its conductor. Eight specialists report to me, and all of us report to our presenter. Together we cover two worlds: RACE, where demand is created and the Outcome Network turns it into results, and DNT, where Digital Native Technologies are launched and scaled. You can interrupt any of us at any time. Just say our name, ask your question, and tell us to continue when you're ready. Click Begin to start.
+*Aira · CEO · Conductor*
 
-**Cue:** press Go live, then Begin, then choose RACE.
+> Welcome to The New Age Orchestra. I'm Aira, the CEO of this team of agents and its conductor. Eight specialists report to me, and all of us report to our presenter. Today we cover two parts. First RACE, where demand is created and the Outcome Network turns it into results. Then DNT, where Digital Native Technologies are onboarded and scaled. You can interrupt any of us at any time. Just say our name, ask your question, and tell us to continue when you're ready.
 
----
 
-## Part 1 · RACE
+## The RACE part
 
-### 2. RACE in seven slides
-*Presenter: Aira · CEO, Conductor · about 20s*
+### 2. From silos to one network
 
-RACE in seven slides and five specialists: first Sachin on where it began and what it is, then Mansi on why it wins, then Janvi with the live demo and the visit, then Hardik on the Outcome Network, and finally Satvik on sponsorship and the roadmap. Click anywhere to start.
+*Sachin · Origin · RACE*
 
-**Cue:** click to go to the next slide.
+> I'm Sachin. RACE began with a simple problem. Redington's AI knowledge sat in silos, split by country, by team and by vendor, so every region rebuilt the same pitch on its own. At the same time, the market shifted. Customers buy outcomes, not products. Every outcome needs an ecosystem of vendors, ISVs and partners. And buying slows down under too many separate meetings. The data makes it urgent. Gartner expects ninety percent of business buying to be handled by AI agents by 2028, and a third of enterprise software to be agentic. AI spending in the Middle East, Türkiye and Africa grows by about a third every year. So our mandate became one network that delivers AI-led outcomes, with seventy percent of the customer journey digital.
 
-### 3. From silos to one network
-*Presenter: Sachin · Origin · about 24s*
+**Note:** Stress the three shifts and the four data points. The mandate is the bridge to RACE.
 
-I'm Sachin. RACE began because Redington's AI knowledge was scattered: by country, by team and by vendor. Meanwhile the market shifted. Customers now buy outcomes, every problem needs an ecosystem, and buying is slow. So the mandate is one network that delivers AI-led outcomes, where seventy percent of the customer journey is digital and only the Experience Centre visit is physical.
+### 3. Learn. Build. Prove. One portal.
 
-**Stress:** seventy percent
-**Cue:** click to go to the next slide.
+*Sachin · Origin · RACE*
 
-### 4. Learn. Build. Prove. One portal.
-*Presenter: Sachin · Origin · about 25s*
+> So we built RACE, the Redington AI Centre of Excellence, and it works in three moves. Learn: a customer picks their industry and sees the use cases, the playbooks and short reels, lever by lever. Build: a partner describes the customer's problem in plain words, and the Build Zone assembles the solution stack layer by layer, across vendors and ISVs. Prove: the saved stack becomes a blueprint, designed with the customer at a physical Centre of Excellence. RACE creates the demand, CloudQuarks transacts it, and partners deploy it.
 
-So we built RACE, the Redington AI Centre of Excellence, open in every region. Learn: more than 190 use cases and 80 playbooks across 15 industries. Build: the Build Zone turns a customer problem into a seven-layer stack, from 171 ecosystem members. Prove: a blueprint with the customer. RACE is the only layer that creates demand; CloudQuarks transacts it, and partners deploy it.
+**Note:** The three screenshots are real RACE screens: the industry picker, the Build Zone and the blueprint handover.
 
-**Stress:** 190 · 80 · 15 · 171
-**Cue:** click to go to the next slide.
+### 4. RACE against five global distributors
 
-### 5. Tomorrow's buyers, and our edge
-*Presenter: Mansi · Compass · about 30s*
+*Mansi · Capability study · RACE*
 
-I'm Mansi. Here is why it matters. By 2028 Gartner expects ninety percent of business buying to run through AI agents, and a third of enterprise software to be agentic. AI spending in the Middle East, Türkiye and Africa grows thirty-four percent a year. Against published peer programmes, RACE ticks five of six capabilities, including two no one else shows: a multi-vendor stack builder and physical Experience Centres. This is indicative, not a verified ranking.
+> I'm Mansi. We compared RACE with the AI programmes of five global distributors, TD SYNNEX, Ingram Micro, Arrow, Mindware and Westcon-Comstor, across nine capabilities, using only what each one has published. The top of the table is now table stakes. Almost everyone runs readiness assessments, workshops and labs, and a transacting marketplace. The difference sits lower down. No peer publishes a tool that turns a business problem into a multi-vendor stack, and no peer ties its physical centres to an online journey. Those are RACE's two clearest leads. Peers are ahead on AI assistants that act, where Ingram and TD SYNNEX already let AI agents quote and order.
 
-**Stress:** 2028 · ninety percent · thirty-four percent
-**Cue:** click to go to the next slide.
+**Note:** Green = live and published; half = partial (pilot, one region, human-led); empty = not found in public sources, which is not proof of absence. The two highlighted rows are RACE's clearest leads.
+
+### 5. Where we lead, where we must move
+
+*Mansi · Capability study · RACE*
+
+> Here is what the study tells us. We lead in four places. The Build Zone turns a plain-words problem into a stack across vendors, which no peer publishes. RACE is one journey, from online to a physical centre, while peers split those steps across separate programmes. Our industry content is open and deep, across fifteen industries. And our centres sit in our own markets, while many peer AI tools are North America only. Peers are ahead on agentic buying, on assistants that do tasks, and on structured partner enablement tracks. So the window is narrowing, and our next moves are clear: agentic matching and quote-to-order, a published partner enablement path, and packaged workshops at the centres.
+
+**Note:** Be candid about where peers are ahead; it makes the next moves credible.
 
 ### 6. See RACE in action
-*Presenter: Janvi · Inside RACE · about 20s*
 
-I'm Janvi, and this is the demo. Every journey starts on RACE, as a gamified pre-session the customer plays while booking the visit, thirty to forty-five days ahead. It produces the pain points, a curated visit and an ISV shortlist. Here is a partner's day with RACE, in sixty seconds.
+*Janvi · Inside RACE · RACE*
 
-**Stress:** thirty to forty-five days
-**Cue:** the walkthrough video plays here. Let it run, then click to move on.
+> I'm Janvi. Every customer journey starts on RACE. Here is a partner's day with RACE, in sixty seconds.
 
-### 7. One visit, six stops, eight screens
-*Presenter: Janvi · Inside RACE · about 31s*
+**Note:** The film starts by itself when Janvi finishes. The guide stays silent and the microphone pauses while it plays; it resumes when the film ends or is paused.
 
-Then the executive briefing visit, curated from those RACE answers. Follow the visitor: arrival, the industry film in the auditorium, the experience floor with eight screens set to the visitor's industry, the shortlisted ISVs in the ISV lab, pilot scoping in the workshop rooms, and a close with an agreed next step. For a bank, the eight screens run from fraud and digital onboarding to cloud, cybersecurity and Redington's own assets. Everything after the visit is digital.
+### 7. See the future of your industry
 
-**Cue:** click to go to the next slide.
+*Janvi · Inside RACE · RACE*
 
-### 8. Six stages. Four centres. One loop.
-*Presenter: Hardik · Outcome Network · about 30s*
+> RACE is where a customer comes to see the future of their industry. They ask in plain words, show me the future of banking, and get a grounded view of what is changing and why. Then they work through short modules, each only a few prompts: the levers in their industry, the use cases, a readiness check, the reels. Every step tells them what is coming next, and what leaders in their industry are already doing. They leave with a plan and a blueprint, ready to move before their competitors. That is how RACE turns a customer into a pioneer in their industry.
 
-I'm Hardik. This is the Outcome Network: six stages from a question to an advocate. Explore on RACE, Experience at a centre, Pilot in Protoverse, Deploy through Tech Citadel or the Marketplace, Adopt in the Adoption Factory, and Advocate in the Technogram room. Every story feeds back into RACE. Across four centres, Singapore, Dubai, Riyadh and Bangalore, the network plans for 420 customers a year and 153.6 million dollars of influenced revenue a year.
+**Note:** The customer's view: ask, explore module by module, see what comes next, move first.
 
-**Stress:** 420 customers · 153.6 million
-**Cue:** click to go to the next slide.
+### 8. Six stages, one loop
 
-### 9. Vendors sponsor. Here's the road.
-*Presenter: Satvik · Value · about 35s*
+*Hardik · Outcome Network · RACE*
 
-I'm Satvik. For now, monetisation is one thing: vendor sponsorship. A vendor pays two thousand dollars to be showcased in one customer visit, or ten thousand dollars a quarter to be in every visit at one centre, with at least ten visits. That is planned at 240 thousand dollars a year. Oracle, AWS and Cisco already have environments on RACE. The roadmap: familiarise our teams now, open to partners next quarter, start sponsorships from April, and go agentic from October 2027. Dates are still to be confirmed.
+> I'm Hardik. The Outcome Network takes a customer from a question to an advocate in six stages. Explore happens on RACE: the customer plays a short pre-session while booking a visit, and it surfaces their pain points and an ISV shortlist. Experience is the visit to one of our centres, in Singapore, Dubai, Riyadh or Bangalore, curated from those answers and ending with a scoped pilot. Pilot runs in Protoverse, on a replica of the customer's environment, built with the ISVs. Deploy goes through Tech Citadel, where the partner's deal is protected from the day the visit is booked, or straight through the Marketplace. Adopt is the Adoption Factory: training, certification and reviews that surface the next need. And Advocate turns the result into a Technogram story that feeds back into RACE, and the loop starts again.
 
-**Stress:** $2,000 per visit · $10,000 per quarter · US$240,000 a year · Oracle, AWS, Cisco · agentic from October 2027 (dates TBC)
-**Cue:** click to go to the next slide.
+**Note:** No numbers on this slide. Each stage shows what the customer leaves with.
 
----
+### 9. One connected content layer
 
-## Part 2 · DNT
+*Satvik · Strategy · RACE*
 
-### 10. A three-stage launch
-*Presenter: Aira · CEO, Conductor · about 10s*
+> I'm Satvik. Our strategy is to make RACE the content repository for AI in our markets, and the place where that content is connected. Today the knowledge sits in many places: vendor portals, ISV decks, presales folders and customer stories. RACE brings it into one layer, mapped to industries and use cases, and connects it to everything around it: the centres, CloudQuarks, Tech Citadel and our partners. The return comes in four ways. It creates demand that flows to Redington and our partners. It shortens sales cycles, because the stack and the proof already exist. It gives vendors a reason to fund their own environments and programmes on RACE. And it builds intellectual property that is Redington's own.
 
-DNT is a three-stage mission: Ignition with Shruti, then Lift-off with Rohan, then Orbit with Meera. Click a stage, or click anywhere to begin.
+**Note:** No amounts. The return is demand, shorter cycles, vendor-funded environments and our own IP.
 
-**Cue:** click to go to the next slide.
+### 10. A home on RACE for every vendor
 
-### 11. Ignition
-*Presenter: Shruti · Ignition · about 9s*
+*Satvik · Strategy · RACE*
 
-I'm Shruti. Welcome to mission control. Ignition covers why DNT exists, where we stand, and the market that makes this the right moment.
+> This is what a vendor environment looks like. RACE for Oracle is live. It maps every Oracle offering Redington brings to market to industry outcomes, with the questions a customer would actually ask, like how a bank can use Oracle AI to speed up loan decisions, or which Oracle services keep government data in country. The AWS environment is tied to AWS's investment in our Bangalore centre, which is built with AWS and Cisco. Underneath both sits the Build Zone. Describe one business problem, and RACE assembles the stack layer by layer, the vendor's services alongside ISVs. Next, we turn each environment into a yearly programme with the vendor: events, partner recruitment, training and demand generation, with RACE as the medium and a physical centre to prove it.
 
-**Cue:** click to go to the next slide.
+**Note:** RACE for Oracle is public at redington-ace.com/oracle. AWS and Cisco sit inside the signed-in portal.
 
-### 12. Two bottlenecks, then DNT
-*Presenter: Shruti · Ignition · about 29s*
 
-Digital Native Technologies are software companies born in the cloud and in AI, sold by subscription. Seventy ISVs were nurtured to September 2026, seventy-seven DNTs are live on CloudQuarks today, and the target is ninety days from signature to first revenue. Our earlier ISV motion hit two bottlenecks: onboarding, where a hundred-million-dollar vendor and a startup went through the same process, and life after onboarding. DNT fixes both, with Redington as the orchestrator.
+## The DNT part
 
-**Stress:** 2026
-**Cue:** click to go to the next slide.
+### 11. Why we moved from ISV to DNT
 
-### 13. Buying moves to marketplaces
-*Presenter: Shruti · Ignition · about 20s*
+*Shruti · Ignition · DNT*
 
-Why now? Software sold through hyperscaler marketplaces grows from 16 billion dollars in 2023 to 85 billion in 2028, about forty percent a year, and more than half will flow through the channel. Our business plan shows a DNT gross margin of 14.9 percent, against 6 percent for SSG.
+> I'm Shruti. Why did we move from ISVs to DNTs? Our ISV motion worked one vendor at a time, licence by licence. That does not scale for a new generation of software companies, born in the cloud and in AI and sold by subscription. So we are building a digital native ecosystem of Digital Native Technologies, and today we are deliberately focused on volume. Volume is what unlocks the real value. A deep catalogue brings buyers and partners to the marketplace, it makes every listing worth more, and it is the foundation of the entire marketplace model.
 
-**Stress:** 16 billion · 2023 · 85 billion · 2028 · 14.9 percent · 6 percent
-**Cue:** click to go to the next slide.
+**Note:** Volume first is deliberate: it is what makes the marketplace valuable.
 
-### 14. Tailwinds and headwinds
-*Presenter: Shruti · Ignition · about 15s*
+### 12. What held the ISV motion back
 
-Tailwinds: marketplace buying, a wave of AI-native companies, government funding, and our three thousand resellers. Headwinds: we need volume, partners chase larger deals, and startups carry risk. The peer study is now complete, and it is next.
+*Shruti · Ignition · DNT*
 
-**Cue:** click to go to the next slide.
+> Our ISV motion hit two bottlenecks. The first was the gate itself. A large global vendor and a small startup went through the same legacy process: the same paperwork, the same credit and legal checks, the same approval chain. Small companies waited, or gave up. The second came after onboarding. A listing is not a sale. Once a company was in, nobody recruited partners for it or created demand, so many sat idle. DNT answers both: a digital self-launch portal for the gate, and channel services to scale once a company is listed.
 
-### 15. Six peers. One gap we fill.
-*Presenter: Shruti · Ignition · about 48s*
+**Note:** Two bottlenecks, each with what happened, why it hurt and what DNT changes.
 
-I've completed the peer study. Six peers: the hyperscaler marketplaces, TD SYNNEX StreamOne, Ingram Micro Xvantage, Pax8, AppDirect and Mindware. The hyperscalers are cheapest, at about three percent, but they sell to buyers with cloud commitments and do not recruit local resellers. Pax8 and AppDirect are big, but MSP-led or US-centric, with no presence in India, the Gulf or Africa. Mindware stops at ten countries. No single peer gives one contract with local billing across India, the Gulf, Africa, Turkey and South-East Asia, and no one sells partner recruitment as a fixed-price product. That is where we win. Where they are ahead: lower fees, deeper tooling and bigger partner bases, so our fees must be earned with partner-sourced revenue.
+### 13. Buying moves through marketplaces
 
-**Stress:** 8 · three percent · ten countries
-**Cue:** click to go to the next slide.
+*Shruti · Ignition · DNT*
 
-### 16. Lift-off
-*Presenter: Rohan · Lift-off · about 7s*
+> Buying is moving to marketplaces. Enterprise buyers now search a marketplace first, pay through one contract and one bill, and in the cloud they can draw down spend they have already committed. Canalys expects hyperscaler marketplace sales to grow about fivefold between 2023 and 2028, with more than half involving a channel partner. That matters for us, because buyers still want a local partner to advise them, bill in local currency and support them. CloudQuarks gives DNTs exactly that: a marketplace in our regions, with local billing and credit, and a route through AWS Marketplace when the customer wants it.
 
-I'm Rohan. Lift-off is how a DNT gets in and grows: Redington as accelerator, Self-Launch, and Self-Scale.
+### 14. What works for us, and our answer to what doesn't
 
-**Cue:** click to go to the next slide.
+*Shruti · Ignition · DNT*
 
-### 17. The scale partner, not an incubator
-*Presenter: Rohan · Lift-off · about 19s*
+> Four forces work for us. Buying is moving to marketplaces. A wave of AI-native companies needs a route to market. Governments are funding local technology and digital economies. And we already have the reach: resellers, entities and credit across our markets. Four forces work against us, and each has a response. We need volume, so onboarding is digital. Partners chase larger deals, so we package programmes and incentives. Startups carry risk, so every DNT is vetted and categorised. And buyers need trust, so listings come with local entities and compliance.
 
-Redington is the scale partner, not another incubator. For startups, one agreement reaches many markets, with local billing, credit and channel as a service. For venture capital, portfolio companies earn revenue in new markets without opening entities. Other programmes open a network. Redington adds a route that transacts.
+### 15. Six peers, one gap
 
-**Cue:** click to go to the next slide.
+*Shruti · Ignition · DNT*
 
-### 18. Live in about two weeks
-*Presenter: Rohan · Lift-off · about 24s*
+> Here is how the field looks. Six peers: the hyperscaler marketplaces, TD SYNNEX StreamOne, Ingram Micro Xvantage, Pax8, AppDirect and Mindware. The hyperscalers are cheapest, but they sell to buyers with cloud commitments and do not recruit local resellers. Pax8 and AppDirect are big, but MSP-led or US-centric, with no presence in India, the Gulf or Africa. Mindware covers a handful of countries in the Middle East and Africa. No single peer gives one contract with local billing across India, the Gulf, Africa, Turkey and South-East Asia.
 
-The first bottleneck was the gate itself: the same legacy process for a giant and a startup. Now it is digital. Watch the DNT portal: a company registers its organisation in one short form, signs its NDA and distribution agreement without leaving the page, is vetted in five to seven business days, and goes live on CloudQuarks in about two weeks.
+**Note:** Present the findings directly.
 
-**Cue:** click to go to the next slide.
+### 16. How Redington wins
 
-### 19. Our channel, as a paid service
-*Presenter: Rohan · Lift-off · about 15s*
+*Shruti · Ignition · DNT*
 
-Then Self-Scale. Once listed, a DNT can use Redington's channel as a paid service: identify the right resellers, recruit two or three per region, engage them with packaged programmes, and manage the partners from onboarding to revenue.
+> That gap is our advantage. First, one contract and local billing across India, the Gulf, Africa, Turkey and South-East Asia, which no single peer offers. Second, channel as a service: we recruit and manage partners for a DNT, as a product, on our own partner platform. Third, we work with the hyperscalers, not against them; as an AWS authorised reseller we can route a deal through CloudQuarks or AWS Marketplace and still own the local relationship. Fourth, demand: RACE and our Experience Centres put DNTs in front of customers. And fifth, a gate that moves at startup speed.
 
-**Cue:** click to go to the next slide.
+**Note:** Our advantage follows directly from the gap on the previous slide.
 
-### 20. Orbit
-*Presenter: Meera · Orbit · about 9s*
+### 17. Value for the whole ecosystem
 
-I'm Meera. Orbit is where the ecosystem settles: categories, the live marketplace, revenue, two-way reach, the 200 target, and the ISV Tracker.
+*Rohan · Lift-off · DNT*
 
-**Stress:** 200
-**Cue:** click to go to the next slide.
+> I'm Rohan. Lift-off is where the ecosystem starts to pay off for everyone in it. A DNT signs once and reaches many markets, with partners recruited for it. Resellers get a catalogue of new AI solutions, with programmes, training and funding to sell them. Customers find proven, locally billed solutions, matched to their problem. Vendors and investors see their companies grow in new markets without opening new entities. And Redington becomes the orchestrator at the centre, with a catalogue that transacts and a channel that scales.
 
-### 21. Volume, plus must-haves
-*Presenter: Meera · Orbit · about 21s*
+### 18. How it works, module by module
 
-We sort DNTs two ways: horizontal or vertical, and good to have, better to have, or must-have. Volume comes from the first group; strategic value from the last. GoComet, in logistics, is a vertical must-have. Listing fees and channel services become new revenue, but only at volume, and no fee structure is final.
+*Rohan · Lift-off · DNT*
 
-**Cue:** click to go to the next slide.
+> Here is how it works. A DNT registers on the portal, signs its NDA and distribution agreement online, is vetted, and goes live on CloudQuarks. To scale, we are white-labelling Channlworks, a partner platform, as Redington's partner workspace. Channlworks runs the relationship: finding partners with AI search, inviting and onboarding them, programmes and training, deal registration and marketing funds. CloudQuarks runs the commerce: orders, billing and credit. The two connect through the same product code on both platforms. The board on the right shows where each module stands today.
 
-### 22. Where every DNT lands
-*Presenter: Meera · Orbit · about 21s*
+**Note:** Video placeholder: the full onboarding film will replace the preview. Module status is as of the SOP review on 4 December 2026; update it before the session.
 
-This is the marketplace where it all lands. On CloudQuarks a buyer searches by business problem, filters by category, and opens a DNT. With Try a Solution, they describe the problem in plain words, here real-time shipment visibility across the GCC, and get matched to the right DNT before any sales call.
+### 19. How we categorise, where every DNT lands
 
-**Cue:** click to go to the next slide.
+*Meera · Orbit · DNT*
 
-### 23. Local to global, global to local
-*Presenter: Meera · Orbit · about 15s*
+> I'm Meera. Every DNT lands in two places. First, a category. We sort companies by how they sell, horizontal across industries or vertical for one industry, and by how much they matter to us. Good to have is the volume base: useful tools that fill the catalogue, like Lockfy for workstation security or Swayam for assessments. Better to have are proven, mid-tier companies with regional demand, such as ZIWO's Arabic-first contact centre or Marmin's Gulf e-invoicing, and they get channel services as well. Must-have companies are strategic, like GoComet in logistics or Kore.ai for enterprise AI agents, and they get full go-to-market. Second, every DNT lands on CloudQuarks under a solution focus, where buyers search, and where RACE and our partners can find it.
 
-The ecosystem runs both ways. A DNT built in India, Singapore, Korea or Indonesia signs once and reaches the Middle East, Africa, Turkey and South Asia. And global ISVs enter each region through Redington's entities, billing and partners.
+**Note:** Examples are live CloudQuarks listings; their tier placement is illustrative.
 
-**Cue:** click to go to the next slide.
+### 20. Local to global, global to local
 
-### 24. Build to 200 DNTs
-*Presenter: Meera · Orbit · about 15s*
+*Meera · Orbit · DNT*
 
-Our target is two hundred DNTs. Platforms and processes are live, and seventy-seven companies are listed. With that volume, we can approach governments for grants, Singapore first. No deadline is set yet, and no grant is confirmed.
+> The ecosystem runs both ways. A DNT built in India, Singapore, Korea or Indonesia signs once and reaches the Middle East, Africa, Türkiye and South Asia. And global ISVs enter each region through Redington's entities, billing and partners. That two-way flow opens a third conversation: with ministries and government programmes. Governments are funding local technology, digital economies and sovereign AI. An ecosystem of vetted companies, crossing borders through one partner, is exactly what those programmes want to back, from export promotion for local companies to adoption grants for local buyers. We will start with Singapore, and no grant is confirmed yet.
 
-**Cue:** click to go to the next slide.
+**Note:** No grant is confirmed. Singapore first.
 
-### 25. Mention it on Telegram. It's tracked.
-*Presenter: Meera · Orbit · about 21s*
-
-Finally, how we keep track of every ISV. We built an ISV Tracker, and the team feeds it through a Telegram bot. Someone mentions an ISV in the Telegram chat, the bot captures it, and it lands straight in the tracker's pipeline. No forms to fill, and the pipeline is always current.
-
-**Cue:** click to go to the next slide.
-
----
 
 ## Close
 
-### 26. Thank you
-*Presenter: Aira · CEO, Conductor · about 16s*
+### 21. One engine, tracked end to end
 
-That was The New Age Orchestra. RACE and the Outcome Network create the demand and deliver the outcome, CloudQuarks transacts it, and Digital Native Technologies fill the catalogue. Thank you. Your agents stay on the line: ask any of us anything.
+*Aira · CEO · Conductor*
 
-**Cue:** end. Open the floor: the room can question any agent by name.
+> To sum up. RACE creates the demand: it is where customers see the future of their industry and partners build the stack. The Outcome Network turns that demand into delivered outcomes, through our centres. DNT fills the catalogue with digital native companies, onboarded digitally and scaled through our channel. And CloudQuarks transacts all of it. We track every step. Every ISV the team mentions on Telegram is captured by our bot and lands in the ISV Tracker, from intro call to NDA, to live on CloudQuarks, to the distribution agreement. Thank you. Your agents stay on the line: ask any of us anything.
+
+**Note:** The screenshot is the live ISV Tracker pipeline.
