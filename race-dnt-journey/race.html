@@ -1679,7 +1679,7 @@ try{var saved=JSON.parse(localStorage.getItem('orchestraVG2')||'null');if(saved)
 function voiceFor(key){var a=AG[key]||AG.aira;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
   var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
 var RATE={};
-function rateFor(key){return RATE[key]||1.2}
+function rateFor(key){return RATE[key]||1.15}
 var DEV=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
 var voiceSrc=DEV?'device':'none',devVoices=[];
 function loadDev(){if(DEV){try{devVoices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}catch(e){}}}
@@ -1708,7 +1708,7 @@ var LINECB={},RECENT=[],NAR=null;
 var CLIPS={};try{CLIPS=JSON.parse(($('#clips')||{}).textContent||'{}')}catch(e){}
 var HAS_CLIPS=Object.keys(CLIPS).length>0,clipBroken=false,clipFails=0,clipEl=null,clipStop=null,PREF={};
 function clipUrl(key,text){if(clipBroken||!HAS_CLIPS)return null;var f=CLIPS[key+'|'+String(text||'').trim()];return f?'audio/'+f:null}
-var CLIP_RATE=1.2;
+var CLIP_RATE=1.15;
 function clipEnsure(){if(!clipEl){clipEl=new Audio();clipEl.preload='auto';try{clipEl.preservesPitch=true;clipEl.mozPreservesPitch=true;clipEl.webkitPreservesPitch=true}catch(e){}clipEl.defaultPlaybackRate=CLIP_RATE;clipEl.addEventListener('play',function(){if(clipEl.playbackRate!==CLIP_RATE)clipEl.playbackRate=CLIP_RATE})}return clipEl}
 function prefetchClips(s){if(!s||!HAS_CLIPS)return;var k=s.dataset.agent||'aira';splitParts(s.dataset.say||'').forEach(function(t){var u=clipUrl(k,t);if(u&&!PREF[u]){PREF[u]=1;try{fetch(u).catch(function(){})}catch(e){}}})}
 function playClip(url,onstart){return new Promise(function(res,rej){var a=clipEnsure(),fin=false;
@@ -2087,24 +2087,56 @@ function offline(k,q){
 /* ---- live listening ---- */
 function heard(t){var h=$('#cvHeard');if(h)h.textContent=t?'“'+t+'”':''}
 
-/* ---- instant spoken cues: acted on the partial transcript, no thinking step ---- */
-var RXQ_WAIT=/^(wait|hold on|hold|stop|pause|one (minute|second|sec|moment)|just a (minute|second|moment)|a (minute|second|moment))\b/;
-var RXQ_GO=/^((please|ok|okay|yes|alright|sure|right) )?(go ahead|continue|carry on|go on|proceed|resume|keep going|you can (continue|go ahead|carry on|proceed))\b/;
-function qParse(t){var w=toks(t);for(var i=0;i<w.length;i++){var k=nameOf(w[i]);if(!k)continue;
-  var pre=w.slice(0,i).filter(function(x){return !FILL[x]});if(pre.length>1)continue;var post=w.slice(i+1).join(' ');
-  if(RXQ_WAIT.test(post))return {k:k,c:'wait',post:post};if(RXQ_GO.test(post))return {k:k,c:'go',post:post};return null}return null}
-function quickCmd(all){var q=qParse(all);if(!q)return false;if(isEcho(all))return false;
-  var rec=recentText(5000);if(rec&&overlap(toks(all),rec)>=0.8)return false;
-  CV.qLock=true;CV.qCmd=q.c;CV.qAt=Date.now();cancelAuto();
-  if(q.c==='wait')doPause(q.k);else doGo(q.k);return true}
-function doPause(k){interrupt();CV.mode='paused';CV.agent=k;convHide();HOLO.end();setHudAgent(k);var n=(AG[k]||AG.aira).name;toast(n+' paused. Say “'+n+', go ahead” to continue.')}
+/* ---- instant spoken cues: acted on the partial transcript, no thinking step ----
+   Read from the END of what the mic heard (the room mic also hears the agent, so a cue often
+   arrives glued to the agent's own words), and tolerant of misheard names and cue words
+   ("certain weight" = "Sachin, wait"). */
+var QALIAS={certain:'sachin',sachins:'sachin',satchin:'sachin',sachine:'sachin',suchin:'sachin',sachen:'sachin',sachan:'sachin',satin:'sachin',
+  'such in':'sachin','sach in':'sachin','sa chin':'sachin','such an':'sachin','sat chin':'sachin','so chin':'sachin',
+  mercy:'mansi',munsi:'mansi',mansy:'mansi',mancy:'mansi',mounsi:'mansi','man see':'mansi','mon see':'mansi','man si':'mansi',
+  jhanvi:'janvi',jahnvi:'janvi',jahnavi:'janvi',janavi:'janvi',johnvi:'janvi','john v':'janvi','jan v':'janvi','jaan vi':'janvi','john we':'janvi',
+  hardy:'hardik',hardick:'hardik',hardic:'hardik','hard ik':'hardik','heart ik':'hardik','hard dick':'hardik','hard eek':'hardik',
+  satwick:'satvik',satwik:'satvik',satvick:'satvik','sat vik':'satvik','sat vic':'satvik','sat week':'satvik','sat wick':'satvik',
+  era:'aira',ira:'aira',ayra:'aira',aria:'aira',ayira:'aira',aaira:'aira',
+  shooty:'shruti',shorty:'shruti',shruthi:'shruti',sruti:'shruti',shrutee:'shruti','shoe tea':'shruti',
+  rowan:'rohan',roan:'rohan',rohn:'rohan',
+  mira:'meera',mera:'meera',myra:'meera',meara:'meera'};
+var QW='wait|weight|weighed|wade|wate|waits|weights|hold on|hold up|hold it|hang on|hold|stop|pause|paws|one (minute|second|sec|moment)|just a (minute|second|sec|moment)|a (minute|second|sec|moment)';
+var QG='go ahead|go head|goahead|go ahed|continue|carry on|go on|proceed|resume|keep going|you can (continue|go ahead|carry on|proceed|go)';
+var RXQ_WAIT=new RegExp('^('+QW+')\\b');
+var RXQ_GO=new RegExp('^((please|ok|okay|yes|yeah|alright|sure|right|now) )?('+QG+'|go(?!\\s+(to|back|through|into)\\b))\\b');
+/* without a name the whole tail must be the cue, nothing else */
+var RXB_WAIT=/^((please|ok|okay|sorry) )?(wait|weight|wade|hold on|hold up|hang on|stop|pause|one (minute|second|sec|moment)|just a (minute|second|sec|moment))( (please|for (a|one) (minute|second|sec|moment)))?$/;
+var RXB_GO=new RegExp('^((please|ok|okay|yes|yeah|alright|sure|right|now) )?('+QG+'|go)( please)?$');
+var RXQ_ANY=new RegExp('\\b('+QW+'|'+QG+')\\b','g');
+function qName(w,i){var two=w[i+1]?w[i]+' '+w[i+1]:'';var k=two&&QALIAS[two];if(k&&AG[k])return {k:k,n:2};
+  k=nameOf(w[i])||QALIAS[w[i]];if(k&&AG[k])return {k:k,n:1};return null}
+/* named cue: the last agent name in the text that is followed by a cue word */
+function qParse(t){var w=toks(t);for(var i=w.length-1;i>=0;i--){var m=qName(w,i);if(!m)continue;var post=w.slice(i+m.n).join(' ');
+  if(RXQ_WAIT.test(post))return {k:m.k,c:'wait',post:post,tail:w.slice(i).join(' ')};
+  if(RXQ_GO.test(post))return {k:m.k,c:'go',post:post,tail:w.slice(i).join(' ')}}return null}
+/* bare cue: "go ahead" while paused, "wait" while an agent is talking */
+function qBare(t){var w=toks(t);for(var n=1;n<=6&&n<=w.length;n++){var s=w.slice(-n).filter(function(x){return !FILL[x]}).join(' ');if(!s)continue;
+    if(CV.mode==='paused'&&RXB_GO.test(s))return {k:CV.agent||speakerNow(),c:'go',post:s,tail:s};
+    if(isSpeaking()&&RXB_WAIT.test(s)){var rec=recentText(5000);if(rec&&overlap(toks(s),rec)>=0.99)return null;
+      return {k:(NAR&&NAR.s&&NAR.s.dataset.agent)||CV.agent||speakerNow(),c:'wait',post:s,tail:s}}}return null}
+function quickCmd(all){var q=qParse(all);
+  if(q){var rec=recentText(5000);if(isEcho(q.tail)||(rec&&overlap(toks(q.tail),rec)>=0.8))q=null}
+  var b=qBare(all);if(b&&(!q||b.c!==q.c))q=b;if(!q)return false;
+  var now=Date.now(),dup=CV.qCmd===q.c&&now-(CV.qAt||0)<2500;
+  CV.qLock=true;CV.qAt=now;if(dup)return true;CV.qCmd=q.c;cancelAuto();
+  if(q.c==='wait'){if(CV.mode==='paused'&&CV.agent===q.k)return true;doPause(q.k)}else doGo(q.k);return true}
+/* what was said after the last cue word, so "Sachin, wait, what about X?" still gets asked */
+function qAfter(t){var s=toks(t).join(' '),m,end=-1;RXQ_ANY.lastIndex=0;while((m=RXQ_ANY.exec(s)))end=m.index+m[0].length;
+  if(end<0)return s;return s.slice(end).replace(/^\s*(for )?(a |one )?(minute|second|moment|sec)\b/,'').replace(/^\s*please\b/,'').trim()}
+function doPause(k){interrupt();CV.mode='paused';CV.agent=k;convHide();HOLO.end();setHudAgent(k);var n=(AG[k]||AG.aira).name;toast(n+' paused. Say “go ahead” to continue.')}
 function doGo(k){if(CV.resume||CV.mode!=='idle'){resumeTalk(k);return}if(!isSpeaking())narrate(SL[cur])}
-function onPartial(e){var t=(e&&e.text)||'';if(!t)return;clearTimeout(CV.bufT);var all=(CV.buf+' '+t).trim();showHeard(all);if(CV.qLock)return;if(quickCmd(all))return;if(CV.autoT&&Date.now()-CV.autoAt>1500&&!isEcho(all))cancelAuto();if(CV.mode==='soft'||CV.mode==='hold')HOLO.heard(all);
+function onPartial(e){var t=(e&&e.text)||'';if(!t)return;clearTimeout(CV.bufT);var all=(CV.buf+' '+t).trim();showHeard(all);if(quickCmd(all))return;if(CV.qLock)return;if(CV.autoT&&Date.now()-CV.autoAt>1500&&!isEcho(all))cancelAuto();if(CV.mode==='soft'||CV.mode==='hold')HOLO.heard(all);
   if(CV.mode!=='soft'&&isSpeaking()){var c=findCall(all,20000);if(c){
     var rec=recentText(4500),nameEcho=new RegExp('\\b('+ALIAS[c.agent].split(' ').join('|')+')\\b').test(rec),rw=c.rest?c.rest.split(' '):[];
     if(!nameEcho||(rw.length>=2&&overlap(rw,rec)<0.5)){interrupt();CV.mode='soft';CV.agent=c.agent;setHudAgent(c.agent);showConv(c.agent);convQ('');convA('');convState('listen');HOLO.listen(c.agent,all)}}}}
-function onFinal(e){CV.buf+=' '+((e&&e.text)||'');clearTimeout(CV.bufT);CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?1100:650)}
-function flushBuf(){var t=CV.buf.trim();CV.buf='';showHeard('');var qd=CV.qLock;CV.qLock=false;if(qd){var q2=qParse(t);if(q2){var core=q2.post.replace(RXQ_WAIT,'').replace(RXQ_GO,'').replace(/^\s*(for )?(a |one )?(minute|second|moment|sec)\b/,'').trim();if(core.split(' ').filter(Boolean).length<3)return}}var wasSoft=CV.mode==='soft';if(!t){if(wasSoft)resumeTalk();return}
+function onFinal(e){CV.buf+=' '+((e&&e.text)||'');quickCmd(CV.buf.trim());clearTimeout(CV.bufT);CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?1100:650)}
+function flushBuf(){var t=CV.buf.trim();CV.buf='';showHeard('');var qd=CV.qLock;CV.qLock=false;if(!qd&&t&&quickCmd(t)){CV.qLock=false;qd=true}if(qd){if(qAfter(t).split(' ').filter(Boolean).length<3)return}var wasSoft=CV.mode==='soft';if(!t){if(wasSoft)resumeTalk();return}
   var ok=handleUtter(t);if(!ok&&wasSoft){if(isEcho(t))resumeTalk();else takeCall(CV.agent,t)}}
 function showHeard(t){var el=$('#liveHeard');if(el){el.textContent=t?'🎙 '+t:'';el.classList.toggle('on',!!t)}}
 function onDictState(e){
