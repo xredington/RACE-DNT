@@ -1,4 +1,6 @@
-import re, json, os
+import re, json, os, sys
+sys.path.insert(0,'/home/user/RACE-DNT/race-dnt-journey')
+from stage_mode import stage
 D='/home/user/RACE-DNT/race-dnt-journey'
 src=open(D+'/index.html').read()
 
@@ -49,7 +51,7 @@ def cover(kind):
       '    <p class="covs">%s</p>\n'
       '    <div class="cchips">%s</div>\n'
       '    <div class="beginrow"><button class="begin" type="button" id="brand">Start <span>→</span></button></div>\n'
-      '    <p class="covh">Your agents sit in the bar below. Say a name, click one, press ✋ or type a question, and they answer.</p>\n'
+      '    <p class="covh">Press Start or your clicker. Say “Name, wait” to stop an agent, “Name, go ahead” to continue, or ask any agent by name. F for full screen.</p>\n'
       '  </div>\n</section>\n')%(cls,say,title,sub,ch)
 
 QCSS='''
@@ -110,6 +112,7 @@ def build(kind):
     h=R(h,'"janvi": "','"janvi": "BET 2, RACE VIRTUAL COE (Janvi presents this slide, after the film): from a customer\'s idea to a working prototype, at pace. One portal, three journeys, one route to AI impact. Channel partners: build pace, enable, co-sell; a repeatable AI practice using playbooks, saved blueprints, Redington enablement and co-selling; outcome, a customer-ready AI offer. Enterprise customers: discover, assess, plan; choose an outcome, assess readiness, create a private downloadable AI plan with security and data guardrails; outcome, a clear path to a governed first pilot. Innovators, OEMs and ISVs: showcase, engage, grow; publish approved content, appear in blueprints, reach local partners, measure interest through analytics; outcome, an industry-led route to market. Why it matters: most AI initiatives stall between idea and proof; partners can sell AI without in-house depth; each prototype pulls through compute, cloud and services. What it needs: a sandbox (GPUs, cloud, OEM models, test data), AI engineers and data scientists, reusable accelerators and demo agents. Investment and payback figures are not yet set; do not quote any.'+KPITXT+' ')
     # move crew into the bottom bar
     h=R(h,"(function buildCrew(){","if(QUIET){var _hud=document.getElementById('hud'),_cr=document.getElementById('crew');if(_hud&&_cr)_hud.insertBefore(_cr,_hud.firstChild)}\n(function buildCrew(){")
+    h=stage(h,R)
     # prune clips to lines that still exist
     m=re.search(r'(<script type="application/json" id="clips">)(.*?)(</script>)',h,re.S)
     clips=json.loads(m.group(2))
@@ -124,6 +127,10 @@ def build(kind):
         in_all=any(sent in x for x in allsay)
         in_kept=any(sent in x for x in kept_says)
         if (not in_all) or in_kept: nc[k]=v
+    xp='/home/user/RACE-DNT/race-dnt-journey/extra_clips.json'
+    if os.path.exists(xp):
+        for k,v in json.load(open(xp)).items():
+            if os.path.exists(D+'/audio/'+v): nc[k]=v
     h=h[:m.start(2)]+json.dumps(nc,ensure_ascii=False,separators=(',',':'))+h[m.end(2):]
     out=D+'/%s.html'%kind
     open(out,'w').write(h)
