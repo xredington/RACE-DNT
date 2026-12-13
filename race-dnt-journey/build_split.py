@@ -17,13 +17,22 @@ s_video=find('data-hold="video"')
 s_dash=find('Where we lead, <em>where we must move</em>')
 dnt=[s for s in secs if s.startswith('<section class="slide dnt"')]
 assert len(dnt)==10,len(dnt)
+ON=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/on_slides.html').read(),re.S);assert len(ON)==2
+ONCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/on.css').read()
+BET=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/bet.html').read().strip()
+BETCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/bet.css').read()
+KPIS=[('i-target','Reach: traffic to lead to adoption'),('i-spark','Idea leads per quarter'),('i-clock','Activation: days from idea to prototype (time to value)'),('i-zap','Solution experiments and PoCs run'),('i-rocket','PoC-to-production rate'),('i-coins','Pull-through revenue per prototype'),('i-users','Technical enablement: trainings conducted')]
+kli=''.join('<li><svg class="ic"><use href="#%s"/></svg><span>%s</span></li>'%k for k in KPIS)
+s_dash=re.sub(r'<div class="xl next" data-at="4">.*?</ol></div>','<div class="xl next kpi" data-at="4"><div class="xlh">KPIs we track</div><ul>'+kli+'</ul></div>',s_dash,flags=re.S)
+s_dash=re.sub(r'So our next moves are clear\..*?ninety-day roadmap\.','And this is how we measure RACE: reach from traffic to lead to adoption, idea leads each quarter, days from idea to prototype, experiments and PoCs run, the PoC-to-production rate, pull-through revenue per prototype, and the technical trainings we run.',s_dash,flags=re.S)
+assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 def cover(kind):
     if kind=='race':
-        say="This is RACE, the Redington AI Centre of Excellence. Three slides: what RACE is, the film, and where we stand against our peers. Ask any of us a question at any time."
+        say="This is RACE, the Redington AI Centre of Excellence. What RACE is, the film, how the Outcome Network works, and where we stand against our peers. Ask any of us a question at any time."
         title='RACE'; sub='Redington AI Centre of Excellence'
-        chips=[('i-hub','What RACE is'),('i-rocket','RACE in action'),('i-chart','Where we lead, where we move')]
+        chips=[('i-hub','What RACE is'),('i-rocket','RACE in action'),('i-target','The Outcome Network'),('i-chart','Where we lead')]
         cls='slide home on cover'
     else:
         say="This is DNT, Digital Native Technologies. Why we renamed ISVs as DNTs, the market, how a DNT lifts off on CloudQuarks, and where it lands. Ask any of us a question at any time."
@@ -70,10 +79,13 @@ body.quiet #cap .qh b{color:#fff}
 
 def build(kind):
     h=src
-    slides=[cover(kind)]+([s_origin,s_video,s_dash] if kind=='race' else dnt)
+    slides=[cover(kind)]+([s_origin,s_video,BET]+ON+[s_dash] if kind=='race' else dnt)
     h=h[:start]+'<!-- ================= SLIDES ================= -->\n'+'\n\n'.join(slides)+'\n'+h[end:]
     h=R(h,'<title>RACE and DNT Journey</title>','<title>%s · Redington</title>'%('RACE' if kind=='race' else 'DNT'))
-    h=R(h,'</style>',QCSS+'</style>')
+    h=R(h,'</style>',QCSS+ONCSS+BETCSS+'</style>')
+    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl';")
+    crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
+    h=R(h,"(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(","(function buildCrew(){var c=$('#crew');if(!c)return;var CREW="+json.dumps(crew)+";Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(")
     h=R(h,'<canvas id="bg" aria-hidden="true"></canvas>','<script>document.body.classList.add("quiet")</script>\n<canvas id="bg" aria-hidden="true"></canvas>')
     # engine patches
     h=R(h,'var cur=0,auto=false,voiceOn=true,timer=null,speakTok=0','var cur=0,auto=false,voiceOn=true,timer=null,speakTok=0,QUIET=document.body.classList.contains(\'quiet\'),narrOn=false')
@@ -92,6 +104,10 @@ def build(kind):
     h=R(h,"Click ORCHESTRA to begin.","Press Start.")
     h=R(h,"setCap('Press <b>Begin</b> to start.')","setCap('Press <b>Start</b>.')")
     h=R(h,'<span class="crl">YOUR AGENTS</span>','<span class="crl">AGENTS</span>')
+    KPITXT=' RACE KPIs (Bet 2, Virtual CoE), the measures on the scorecard slide: reach, traffic to lead to adoption; idea leads per quarter; activation, days from idea to prototype (time to value); solution experiments and PoCs run; PoC-to-production rate; pull-through revenue per prototype; technical enablement, trainings conducted. The NVIDIA and Microsoft environments are no longer on the list of next moves; do not present them as planned.'
+    h=R(h,'Add NVIDIA and Microsoft AI environments beside Oracle, AWS, Cisco; ','')
+    h=R(h,'Package Build Zone blueprints as partner-led workshops with 90-day roadmaps.','Package Build Zone blueprints as partner-led workshops with 90-day roadmaps.'+KPITXT)
+    h=R(h,'"janvi": "','"janvi": "BET 2, RACE VIRTUAL COE (Janvi presents this slide, after the film): from a customer\'s idea to a working prototype, at pace. One portal, three journeys, one route to AI impact. Channel partners: build pace, enable, co-sell; a repeatable AI practice using playbooks, saved blueprints, Redington enablement and co-selling; outcome, a customer-ready AI offer. Enterprise customers: discover, assess, plan; choose an outcome, assess readiness, create a private downloadable AI plan with security and data guardrails; outcome, a clear path to a governed first pilot. Innovators, OEMs and ISVs: showcase, engage, grow; publish approved content, appear in blueprints, reach local partners, measure interest through analytics; outcome, an industry-led route to market. Why it matters: most AI initiatives stall between idea and proof; partners can sell AI without in-house depth; each prototype pulls through compute, cloud and services. What it needs: a sandbox (GPUs, cloud, OEM models, test data), AI engineers and data scientists, reusable accelerators and demo agents. Investment and payback figures are not yet set; do not quote any.'+KPITXT+' ')
     # move crew into the bottom bar
     h=R(h,"(function buildCrew(){","if(QUIET){var _hud=document.getElementById('hud'),_cr=document.getElementById('crew');if(_hud&&_cr)_hud.insertBefore(_cr,_hud.firstChild)}\n(function buildCrew(){")
     # prune clips to lines that still exist
