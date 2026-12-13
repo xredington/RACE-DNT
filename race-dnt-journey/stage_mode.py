@@ -86,8 +86,8 @@ def stage(h, R):
     h = R(h, "document.addEventListener('pointerdown',function(e){",
              "document.addEventListener('pointerdown',function(e){if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}")
     # agents speak about 9% faster
-    h = R(h, "var CLIP_RATE=1.1;", "var CLIP_RATE=1.15;")
-    h = R(h, "function rateFor(key){return RATE[key]||1.1}", "function rateFor(key){return RATE[key]||1.15}")
+    h = R(h, "var CLIP_RATE=1.1;", "var CLIP_RATE=1.1;")
+    h = R(h, "function rateFor(key){return RATE[key]||1.1}", "function rateFor(key){return RATE[key]||1.1}")
     # instant cues
     h = R(h, "function onFinal(e){CV.buf+=(e&&e.text)||'';", "function onFinal(e){CV.buf+=' '+((e&&e.text)||'');quickCmd(CV.buf.trim());")
     h = R(h, "function onPartial(e){", QUICK_JS + "function onPartial(e){")

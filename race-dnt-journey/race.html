@@ -1853,7 +1853,7 @@ try{var saved=JSON.parse(localStorage.getItem('orchestraVG2')||'null');if(saved)
 function voiceFor(key){var a=AG[key]||AG.aira;var pool=VOICES.filter(function(v){return VG[v]===a.g});if(!pool.length)pool=VOICES;
   var same=Object.keys(AG).filter(function(k){return AG[k].g===a.g});return pool[same.indexOf(key)%pool.length]}
 var RATE={};
-function rateFor(key){return RATE[key]||1.15}
+function rateFor(key){return RATE[key]||1.1}
 var DEV=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
 var voiceSrc=DEV?'device':'none',devVoices=[];
 function loadDev(){if(DEV){try{devVoices=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)})}catch(e){}}}
@@ -1882,7 +1882,7 @@ var LINECB={},RECENT=[],NAR=null;
 var CLIPS={};try{CLIPS=JSON.parse(($('#clips')||{}).textContent||'{}')}catch(e){}
 var HAS_CLIPS=Object.keys(CLIPS).length>0,clipBroken=false,clipFails=0,clipEl=null,clipStop=null,PREF={};
 function clipUrl(key,text){if(clipBroken||!HAS_CLIPS)return null;var f=CLIPS[key+'|'+String(text||'').trim()];return f?'audio/'+f:null}
-var CLIP_RATE=1.15;
+var CLIP_RATE=1.1;
 function clipEnsure(){if(!clipEl){clipEl=new Audio();clipEl.preload='auto';try{clipEl.preservesPitch=true;clipEl.mozPreservesPitch=true;clipEl.webkitPreservesPitch=true}catch(e){}clipEl.defaultPlaybackRate=CLIP_RATE;clipEl.addEventListener('play',function(){if(clipEl.playbackRate!==CLIP_RATE)clipEl.playbackRate=CLIP_RATE})}return clipEl}
 function prefetchClips(s){if(!s||!HAS_CLIPS)return;var k=s.dataset.agent||'aira';splitParts(s.dataset.say||'').forEach(function(t){var u=clipUrl(k,t);if(u&&!PREF[u]){PREF[u]=1;try{fetch(u).catch(function(){})}catch(e){}}})}
 function playClip(url,onstart){return new Promise(function(res,rej){var a=clipEnsure(),fin=false;
