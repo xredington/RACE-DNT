@@ -53,6 +53,9 @@ def stage(h, R):
              "addEventListener('keydown',function(e){\n  var inField=e.target.closest&&e.target.closest('input,textarea');\n  if(e.key==='F5'||(!inField&&(e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey)){e.preventDefault();toggleFS();return}\n  if(QUIET&&dict&&!CV.live&&!CV.autoLive){CV.autoLive=true;toggleLive()}\n  cancelAuto();")
     h = R(h, "document.addEventListener('pointerdown',function(e){",
              "document.addEventListener('pointerdown',function(e){if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}")
+    # agents speak about 9% faster
+    h = R(h, "var CLIP_RATE=1.1;", "var CLIP_RATE=1.2;")
+    h = R(h, "function rateFor(key){return RATE[key]||1.1}", "function rateFor(key){return RATE[key]||1.2}")
     # instant cues
     h = R(h, "function onFinal(e){CV.buf+=(e&&e.text)||'';", "function onFinal(e){CV.buf+=' '+((e&&e.text)||'');")
     h = R(h, "function onPartial(e){", QUICK_JS + "function onPartial(e){")
