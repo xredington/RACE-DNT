@@ -19,15 +19,17 @@ s_video=find('data-hold="video"')
 s_dash=find('Where we lead, <em>where we must move</em>')
 dnt=[s for s in secs if s.startswith('<section class="slide dnt"')]
 assert len(dnt)==10,len(dnt)
-ON=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/on_slides.html').read(),re.S);assert len(ON)==2
+ON=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_on.html').read(),re.S);assert len(ON)==2
 ONCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/on.css').read()
-BET=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/bet.html').read().strip()
+BET=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_bet.html').read().strip()
 BETCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/bet.css').read()
 KPIS=[('i-target','Reach: traffic to lead to adoption'),('i-spark','Idea leads per quarter'),('i-clock','Activation: days from idea to prototype (time to value)'),('i-zap','Solution experiments and PoCs run'),('i-rocket','PoC-to-production rate'),('i-coins','Pull-through revenue per prototype'),('i-users','Technical enablement: trainings conducted')]
 kli=''.join('<li><svg class="ic"><use href="#%s"/></svg><span>%s</span></li>'%k for k in KPIS)
 s_dash=re.sub(r'<div class="xl next" data-at="4">.*?</ol></div>','<div class="xl next kpi" data-at="4"><div class="xlh">KPIs we track</div><ul>'+kli+'</ul></div>',s_dash,flags=re.S)
 s_dash=re.sub(r'So our next moves are clear\..*?ninety-day roadmap\.','And this is how we measure RACE: reach from traffic to lead to adoption, idea leads each quarter, days from idea to prototype, experiments and PoCs run, the PoC-to-production rate, pull-through revenue per prototype, and the technical trainings we run.',s_dash,flags=re.S)
 assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
+s_dash=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dash.html').read().strip()
+V22CSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22.css').read()
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 def cover(kind):
@@ -84,8 +86,9 @@ def build(kind):
     slides=[cover(kind)]+([s_origin,s_video,BET]+ON+[s_dash] if kind=='race' else dnt)
     h=h[:start]+'<!-- ================= SLIDES ================= -->\n'+'\n\n'.join(slides)+'\n'+h[end:]
     h=R(h,'<title>RACE and DNT Journey</title>','<title>%s · Redington</title>'%('RACE' if kind=='race' else 'DNT'))
-    h=R(h,'</style>',QCSS+ONCSS+BETCSS+'</style>')
-    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl';")
+    h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+'</style>')
+    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi';")
+    h=R(h,"s._sync=false;if(items.some(","s._sync=false;$$('[data-at]',s).forEach(function(el){el.classList.remove('seen','lit')});if(items.some(")
     crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
     h=R(h,"(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(","(function buildCrew(){var c=$('#crew');if(!c)return;var CREW="+json.dumps(crew)+";Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(")
     h=R(h,'<canvas id="bg" aria-hidden="true"></canvas>','<script>document.body.classList.add("quiet")</script>\n<canvas id="bg" aria-hidden="true"></canvas>')
