@@ -35,13 +35,14 @@ assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
 s_dash=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dash.html').read().strip()
 V22CSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22.css').read()
 V22CSS+=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.css').read()
-V22CSS+=open(SP+'v22_meera.css').read()+open(SP+'v22_origin.css').read()
+V22CSS+=open(SP+'v22_meera.css').read()+open(SP+'v22_origin.css').read()+open(SP+'v22_status.css').read()
 D22=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.html').read(),re.S);assert len(D22)==4
 assert 'What held the <em>ISV motion</em>' in dnt[1] and 'marketplaces</em>' in dnt[2] and 'one gap' in dnt[4] and 'module by module' in dnt[7]
 ORIGIN=open(SP+'v22_origin.html').read().strip()
 MEERA=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_meera.html').read(),re.S)[0]
 assert 'Real companies' in dnt[8] and 'Local to global' in dnt[9]
-dnt=[dnt[0],D22[0],D22[1],dnt[3],D22[2],MEERA,D22[3]]
+STATUS=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_status.html').read(),re.S)[0]
+dnt=[dnt[0],D22[0],STATUS,D22[1],dnt[3],D22[2],MEERA,D22[3]]
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 AGC={'aira':('Aira','#3B4C7A','CEO'),'sachin':('Sachin','#4A5E96','Origin'),'mansi':('Mansi','#5B5F95','Capability study'),'janvi':('Janvi','#6A5A86','Virtual CoE'),'hardik':('Hardik','#7A6A4E','Outcome Network'),'shruti':('Shruti','#2F7A68','Why DNT, the market'),'rohan':('Rohan','#2F6E7A','Where we are'),'meera':('Meera','#6E7A44','Real companies, reach')}
