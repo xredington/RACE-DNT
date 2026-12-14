@@ -30,6 +30,10 @@ s_dash=re.sub(r'So our next moves are clear\..*?ninety-day roadmap\.','And this 
 assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
 s_dash=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dash.html').read().strip()
 V22CSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22.css').read()
+V22CSS+=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.css').read()
+D22=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.html').read(),re.S);assert len(D22)==4
+assert 'What held the <em>ISV motion</em>' in dnt[1] and 'marketplaces</em>' in dnt[2] and 'one gap' in dnt[4] and 'module by module' in dnt[7]
+dnt=[dnt[0],D22[0],D22[1],dnt[3],D22[2],dnt[8],dnt[9],D22[3]]
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 def cover(kind):
@@ -87,7 +91,7 @@ def build(kind):
     h=h[:start]+'<!-- ================= SLIDES ================= -->\n'+'\n\n'.join(slides)+'\n'+h[end:]
     h=R(h,'<title>RACE and DNT Journey</title>','<title>%s · Redington</title>'%('RACE' if kind=='race' else 'DNT'))
     h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+'</style>')
-    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi';")
+    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi,.bnc>.bnp,.bnc>.bnf,.mkl>.card,.mkl>.mkb,.mk2>.mkx,.pt>.ptr,.pfoot>div,.cll>div,.cl2>.clm';")
     h=R(h,"s._sync=false;if(items.some(","s._sync=false;$$('[data-at]',s).forEach(function(el){el.classList.remove('seen','lit')});if(items.some(")
     crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
     h=R(h,"(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(","(function buildCrew(){var c=$('#crew');if(!c)return;var CREW="+json.dumps(crew)+";Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(")
