@@ -1,0 +1,15 @@
+/* RACE: three problems + the film */
+.or2{display:grid!important;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;width:100%;align-items:center}
+.orl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.orr{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:9px 12px;display:flex;flex-direction:column;gap:7px}
+.orp,.ora{display:flex;gap:10px;align-items:center}
+.orp b{display:block;font-size:13px;color:#E9C987}
+.ora b{display:block;font:800 15px var(--f-display)}
+.orp small,.ora small{display:block;font-size:11.5px;color:var(--dim)}
+.orp .ic{color:#D8B76A}
+.ora{padding-top:7px;border-top:1px dashed var(--line);transition:opacity .5s}
+.ora:not(.seen){opacity:.18}
+.v22 .ora.lit{outline:none}
+.orv{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.orv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ort{position:absolute;left:10px;top:10px;z-index:2;font:700 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(5,8,22,.75);border:1px solid var(--line);color:#C9D2EA;pointer-events:none}

@@ -1,0 +1,28 @@
+/* Meera: real companies, both ways */
+.mm{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px;width:100%;align-items:stretch}
+.mml,.mmrt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mmk{display:block;font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#D8B76A;margin-bottom:7px}
+.mmland{border-radius:14px;padding:10px 14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mmland>div{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;white-space:nowrap}
+.mmland b{font-size:11.5px;padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.mmland b.hi{border-color:rgba(79,174,140,.55);background:rgba(79,174,140,.14);color:#CFEFE2}
+.mmland i{font-style:normal;color:var(--dim)}
+.mmr{border-radius:14px;padding:11px 14px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px}
+.mmr.must{border-color:rgba(79,174,140,.55);background:linear-gradient(160deg,rgba(79,174,140,.13),rgba(79,174,140,.03))}
+.mmt{display:flex;align-items:baseline;gap:10px}
+.mmt b{font:800 17px var(--f-display)}
+.mmt small{font-size:11.5px;color:var(--dim)}
+.mmx{display:flex;flex-wrap:wrap;gap:5px}
+.mmx span{font-size:11.5px;font-weight:700;padding:4px 7px;white-space:nowrap;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.mmx em{font:600 9px var(--f-mono);font-style:normal;color:#D8B76A;margin-left:4px}
+.mmg{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:232px;flex:1;background:#050816}
+.mmg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mmgc{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(3,5,16,.92) 45%)}
+.mmgc b{display:block;font:800 16px var(--f-display);margin-bottom:3px}
+.mmgc span{display:block;font-size:11.5px;color:#C9D2EA;line-height:1.35}
+.mmf{border-radius:14px;padding:11px 14px;border:1px solid rgba(201,165,90,.35);background:rgba(201,165,90,.05)}
+.mmf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mmf3 div{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.mmf3 small{display:block;font:700 9.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#D8B76A;margin-bottom:3px}
+.mmf3 b{font-size:13px}
+.mmsg{margin:8px 0 0;font-size:12px;color:#E9C987}

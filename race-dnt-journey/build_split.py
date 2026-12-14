@@ -2,6 +2,7 @@ import re, json, os, sys
 sys.path.insert(0,'/home/user/RACE-DNT/race-dnt-journey')
 from stage_mode import stage
 D='/home/user/RACE-DNT/race-dnt-journey'
+SP='/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/'
 src=open(D+'/index.html').read()
 
 def R(h,a,b,cnt=1):
@@ -22,6 +23,9 @@ assert len(dnt)==10,len(dnt)
 ON=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_on.html').read(),re.S);assert len(ON)==2
 ONCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/on.css').read()
 BET=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_bet.html').read().strip()
+BET=BET.replace('data-say="Our bet is','data-say="I\'m Janvi. Our bet is',1)
+assert "I'm Janvi. Our bet" in BET
+BET=re.sub(r'data-(at|seen)="(\d+)"',lambda m:'data-%s="%d"'%(m.group(1),int(m.group(2))+1),BET)
 BETCSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/bet.css').read()
 KPIS=[('i-target','Reach: traffic to lead to adoption'),('i-spark','Idea leads per quarter'),('i-clock','Activation: days from idea to prototype (time to value)'),('i-zap','Solution experiments and PoCs run'),('i-rocket','PoC-to-production rate'),('i-coins','Pull-through revenue per prototype'),('i-users','Technical enablement: trainings conducted')]
 kli=''.join('<li><svg class="ic"><use href="#%s"/></svg><span>%s</span></li>'%k for k in KPIS)
@@ -31,9 +35,13 @@ assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
 s_dash=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dash.html').read().strip()
 V22CSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22.css').read()
 V22CSS+=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.css').read()
+V22CSS+=open(SP+'v22_meera.css').read()+open(SP+'v22_origin.css').read()
 D22=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.html').read(),re.S);assert len(D22)==4
 assert 'What held the <em>ISV motion</em>' in dnt[1] and 'marketplaces</em>' in dnt[2] and 'one gap' in dnt[4] and 'module by module' in dnt[7]
-dnt=[dnt[0],D22[0],D22[1],dnt[3],D22[2],dnt[8],dnt[9],D22[3]]
+ORIGIN=open(SP+'v22_origin.html').read().strip()
+MEERA=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_meera.html').read(),re.S)[0]
+assert 'Real companies' in dnt[8] and 'Local to global' in dnt[9]
+dnt=[dnt[0],D22[0],D22[1],dnt[3],D22[2],MEERA,D22[3]]
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 def cover(kind):
@@ -87,11 +95,11 @@ body.quiet #cap .qh b{color:#fff}
 
 def build(kind):
     h=src
-    slides=[cover(kind)]+([s_origin,s_video,BET]+ON+[s_dash] if kind=='race' else dnt)
+    slides=[cover(kind)]+([ORIGIN,BET]+ON+[s_dash] if kind=='race' else dnt)
     h=h[:start]+'<!-- ================= SLIDES ================= -->\n'+'\n\n'.join(slides)+'\n'+h[end:]
     h=R(h,'<title>RACE and DNT Journey</title>','<title>%s · Redington</title>'%('RACE' if kind=='race' else 'DNT'))
     h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+'</style>')
-    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi,.bnc>.bnp,.bnc>.bnf,.mkl>.card,.mkl>.mkb,.mk2>.mkx,.pt>.ptr,.pfoot>div,.cll>div,.cl2>.clm';")
+    h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi,.bnc>.bnp,.bnc>.bnf,.mkl>.card,.mkl>.mkb,.mk2>.mkx,.pt>.ptr,.pfoot>div,.cll>div,.cl2>.clm,.mml>.mmland,.mml>.mmr,.mmrt>.mmg,.mmrt>.mmf';")
     h=R(h,"s._sync=false;if(items.some(","s._sync=false;$$('[data-at]',s).forEach(function(el){el.classList.remove('seen','lit')});if(items.some(")
     crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
     h=R(h,"(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(","(function buildCrew(){var c=$('#crew');if(!c)return;var CREW="+json.dumps(crew)+";Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(")
@@ -102,12 +110,18 @@ def build(kind):
     h=R(h,"function modById(id){","var MODS=MODS0.filter(function(m){return !!document.querySelector('.slide[data-mod=\"'+m.id+'\"]')});\nfunction modById(id){")
     h=R(h,"function narrate(s,from,lead){\n  var say=s.dataset.say||'';if(!say)return;",
           "var QHINT='<span class=\"qh\">Ask any agent: <b>say a name</b>, click one, press <b>✋</b> or type below.</span>';\nfunction narrate(s,from,lead){\n  if(QUIET&&!narrOn){NAR=null;setCap(QHINT);return}\n  var say=s.dataset.say||'';if(!say)return;")
-    h=R(h,"  if(!opts.silent)narrate(s);\n}","  if(!opts.silent)narrate(s);\n  if(QUIET&&!narrOn&&s.dataset.hold==='video'&&!opts.keep)timer=setTimeout(function(){if(SL[cur]===s)playFilm(s)},900);\n}")
+    h=R(h,"  if(!opts.silent)narrate(s);\n}","  if(!opts.silent)narrate(s);\n  if(QUIET&&!narrOn&&s.dataset.hold==='video'&&!opts.keep&&!s.querySelector('[data-at]'))timer=setTimeout(function(){if(SL[cur]===s)playFilm(s)},900);\n}")
     h=R(h,"function split(){","function split(){if(QUIET){go(1);return}")
     h=R(h,"if(r.idx==null){next();return}","if(r.idx==null){if(!QUIET)next();return}")
+    # fill the screen: content keeps its 16:9 shape; each slide's background stretches to the window edges, so there are no bars
+    h=R(h,"function fit(){var vp=$('#viewport');var k=Math.min(vp.clientWidth/1280,vp.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';}",
+          "function fit(){var vp=$('#viewport'),W=vp.clientWidth,H=vp.clientHeight;var k=Math.min(W/1280,H/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';stage.style.setProperty('--ex',Math.ceil((W/k-1280)/2+2)+'px');stage.style.setProperty('--ey',Math.ceil((H/k-720)/2+2)+'px')}")
+    h=R(h,'</style>','.slide:before,.slide:after{inset:calc(-1*var(--ey,0px)) calc(-1*var(--ex,0px))!important}.bgv{inset:calc(-30px - var(--ey,0px)) calc(-30px - var(--ex,0px))!important}</style>')
+    h=R(h,"function playFilm(s){var v=$('#wt');if(!v)return;","function playFilm(s){var v=$('#wt');if(!v)return;SL[cur]._filmed=true;")
+    h=R(h,"s._sync=false;$$('[data-at]',s)","s._sync=false;s._filmed=false;$$('[data-at]',s)")
     # click-to-build: each click / next key reveals the next block of a step-by-step slide, whether or not the agent is talking; muted = click only
     h=R(h,"if(!s._sync)syncLit(s,","if(!s._sync&&!(QUIET&&!narrOn))syncLit(s,",2)
-    h=R(h,"function next(){var s=SL[cur];","function stepBuild(s){if(!s.classList.contains('v22'))return false;var un=$$('[data-at]',s).filter(function(el){return !el.classList.contains('seen')});if(!un.length)return false;var th=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));s._sync=true;spot.forEach(clearTimeout);spot=[];syncLit(s,th);return true}\nfunction next(){var s=SL[cur];if(stepBuild(s))return;")
+    h=R(h,"function next(){var s=SL[cur];","function stepBuild(s){if(!s.classList.contains('v22'))return false;var un=$$('[data-at]',s).filter(function(el){return !el.classList.contains('seen')});if(!un.length)return false;var th=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));s._sync=true;spot.forEach(clearTimeout);spot=[];syncLit(s,th);return true}\nfunction next(){var s=SL[cur];if(stepBuild(s))return;if(s.dataset.hold==='video'&&s.querySelector('[data-at]')&&!s._filmed){playFilm(s);return}")
     h=R(h,"acc+=pt.split(/\\s+/).length*330})","acc+=pt.split(/\\s+/).length*(QUIET&&!narrOn?70:330)})")
     h=R(h,"$('#bVoice').addEventListener('click',function(){",
           "$('#bVoice').addEventListener('click',function(){if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}")
