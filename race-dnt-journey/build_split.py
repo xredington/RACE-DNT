@@ -42,7 +42,7 @@ ORIGIN=open(SP+'v22_origin.html').read().strip()
 MEERA=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_meera.html').read(),re.S)[0]
 assert 'Real companies' in dnt[8] and 'Local to global' in dnt[9]
 STATUS=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_status.html').read(),re.S)[0]
-CO={'mh':['Kore.ai','Dynatrace'],'mv':['GoComet','VeriPark'],'bh':['ZIWO','Marmin','Octane HRMS'],'bv':['Ken42'],'gh':['Lockfy','Swayam','signNow'],'gv':['inPiazza']}
+CO={'mh':['Infopercept','Dynatrace'],'mv':['GoComet','VeriPark'],'bh':['ZIWO','Marmin','Octane HRMS'],'bv':['Ken42'],'gh':['Lockfy','Swayam','signNow'],'gv':['inPiazza']}
 def _co(k):return '<span class="xco">'+''.join('<b>%s</b>'%x for x in CO[k])+'</span>'
 R0=dnt[0]
 for old,k in [('Category anchors: AI agents, security, observability','mh'),('Industry anchors: banking, logistics','mv'),('Proven regional tools: contact centre, e-invoicing, HR','bh'),('Industry apps with regional demand: education','bv'),('Everyday tools: e-sign, assessments, endpoint security','gh'),('Niche industry apps: hospitality, retail','gv')]:
@@ -150,8 +150,8 @@ def build(kind):
     h=R(h,"if(r.idx==null){next();return}","if(r.idx==null){if(!QUIET)next();return}")
     # fill the screen: content keeps its 16:9 shape; each slide's background stretches to the window edges, so there are no bars
     h=R(h,"function fit(){var vp=$('#viewport');var k=Math.min(vp.clientWidth/1280,vp.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';}",
-          "function fit(){var vp=$('#viewport'),W=vp.clientWidth,H=vp.clientHeight;var k=Math.min(W/1280,H/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';stage.style.setProperty('--ex',Math.ceil((W/k-1280)/2+2)+'px');stage.style.setProperty('--ey',Math.ceil((H/k-720)/2+2)+'px')}")
-    h=R(h,'</style>','.slide:before,.slide:after{inset:calc(-1*var(--ey,0px)) calc(-1*var(--ex,0px))!important}.bgv{inset:calc(-30px - var(--ey,0px)) calc(-30px - var(--ex,0px))!important}</style>')
+          "function fit(){var vp=$('#viewport'),W=vp.clientWidth,H=vp.clientHeight;var k=Math.min(W/1280,H/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';}")
+    h=R(h,'</style>','#viewport{background:#000}#stage{overflow:hidden;background:var(--bg,#0B0F1A);box-shadow:0 0 0 1px rgba(255,255,255,.06)}</style>')
     h=R(h,"function playFilm(s){var v=$('#wt');if(!v)return;","function playFilm(s){var v=$('#wt');if(!v)return;SL[cur]._filmed=true;")
     h=R(h,"s._sync=false;$$('[data-at]',s)","s._sync=false;s._filmed=false;$$('[data-at]',s)")
     # click-to-build: each click / next key reveals the next block of a step-by-step slide, whether or not the agent is talking; muted = click only
@@ -192,6 +192,7 @@ def build(kind):
             if os.path.exists(D+'/audio/'+v): nc[k]=v
     h=h[:m.start(2)]+json.dumps(nc,ensure_ascii=False,separators=(',',':'))+h[m.end(2):]
     out=D+'/%s.html'%kind
+    h=h.replace('Kore.ai (H)','Infopercept (H)').replace('Kore.ai (governed enterprise AI agents)','Infopercept (cybersecurity and managed security services)').replace("'mh':['Kore.ai'","'mh':['Infopercept'")
     open(out,'w').write(h)
     assets=set(re.findall(r'(?:img|audio)/[\w./-]+?\.(?:jpg|jpeg|png|webp|svg|mp4|mp3|gif)',h))
     assets|={'audio/'+v for v in nc.values()}
