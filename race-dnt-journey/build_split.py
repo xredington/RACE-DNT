@@ -44,6 +44,33 @@ assert 'Real companies' in dnt[8] and 'Local to global' in dnt[9]
 dnt=[dnt[0],D22[0],D22[1],dnt[3],D22[2],MEERA,D22[3]]
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
+AGC={'aira':('Aira','#3B4C7A','CEO'),'sachin':('Sachin','#4A5E96','Origin'),'mansi':('Mansi','#5B5F95','Capability study'),'janvi':('Janvi','#6A5A86','Virtual CoE'),'hardik':('Hardik','#7A6A4E','Outcome Network'),'shruti':('Shruti','#2F7A68','Why DNT, the market'),'rohan':('Rohan','#2F6E7A','Where we are'),'meera':('Meera','#6E7A44','Real companies, reach')}
+def thanks(kind):
+    if kind=='race':
+        line="That was RACE, the Redington AI Centre of Excellence."; sub='RACE · Redington AI Centre of Excellence'; crew=['aira','sachin','janvi','hardik','mansi']; cls='slide tyx'
+    else:
+        line="That was DNT, Digital Native Technologies."; sub='DNT · Digital Native Technologies'; crew=['aira','shruti','meera','rohan']; cls='slide dnt tyx'
+    say="Thank you for your time. "+line+" Any of us will take your questions now."
+    av=''.join('<div class="tya"><i style="background:%s">%s</i><b>%s</b><small>%s</small></div>'%(AGC[k][1],AGC[k][0][0],AGC[k][0],AGC[k][2]) for k in crew)
+    return ('<section class="%s" id="close" data-kind="close" data-agent="aira" data-say="%s">\n'
+      '  <div class="bgv" style="--o:.3" aria-hidden="true"><video muted loop playsinline preload="none" data-src="img/v/home.mp4"></video></div>\n'
+      '  <div class="tyc">\n'
+      '    <h1 class="tyt">Thank you</h1><p class="tys">%s</p>\n'
+      '    <div class="tyr">%s</div>\n'
+      '    <p class="tyq">Questions? Ask any of us by name.</p></div>\n</section>')%(cls,say,sub,av)
+TYCSS=""".tyx .tyc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.tyt{margin:6px 0 0;font:800 128px/1 var(--f-display);letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#AFC0E8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dnt .tyt{background:linear-gradient(180deg,#fff,#9FD9C2);-webkit-background-clip:text;background-clip:text}
+.tys{margin:0;font:600 15px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.tyr{display:flex;gap:26px;margin-top:22px}
+.tya{display:flex;flex-direction:column;align-items:center;gap:6px;animation:tyin .6s both}
+.tya:nth-child(2){animation-delay:.1s}.tya:nth-child(3){animation-delay:.2s}.tya:nth-child(4){animation-delay:.3s}.tya:nth-child(5){animation-delay:.4s}
+.tya i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--f-display);font-style:normal;color:#fff;border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tya b{font-size:14px}.tya small{font-size:11px;color:var(--dim)}
+.tyq{margin:18px 0 0;font-size:15px;color:#C9D2EA}
+@keyframes tyin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+"""
+
 def cover(kind):
     if kind=='race':
         say="This is RACE, the Redington AI Centre of Excellence. What RACE is, the film, how the Outcome Network works, and where we stand against our peers. Ask any of us a question at any time."
@@ -95,10 +122,10 @@ body.quiet #cap .qh b{color:#fff}
 
 def build(kind):
     h=src
-    slides=[cover(kind)]+([ORIGIN,BET]+ON+[s_dash] if kind=='race' else dnt)
+    slides=[cover(kind)]+([ORIGIN,BET]+ON+[s_dash] if kind=='race' else dnt)+[thanks(kind)]
     h=h[:start]+'<!-- ================= SLIDES ================= -->\n'+'\n\n'.join(slides)+'\n'+h[end:]
     h=R(h,'<title>RACE and DNT Journey</title>','<title>%s · Redington</title>'%('RACE' if kind=='race' else 'DNT'))
-    h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+'</style>')
+    h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+TYCSS+'</style>')
     h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi,.bnc>.bnp,.bnc>.bnf,.mkl>.card,.mkl>.mkb,.mk2>.mkx,.pt>.ptr,.pfoot>div,.cll>div,.cl2>.clm,.mml>.mmland,.mml>.mmr,.mmrt>.mmg,.mmrt>.mmf';")
     h=R(h,"s._sync=false;if(items.some(","s._sync=false;$$('[data-at]',s).forEach(function(el){el.classList.remove('seen','lit')});if(items.some(")
     crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
@@ -121,7 +148,7 @@ def build(kind):
     h=R(h,"s._sync=false;$$('[data-at]',s)","s._sync=false;s._filmed=false;$$('[data-at]',s)")
     # click-to-build: each click / next key reveals the next block of a step-by-step slide, whether or not the agent is talking; muted = click only
     h=R(h,"if(!s._sync)syncLit(s,","if(!s._sync&&!(QUIET&&!narrOn))syncLit(s,",2)
-    h=R(h,"function next(){var s=SL[cur];","function stepBuild(s){if(!s.classList.contains('v22'))return false;var un=$$('[data-at]',s).filter(function(el){return !el.classList.contains('seen')});if(!un.length)return false;var th=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));s._sync=true;spot.forEach(clearTimeout);spot=[];syncLit(s,th);return true}\nfunction next(){var s=SL[cur];if(stepBuild(s))return;if(s.dataset.hold==='video'&&s.querySelector('[data-at]')&&!s._filmed){playFilm(s);return}")
+    h=R(h,"function next(){var s=SL[cur];","function stepBuild(s){if(!s.classList.contains('v22'))return false;var un=$$('[data-at]',s).filter(function(el){return !el.classList.contains('seen')});if(!un.length)return false;var th=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));s._sync=true;spot.forEach(clearTimeout);spot=[];syncLit(s,th);if(QUIET&&narrOn&&(CV.mode==='idle'||CV.mode==='answered')){stopSpeech();clearTimeout(timer);narrate(s,th)}return true}\nfunction next(){var s=SL[cur];if(stepBuild(s))return;if(s.dataset.hold==='video'&&s.querySelector('[data-at]')&&!s._filmed){playFilm(s);return}")
     h=R(h,"acc+=pt.split(/\\s+/).length*330})","acc+=pt.split(/\\s+/).length*(QUIET&&!narrOn?70:330)})")
     h=R(h,"$('#bVoice').addEventListener('click',function(){",
           "$('#bVoice').addEventListener('click',function(){if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}")
