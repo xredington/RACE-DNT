@@ -79,6 +79,36 @@ TYCSS=""".tyx .tyc{flex:1;display:flex;flex-direction:column;align-items:center;
 @keyframes tyin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 """
 
+ROSTER={'race':[('aira','Aira','CEO','Opens and closes the session, and routes your questions'),('sachin','Sachin','Origin','Three problems, three answers, and RACE in action'),('janvi','Janvi','Virtual CoE','From idea to working prototype, at pace'),('hardik','Hardik','Outcome Network','How the network works, and the customer visit'),('mansi','Mansi','Capability study','Where we lead against global distributors, and our KPIs')],
+ 'dnt':[('aira','Aira','CEO','Opens and closes the session, and routes your questions'),('shruti','Shruti','Why DNT','ISVs renamed DNTs, the bottlenecks, the modules, status, the market and peers'),('rohan','Rohan','How we win','How Redington wins, value for the ecosystem, and module status')]}
+def roster(kind):
+    return '<div class="rost">'+''.join('<div class="rc"><i style="background:%s">%s</i><div><b>%s</b><small>%s</small><p>%s</p></div></div>'%(AGC[k][1],n[0],n,r,t) for k,n,r,t in ROSTER[kind])+'</div>'
+UICSS='''
+#hud{display:none!important}#crew{display:none!important}body:not(.narr) #spk{display:none!important}
+#fab{position:fixed;right:18px;bottom:16px;z-index:30;display:flex;gap:8px}
+#fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.72);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:opacity .2s,background .2s}
+#fab button:hover,#fab button:focus-visible{opacity:1}
+#fab #fVoice[aria-pressed="true"]{background:#2F7A68;border-color:#8FD3B6;opacity:1}
+#fcap{position:fixed;left:50%;bottom:20px;transform:translate(-50%,8px);max-width:min(780px,68vw);z-index:29;padding:9px 16px;border-radius:14px;background:rgba(8,10,24,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#E6E9F8;font-size:15px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
+#fcap.on{opacity:1;transform:translate(-50%,0)}
+.cover .covt{font-size:150px!important;line-height:.95!important;margin:4px 0!important}
+.rost{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;width:1180px;flex-wrap:nowrap}
+.rc{display:flex;gap:9px;align-items:flex-start;text-align:left;width:228px;flex:none;padding:10px 12px;border-radius:14px;background:rgba(10,14,30,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.rc i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--f-display);font-style:normal;color:#fff;border:2px solid rgba(255,255,255,.25)}
+.rc b{display:block;font:800 15px var(--f-display)}.rc small{display:block;font:700 9.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#D8B76A;margin:1px 0 4px}
+.rc p{margin:0;font-size:11.5px;line-height:1.35;color:#C9D2EA}
+.rostk{font:700 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#A7DCC8;margin-top:10px}
+'''
+UIJS='''<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
+var c=document.createElement('div');c.id='fcap';c.setAttribute('aria-live','polite');document.body.appendChild(c);
+var bv=document.getElementById('bVoice');function on(){return bv&&bv.getAttribute('aria-pressed')==='true'}
+function sync(){var o=on();document.body.classList.toggle('narr',o);var b=document.getElementById('fVoice');b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'🔊':'🔈';b.title=o?'Agent voice on: click to present yourself':'Agent voice off: click to let the agents present';if(!o)c.classList.remove('on')}
+document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
+document.getElementById('fVoice').addEventListener('click',function(e){e.stopPropagation();bv.click();sync()});
+f.addEventListener('pointerdown',function(e){e.stopPropagation()});
+var cap=document.getElementById('cap'),hT;new MutationObserver(function(){if(!on())return;var nw=cap.querySelector('.now');var t=(nw?nw.textContent:cap.textContent).trim();if(!t||/^Press Start|^Ask any agent/.test(t))return;c.textContent=t;c.classList.add('on');clearTimeout(hT);hT=setTimeout(function(){c.classList.remove('on')},5000)}).observe(cap,{childList:true,characterData:true,subtree:true});
+setInterval(sync,500);sync()})();</script>'''
+
 def cover(kind):
     if kind=='race':
         say="This is RACE, the Redington AI Centre of Excellence. What RACE is, the film, how the Outcome Network works, and where we stand against our peers. Ask any of us a question at any time."
@@ -98,10 +128,10 @@ def cover(kind):
       '    <div class="kick">EXTENDED GLOBAL LEADERSHIP TEAM</div>\n'
       '    <h1 class="covt">%s</h1>\n'
       '    <p class="covs">%s</p>\n'
-      '    <div class="cchips">%s</div>\n'
+      '    <div class="rostk">Your agents · trained on each part of the work</div>'+roster(kind)+'\n'
       '    <div class="beginrow"><button class="begin" type="button" id="brand">Start <span>→</span></button></div>\n'
-      '    <p class="covh">Press Start or your clicker. Say “Name, wait” to stop an agent, “Name, go ahead” to continue, or ask any agent by name. F for full screen.</p>\n'
-      '  </div>\n</section>\n')%(cls,say,title,sub,ch)
+      '    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. F for full screen.</p>\n'
+      '  </div>\n</section>\n')%(cls,say,title,sub)
 
 QCSS='''
 /* quiet mode: presenter-led, agents on call in the bottom bar */
@@ -193,6 +223,9 @@ def build(kind):
     h=h[:m.start(2)]+json.dumps(nc,ensure_ascii=False,separators=(',',':'))+h[m.end(2):]
     out=D+'/%s.html'%kind
     h=h.replace('Kore.ai (H)','Infopercept (H)').replace('Kore.ai (governed enterprise AI agents)','Infopercept (cybersecurity and managed security services)').replace("'mh':['Kore.ai'","'mh':['Infopercept'")
+    h=h.replace('narrOn=true;','narrOn=false;').replace('id="bVoice" aria-label="Narration" aria-pressed="true" title="Narration on (click to mute)"','id="bVoice" aria-label="Narration" aria-pressed="false" title="Narration off"')
+    assert 'narrOn=false;' in h
+    h=h.replace('</style>',UICSS+'</style>',1)+UIJS
     open(out,'w').write(h)
     assets=set(re.findall(r'(?:img|audio)/[\w./-]+?\.(?:jpg|jpeg|png|webp|svg|mp4|mp3|gif)',h))
     assets|={'audio/'+v for v in nc.values()}

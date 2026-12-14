@@ -1683,6 +1683,21 @@ body.quiet.hudon #hud,body.quiet #hud:focus-within{transform:none;opacity:1}
 #spk.paused span{color:#E4C784}
 #spk .lv{width:8px;height:8px;border-radius:50%;background:#5d6290;margin-left:2px}
 body.live #spk .lv{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
+
+#hud{display:none!important}#crew{display:none!important}body:not(.narr) #spk{display:none!important}
+#fab{position:fixed;right:18px;bottom:16px;z-index:30;display:flex;gap:8px}
+#fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.72);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:opacity .2s,background .2s}
+#fab button:hover,#fab button:focus-visible{opacity:1}
+#fab #fVoice[aria-pressed="true"]{background:#2F7A68;border-color:#8FD3B6;opacity:1}
+#fcap{position:fixed;left:50%;bottom:20px;transform:translate(-50%,8px);max-width:min(780px,68vw);z-index:29;padding:9px 16px;border-radius:14px;background:rgba(8,10,24,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#E6E9F8;font-size:15px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
+#fcap.on{opacity:1;transform:translate(-50%,0)}
+.cover .covt{font-size:150px!important;line-height:.95!important;margin:4px 0!important}
+.rost{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;width:1180px;flex-wrap:nowrap}
+.rc{display:flex;gap:9px;align-items:flex-start;text-align:left;width:228px;flex:none;padding:10px 12px;border-radius:14px;background:rgba(10,14,30,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.rc i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--f-display);font-style:normal;color:#fff;border:2px solid rgba(255,255,255,.25)}
+.rc b{display:block;font:800 15px var(--f-display)}.rc small{display:block;font:700 9.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#D8B76A;margin:1px 0 4px}
+.rc p{margin:0;font-size:11.5px;line-height:1.35;color:#C9D2EA}
+.rostk{font:700 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#A7DCC8;margin-top:10px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1737,9 +1752,9 @@ body.live #spk .lv{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
     <div class="kick">EXTENDED GLOBAL LEADERSHIP TEAM</div>
     <h1 class="covt">RACE</h1>
     <p class="covs">Redington AI Centre of Excellence</p>
-    <div class="cchips"><span class="cchip"><span class="icw sm"><svg class="ic"><use href="#i-hub"/></svg></span>What RACE is</span><span class="cchip"><span class="icw sm"><svg class="ic"><use href="#i-rocket"/></svg></span>RACE in action</span><span class="cchip"><span class="icw sm"><svg class="ic"><use href="#i-target"/></svg></span>The Outcome Network</span><span class="cchip"><span class="icw sm"><svg class="ic"><use href="#i-chart"/></svg></span>Where we lead</span></div>
+    <div class="rostk">Your agents · trained on each part of the work</div><div class="rost"><div class="rc"><i style="background:#3B4C7A">A</i><div><b>Aira</b><small>CEO</small><p>Opens and closes the session, and routes your questions</p></div></div><div class="rc"><i style="background:#4A5E96">S</i><div><b>Sachin</b><small>Origin</small><p>Three problems, three answers, and RACE in action</p></div></div><div class="rc"><i style="background:#6A5A86">J</i><div><b>Janvi</b><small>Virtual CoE</small><p>From idea to working prototype, at pace</p></div></div><div class="rc"><i style="background:#7A6A4E">H</i><div><b>Hardik</b><small>Outcome Network</small><p>How the network works, and the customer visit</p></div></div><div class="rc"><i style="background:#5B5F95">M</i><div><b>Mansi</b><small>Capability study</small><p>Where we lead against global distributors, and our KPIs</p></div></div></div>
     <div class="beginrow"><button class="begin" type="button" id="brand">Start <span>→</span></button></div>
-    <p class="covh">Press Start or your clicker. Say “Name, wait” to stop an agent, “Name, go ahead” to continue, or ask any agent by name. F for full screen.</p>
+    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. F for full screen.</p>
   </div>
 </section>
 
@@ -1893,7 +1908,7 @@ body.live #spk .lv{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
     <button class="cb" type="button" id="bPrev" aria-label="Previous slide" title="Previous (←)">◀</button>
     <button class="cb" type="button" id="bPlay" aria-label="Auto-play" aria-pressed="false" title="Auto-play (P)">⏵</button>
     <button class="cb" type="button" id="bNext" aria-label="Next slide" title="Next (→)">▶</button>
-    <button class="cb" type="button" id="bVoice" aria-label="Narration" aria-pressed="true" title="Narration on (click to mute)">🔊</button>
+    <button class="cb" type="button" id="bVoice" aria-label="Narration" aria-pressed="false" title="Narration off">🔊</button>
     <button class="cb hand" type="button" id="bHand" aria-label="Raise hand: stop the agent and ask a question" title="Raise hand: stop the agent and ask (Q, B or .)"><svg class="ic"><use href="#i-hand"/></svg></button>
     <button class="cb mic" type="button" id="bMic" aria-label="Live voice: talk to the agents" aria-pressed="false" title="Go live: talk to the agents (L)"><span class="ldot"></span>LIVE</button>
     <button class="cb" type="button" id="bVoices" aria-label="Voice settings" title="Voice settings">⚙</button>
@@ -1989,7 +2004,7 @@ MODS.forEach(function(m,mi){
 
 var os=$('#orbitset');if(os){var keys=Object.keys(AG).filter(function(k){return k!=='aira'});keys.forEach(function(k,i){var a=AG[k],ang=i/keys.length*360;var d=document.createElement('div');d.className='orb';d.style.setProperty('--a',ang+'deg');d.innerHTML='<div class="oi"><div class="oj"><div class="av" style="background:'+a.color+'">'+a.name[0]+'</div><b>'+a.name+'</b><small>'+a.role+'</small></div></div>';os.appendChild(d)})}
 var SL=$$('.slide',stage);
-var cur=0,auto=false,voiceOn=true,timer=null,speakTok=0,QUIET=document.body.classList.contains('quiet'),narrOn=true;
+var cur=0,auto=false,voiceOn=true,timer=null,speakTok=0,QUIET=document.body.classList.contains('quiet'),narrOn=false;
 
 /* ---------------- scale ---------------- */
 function fit(){var vp=$('#viewport'),W=vp.clientWidth,H=vp.clientHeight;var k=Math.min(W/1280,H/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
@@ -2702,3 +2717,12 @@ if(window.THREE&&cv&&!LITE){try{
 }catch(err){cv.style.display='none'}}
 })();
 </script>
+<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
+var c=document.createElement('div');c.id='fcap';c.setAttribute('aria-live','polite');document.body.appendChild(c);
+var bv=document.getElementById('bVoice');function on(){return bv&&bv.getAttribute('aria-pressed')==='true'}
+function sync(){var o=on();document.body.classList.toggle('narr',o);var b=document.getElementById('fVoice');b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'🔊':'🔈';b.title=o?'Agent voice on: click to present yourself':'Agent voice off: click to let the agents present';if(!o)c.classList.remove('on')}
+document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
+document.getElementById('fVoice').addEventListener('click',function(e){e.stopPropagation();bv.click();sync()});
+f.addEventListener('pointerdown',function(e){e.stopPropagation()});
+var cap=document.getElementById('cap'),hT;new MutationObserver(function(){if(!on())return;var nw=cap.querySelector('.now');var t=(nw?nw.textContent:cap.textContent).trim();if(!t||/^Press Start|^Ask any agent/.test(t))return;c.textContent=t;c.classList.add('on');clearTimeout(hT);hT=setTimeout(function(){c.classList.remove('on')},5000)}).observe(cap,{childList:true,characterData:true,subtree:true});
+setInterval(sync,500);sync()})();</script>
