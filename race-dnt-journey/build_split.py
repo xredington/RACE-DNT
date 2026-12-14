@@ -99,11 +99,11 @@ UICSS='''
 .rc p{margin:0;font-size:11.5px;line-height:1.35;color:#C9D2EA}
 .rostk{font:700 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#A7DCC8;margin-top:10px}
 '''
-UIJS='''<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
+UIJS='''<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fPrev" type="button" aria-label="Back" title="Back (←)">◀</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
 var c=document.createElement('div');c.id='fcap';c.setAttribute('aria-live','polite');document.body.appendChild(c);
 var bv=document.getElementById('bVoice');function on(){return bv&&bv.getAttribute('aria-pressed')==='true'}
 function sync(){var o=on();document.body.classList.toggle('narr',o);var b=document.getElementById('fVoice');b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'🔊':'🔈';b.title=o?'Agent voice on: click to present yourself':'Agent voice off: click to let the agents present';if(!o)c.classList.remove('on')}
-document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
+document.getElementById('fPrev').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bPrev').click()});document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
 document.getElementById('fVoice').addEventListener('click',function(e){e.stopPropagation();bv.click();sync()});
 f.addEventListener('pointerdown',function(e){e.stopPropagation()});
 var cap=document.getElementById('cap'),hT;new MutationObserver(function(){if(!on())return;var nw=cap.querySelector('.now');var t=(nw?nw.textContent:cap.textContent).trim();if(!t||/^Press Start|^Ask any agent/.test(t))return;c.textContent=t;c.classList.add('on');clearTimeout(hT);hT=setTimeout(function(){c.classList.remove('on')},5000)}).observe(cap,{childList:true,characterData:true,subtree:true});
