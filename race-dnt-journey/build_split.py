@@ -35,14 +35,21 @@ assert 'kpi' in s_dash and 'NVIDIA' not in s_dash
 s_dash=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dash.html').read().strip()
 V22CSS=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22.css').read()
 V22CSS+=open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.css').read()
-V22CSS+=open(SP+'v22_meera.css').read()+open(SP+'v22_origin.css').read()+open(SP+'v22_status.css').read()
+V22CSS+=open(SP+'v22_meera.css').read()+open(SP+'v22_origin.css').read()+open(SP+'v22_status.css').read()+'.xt .cl{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:8px 12px}.xct{font-size:12px;line-height:1.3;color:var(--dim)}.xco{display:flex;flex-wrap:wrap;gap:4px}.xco b{font:700 12px var(--f-body);padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);white-space:nowrap}.xt.must .xco b{border-color:rgba(201,165,90,.45);background:rgba(201,165,90,.1)}'
 D22=re.findall(r'<section class="slide.*?</section>',open('/tmp/claude-0/-home-user-RACE-DNT/4183109d-cbc7-5f4b-a143-c33c17390141/scratchpad/v21/v22_dnt.html').read(),re.S);assert len(D22)==4
 assert 'What held the <em>ISV motion</em>' in dnt[1] and 'marketplaces</em>' in dnt[2] and 'one gap' in dnt[4] and 'module by module' in dnt[7]
 ORIGIN=open(SP+'v22_origin.html').read().strip()
 MEERA=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_meera.html').read(),re.S)[0]
 assert 'Real companies' in dnt[8] and 'Local to global' in dnt[9]
 STATUS=re.findall(r'<section class="slide.*?</section>',open(SP+'v22_status.html').read(),re.S)[0]
-dnt=[dnt[0],D22[0],STATUS,D22[1],dnt[3],D22[2],MEERA,D22[3]]
+CO={'mh':['Kore.ai','Dynatrace'],'mv':['GoComet','VeriPark'],'bh':['ZIWO','Marmin','Octane HRMS'],'bv':['Ken42'],'gh':['Lockfy','Swayam','signNow'],'gv':['inPiazza']}
+def _co(k):return '<span class="xco">'+''.join('<b>%s</b>'%x for x in CO[k])+'</span>'
+R0=dnt[0]
+for old,k in [('Category anchors: AI agents, security, observability','mh'),('Industry anchors: banking, logistics','mv'),('Proven regional tools: contact centre, e-invoicing, HR','bh'),('Industry apps with regional demand: education','bv'),('Everyday tools: e-sign, assessments, endpoint security','gh'),('Niche industry apps: hospitality, retail','gv')]:
+    assert old+'</span>' in R0,old
+    R0=R0.replace(old+'</span>','<span class="xct">'+old+'</span>'+_co(k)+'</span>',1)
+dnt[0]=R0
+dnt=[dnt[0],D22[0],STATUS,D22[1],dnt[3],D22[2],D22[3]]
 s_video=re.sub(r'\s*<div class="src abs">The film plays.*?</div>','',s_video)
 
 AGC={'aira':('Aira','#3B4C7A','CEO'),'sachin':('Sachin','#4A5E96','Origin'),'mansi':('Mansi','#5B5F95','Capability study'),'janvi':('Janvi','#6A5A86','Virtual CoE'),'hardik':('Hardik','#7A6A4E','Outcome Network'),'shruti':('Shruti','#2F7A68','Why DNT, the market'),'rohan':('Rohan','#2F6E7A','Where we are'),'meera':('Meera','#6E7A44','Real companies, reach')}
@@ -50,7 +57,7 @@ def thanks(kind):
     if kind=='race':
         line="That was RACE, the Redington AI Centre of Excellence."; sub='RACE · Redington AI Centre of Excellence'; crew=['aira','sachin','janvi','hardik','mansi']; cls='slide tyx'
     else:
-        line="That was DNT, Digital Native Technologies."; sub='DNT · Digital Native Technologies'; crew=['aira','shruti','meera','rohan']; cls='slide dnt tyx'
+        line="That was DNT, Digital Native Technologies."; sub='DNT · Digital Native Technologies'; crew=['aira','shruti','rohan']; cls='slide dnt tyx'
     say="Thank you for your time. "+line+" Any of us will take your questions now."
     av=''.join('<div class="tya"><i style="background:%s">%s</i><b>%s</b><small>%s</small></div>'%(AGC[k][1],AGC[k][0][0],AGC[k][0],AGC[k][2]) for k in crew)
     return ('<section class="%s" id="close" data-kind="close" data-agent="aira" data-say="%s">\n'
@@ -81,7 +88,7 @@ def cover(kind):
     else:
         say="This is DNT, Digital Native Technologies. Why we renamed ISVs as DNTs, the market, how a DNT lifts off on CloudQuarks, and where it lands. Ask any of us a question at any time."
         title='DNT'; sub='Digital Native Technologies'
-        chips=[('i-wind','Why DNT, and the market'),('i-rocket','Lift-off on CloudQuarks'),('i-globe','Categories and reach')]
+        chips=[('i-wind','Why DNT, and the market'),('i-rocket','Lift-off on CloudQuarks'),('i-chart','Where we are')]
         cls='slide dnt home on cover'
     ch=''.join('<span class="cchip"><span class="icw sm"><svg class="ic"><use href="#%s"/></svg></span>%s</span>'%c for c in chips)
     return ('<section class="%s" data-kind="home" data-agent="aira" data-say="%s">\n'
@@ -129,7 +136,7 @@ def build(kind):
     h=R(h,'</style>',QCSS+ONCSS+BETCSS+V22CSS+TYCSS+'</style>')
     h=R(h,",.xlists>.xl';",",.xlists>.xl,.ongrid>.onst,.ongrid>.ondeal,.ongrid>.onloop,.onfoot>div,.ontop>div,.onops,.btvp,.bt3>.btj,.bt2>.btl,.bpipe,.bjour>.bj,.bwn>.bw,.wtop>.wview,.wops,.dsh>.dsc,.dlead>.dlc,.dsr>.dpeer,.dsr>.dkpi,.bnc>.bnp,.bnc>.bnf,.mkl>.card,.mkl>.mkb,.mk2>.mkx,.pt>.ptr,.pfoot>div,.cll>div,.cl2>.clm,.mml>.mmland,.mml>.mmr,.mmrt>.mmg,.mmrt>.mmf';")
     h=R(h,"s._sync=false;if(items.some(","s._sync=false;$$('[data-at]',s).forEach(function(el){el.classList.remove('seen','lit')});if(items.some(")
-    crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan','meera']
+    crew=['aira','sachin','mansi','janvi','hardik','satvik'] if kind=='race' else ['aira','shruti','rohan']
     h=R(h,"(function buildCrew(){var c=$('#crew');if(!c)return;Object.keys(AG).forEach(","(function buildCrew(){var c=$('#crew');if(!c)return;var CREW="+json.dumps(crew)+";Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(")
     h=R(h,'<canvas id="bg" aria-hidden="true"></canvas>','<script>document.body.classList.add("quiet")</script>\n<canvas id="bg" aria-hidden="true"></canvas>')
     # engine patches
