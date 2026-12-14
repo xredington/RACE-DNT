@@ -105,6 +105,9 @@ def build(kind):
     h=R(h,"  if(!opts.silent)narrate(s);\n}","  if(!opts.silent)narrate(s);\n  if(QUIET&&!narrOn&&s.dataset.hold==='video'&&!opts.keep)timer=setTimeout(function(){if(SL[cur]===s)playFilm(s)},900);\n}")
     h=R(h,"function split(){","function split(){if(QUIET){go(1);return}")
     h=R(h,"if(r.idx==null){next();return}","if(r.idx==null){if(!QUIET)next();return}")
+    # click-to-build: each click / next key reveals the next block of a step-by-step slide, whether or not the agent is talking; muted = click only
+    h=R(h,"if(!s._sync)syncLit(s,","if(!s._sync&&!(QUIET&&!narrOn))syncLit(s,",2)
+    h=R(h,"function next(){var s=SL[cur];","function stepBuild(s){if(!s.classList.contains('v22'))return false;var un=$$('[data-at]',s).filter(function(el){return !el.classList.contains('seen')});if(!un.length)return false;var th=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));s._sync=true;spot.forEach(clearTimeout);spot=[];syncLit(s,th);return true}\nfunction next(){var s=SL[cur];if(stepBuild(s))return;")
     h=R(h,"acc+=pt.split(/\\s+/).length*330})","acc+=pt.split(/\\s+/).length*(QUIET&&!narrOn?70:330)})")
     h=R(h,"$('#bVoice').addEventListener('click',function(){",
           "$('#bVoice').addEventListener('click',function(){if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}")
