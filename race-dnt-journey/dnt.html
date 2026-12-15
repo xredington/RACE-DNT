@@ -1759,7 +1759,7 @@ body.live #spk .lv{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
     <p class="covs">Digital Native Technologies</p>
     <div class="rostk">Your agents · trained on each part of the work</div><div class="rost"><div class="rc"><i style="background:#3B4C7A">A</i><div><b>Aira</b><small>CEO</small><p>Opens and closes the session, and routes your questions</p></div></div><div class="rc"><i style="background:#2F7A68">S</i><div><b>Shruti</b><small>Why DNT</small><p>ISVs renamed DNTs, the bottlenecks, the modules, status, the market and peers</p></div></div><div class="rc"><i style="background:#2F6E7A">R</i><div><b>Rohan</b><small>How we win</small><p>How Redington wins, value for the ecosystem, and module status</p></div></div></div>
     <div class="beginrow"><button class="begin" type="button" id="brand">Start <span>→</span></button></div>
-    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. F for full screen.</p>
+    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. Ask any agent by saying “Hey” and their name. F for full screen.</p>
   </div>
 </section>
 
@@ -2092,7 +2092,7 @@ if(window.claude&&claude.use){
   claude.use('tts').then(function(t){tts=t;if(!t){voiceSrc=DEV?'device':'none';voiceNote();return}voiceSrc='claude';voiceNote();
     if(t.onLine)t.onLine(function(e){var f=e.id&&LINECB[e.id];if(f){delete LINECB[e.id];f()}})});
   claude.use('dictation').then(function(d){dict=d;if(!d){liveUnavailable();return}
-    d.onPartial(onPartial);d.onFinal(onFinal);d.onState(onDictState)});
+    d.onPartial(gateP);d.onFinal(gateF);d.onState(onDictState)});
   claude.use('sample').then(function(s){sample=s});
 }else{setTimeout(function(){voiceSrc=DEV?'device':'none';voiceNote();liveUnavailable()},0)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -2658,7 +2658,19 @@ function onPartial(e){var t=(e&&e.text)||'';if(!t)return;clearTimeout(CV.bufT);v
   if(CV.mode!=='soft'&&isSpeaking()){var c=findCall(all,20000);if(c){
     var rec=recentText(4500),nameEcho=new RegExp('\\b('+ALIAS[c.agent].split(' ').join('|')+')\\b').test(rec),rw=c.rest?c.rest.split(' '):[];
     if(!nameEcho||(rw.length>=2&&overlap(rw,rec)<0.5)){interrupt();CV.mode='soft';CV.agent=c.agent;setHudAgent(c.agent);showConv(c.agent);convQ('');convA('');convState('listen');HOLO.listen(c.agent,all)}}}}
-function onFinal(e){CV.buf+=' '+((e&&e.text)||'');quickCmd(CV.buf.trim());clearTimeout(CV.bufT);CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?1100:650)}
+function onFinal(e){CV.buf+=' '+((e&&e.text)||'');quickCmd(CV.buf.trim());clearTimeout(CV.bufT);CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?800:450)}
+
+/* ---- wake phrase: the agents act only on speech that starts with "Hey <name>" ---- */
+var WAKE={until:0,rx:null,last:''};
+function wakeRx(){if(WAKE.rx)return WAKE.rx;var n=[];Object.keys(ALIAS).forEach(function(k){ALIAS[k].split(' ').forEach(function(a){if(a)n.push(a)})});Object.keys(QALIAS).forEach(function(a){n.push(a.replace(/ /g,'\\s+'))});
+  WAKE.rx=new RegExp('\\b(?:hey|hay|hei|he|hi|hello|ok|okay)[\\s,.!]+((?:'+n.join('|')+')\\b[\\s\\S]*)$','i');return WAKE.rx}
+function wakeCut(t){var m=String(t||'').match(wakeRx());return m?m[1]:null}
+function wakeOpen(){return Date.now()<WAKE.until}
+function wakeSeen(c){WAKE.until=Date.now()+12000;var f=findCall(c,0);if(f&&!isSpeaking()&&(CV.mode==='idle'||CV.mode==='answered')){CV.agent=f.agent;setHudAgent(f.agent);showConv(f.agent);convQ('');convA('');convState('listen');HOLO.listen(f.agent,c)}}
+function gateP(e){var t=(e&&e.text)||'',c=wakeCut(t);if(c!=null){if(WAKE.last!==c.split(' ')[0]){WAKE.last=c.split(' ')[0];wakeSeen(c)}WAKE.until=Date.now()+12000;return onPartial({text:c})}if(wakeOpen())return onPartial(e)}
+function gateF(e){var t=(e&&e.text)||'',c=wakeCut(t);WAKE.last='';if(c!=null){WAKE.until=Date.now()+12000;return onFinal({text:c})}if(wakeOpen()){WAKE.until=Date.now()+12000;return onFinal(e)}}
+window.__wake={p:gateP,f:gateF,cv:function(){return CV.mode}};
+setInterval(function(){var m=CV.mode;if(m==='hold'||m==='soft'||m==='think'||m==='answer')WAKE.until=Math.max(WAKE.until,Date.now()+10000)},500);
 function flushBuf(){var t=CV.buf.trim();CV.buf='';showHeard('');var qd=CV.qLock;CV.qLock=false;if(!qd&&t&&quickCmd(t)){CV.qLock=false;qd=true}if(qd){if(qAfter(t).split(' ').filter(Boolean).length<3)return}var wasSoft=CV.mode==='soft';if(!t){if(wasSoft)resumeTalk();return}
   var ok=handleUtter(t);if(!ok&&wasSoft){if(isEcho(t))resumeTalk();else takeCall(CV.agent,t)}}
 function showHeard(t){var el=$('#liveHeard');if(el){el.textContent=t?'🎙 '+t:'';el.classList.toggle('on',!!t)}}
@@ -2715,7 +2727,7 @@ function convHide(){cancelAuto();HOLO.end();$('#conv').hidden=true;convOpen=fals
 function convQ(q){var el=$('#cvQ');el.textContent=q?'“'+q+'”':'';el.hidden=!q}
 function convA(t){$('#cvA').textContent=t}
 function convState(st){var a=AG[CV.agent]||AG.aira,L={listen:'Listening',think:'Thinking',answer:'Answering',wait:'Your turn'};$('#cvState').textContent=L[st]||'';$('#conv').dataset.st=st;
-  $('#cvHint').textContent=st==='listen'?(CV.live?'Ask your question.':'Type your question below.'):st==='think'?'Checking '+a.name+'\'s brief and the deck…':st==='answer'?(CV.pausedForAnswer?'Press any key to cut in.':'Say “'+a.name+'” to cut in.'):(CV.pausedForAnswer?'Press any key to talk again, then ask a follow-up or say “'+a.name+', continue”. C continues.':'Ask a follow-up, or say “'+a.name+', continue”.')}
+  $('#cvHint').textContent=st==='listen'?(CV.live?'Ask your question. Start with “Hey '+a.name+'”.':'Type your question below.'):st==='think'?'Checking '+a.name+'\'s brief and the deck…':st==='answer'?(CV.pausedForAnswer?'Press any key to cut in.':'Say “Hey '+a.name+'” to cut in.'):(CV.pausedForAnswer?'Press any key to talk again, then ask a follow-up or say “'+a.name+', continue”. C continues.':'Ask a follow-up, or say “'+a.name+', continue”.')}
 function crewMark(k){$$('#crew .cr').forEach(function(b){b.classList.toggle('addr',b.dataset.k===k)})}
 if(QUIET){var _hud=document.getElementById('hud'),_cr=document.getElementById('crew');if(_hud&&_cr)_hud.insertBefore(_cr,_hud.firstChild)}
 (function buildCrew(){var c=$('#crew');if(!c)return;var CREW=["aira", "shruti", "rohan"];Object.keys(AG).filter(function(k){return CREW.indexOf(k)>=0}).forEach(function(k){var a=AG[k],b=document.createElement('button');b.type='button';b.className='cr'+(k==='aira'?' ceo':'');b.dataset.k=k;b.title=(k==='aira'?'Aira, CEO agent':a.name+', '+a.role)+': click to ask';b.innerHTML='<i style="background:'+a.color+'">'+a.name[0]+'</i><span>'+(k==='aira'?'CEO':a.name)+'</span>';

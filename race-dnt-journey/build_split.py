@@ -121,6 +121,30 @@ f.addEventListener('pointerdown',function(e){e.stopPropagation()});
 var cap=document.getElementById('cap'),hT;new MutationObserver(function(){if(!on())return;var nw=cap.querySelector('.now');var t=(nw?nw.textContent:cap.textContent).trim();if(!t||/^Press Start|^Ask any agent/.test(t))return;c.textContent=t;c.classList.add('on');clearTimeout(hT);hT=setTimeout(function(){c.classList.remove('on')},5000)}).observe(cap,{childList:true,characterData:true,subtree:true});
 setInterval(sync,500);sync()})();</script>'''
 
+WAKEJS=r'''
+/* ---- wake phrase: the agents act only on speech that starts with "Hey <name>" ---- */
+var WAKE={until:0,rx:null,last:''};
+function wakeRx(){if(WAKE.rx)return WAKE.rx;var n=[];Object.keys(ALIAS).forEach(function(k){ALIAS[k].split(' ').forEach(function(a){if(a)n.push(a)})});Object.keys(QALIAS).forEach(function(a){n.push(a.replace(/ /g,'\\s+'))});
+  WAKE.rx=new RegExp('\\b(?:hey|hay|hei|he|hi|hello|ok|okay)[\\s,.!]+((?:'+n.join('|')+')\\b[\\s\\S]*)$','i');return WAKE.rx}
+function wakeCut(t){var m=String(t||'').match(wakeRx());return m?m[1]:null}
+function wakeOpen(){return Date.now()<WAKE.until}
+function wakeSeen(c){WAKE.until=Date.now()+12000;var f=findCall(c,0);if(f&&!isSpeaking()&&(CV.mode==='idle'||CV.mode==='answered')){CV.agent=f.agent;setHudAgent(f.agent);showConv(f.agent);convQ('');convA('');convState('listen');HOLO.listen(f.agent,c)}}
+function gateP(e){var t=(e&&e.text)||'',c=wakeCut(t);if(c!=null){if(WAKE.last!==c.split(' ')[0]){WAKE.last=c.split(' ')[0];wakeSeen(c)}WAKE.until=Date.now()+12000;return onPartial({text:c})}if(wakeOpen())return onPartial(e)}
+function gateF(e){var t=(e&&e.text)||'',c=wakeCut(t);WAKE.last='';if(c!=null){WAKE.until=Date.now()+12000;return onFinal({text:c})}if(wakeOpen()){WAKE.until=Date.now()+12000;return onFinal(e)}}
+window.__wake={p:gateP,f:gateF,cv:function(){return CV.mode}};
+setInterval(function(){var m=CV.mode;if(m==='hold'||m==='soft'||m==='think'||m==='answer')WAKE.until=Math.max(WAKE.until,Date.now()+10000)},500);
+'''
+def wake_patch(h):
+    a='d.onPartial(onPartial);d.onFinal(onFinal)'
+    assert h.count(a)==1; h=h.replace(a,'d.onPartial(gateP);d.onFinal(gateF)')
+    a='function flushBuf(){'
+    assert h.count(a)==1; h=h.replace(a,WAKEJS+a)
+    a="CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?1100:650)"
+    assert h.count(a)==1; h=h.replace(a,"CV.bufT=setTimeout(flushBuf,(CV.mode==='hold'||CV.mode==='answered'||CV.mode==='soft')?800:450)")
+    for o,n in [("'Ask your question.'","'Ask your question. Start with “Hey '+a.name+'”.'"),("'Say “'+a.name+'” to cut in.'","'Say “Hey '+a.name+'” to cut in.'")]:
+        h=h.replace(o,n)
+    return h
+
 def cover(kind):
     if kind=='race':
         say="This is RACE, the Redington AI Centre of Excellence. What RACE is, the film, how the Outcome Network works, and where we stand against our peers. Ask any of us a question at any time."
@@ -142,7 +166,7 @@ def cover(kind):
       '    <p class="covs">%s</p>\n'
       '    <div class="rostk">Your agents · trained on each part of the work</div>'+roster(kind)+'\n'
       '    <div class="beginrow"><button class="begin" type="button" id="brand">Start <span>→</span></button></div>\n'
-      '    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. F for full screen.</p>\n'
+      '    <p class="covh">Press Start or your clicker. Turn on 🔈 for an agent to present; otherwise you present. Ask any agent by saying “Hey” and their name. F for full screen.</p>\n'
       '  </div>\n</section>\n')%(cls,say,title,sub)
 
 QCSS='''
@@ -242,6 +266,7 @@ def build(kind):
     h=h.replace("if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}","if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn){var s0=SL[cur],un=$$('[data-at]',s0).filter(function(el){return !el.classList.contains('seen')}),st=0;if(CV.vres&&CV.vres.s===s0)st=CV.vres.i;else if(un.length&&$$('[data-at].seen',s0).length)st=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));CV.vres=null;narrate(s0,st)}else{CV.vres=(NAR&&NAR.s===SL[cur])?{s:NAR.s,i:NAR.idx}:null;stopSpeech();NAR=null;setCap(QHINT)}return}",1)
     h=h.replace("if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}",'',1)
     assert 'CV.autoLive=true' not in h
+    h=wake_patch(h)
     h=h.replace('</style>',UICSS+'</style>',1)+UIJS
     open(out,'w').write(h)
     assets=set(re.findall(r'(?:img|audio)/[\w./-]+?\.(?:jpg|jpeg|png|webp|svg|mp4|mp3|gif)',h))
