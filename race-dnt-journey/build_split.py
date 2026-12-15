@@ -89,6 +89,11 @@ UICSS='''
 #fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.72);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:opacity .2s,background .2s}
 #fab button:hover,#fab button:focus-visible{opacity:1}
 #fab #fVoice[aria-pressed="true"]{background:#2F7A68;border-color:#8FD3B6;opacity:1}
+#fLive{align-self:center;font-size:12px;color:rgba(255,255,255,.25);padding:0 2px;cursor:default}#fLive.on{color:#FF6B6B;animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{50%{opacity:.35}}
+#askBox{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:31;width:min(560px,80vw);padding:8px;border-radius:16px;background:rgba(8,10,24,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+#askBox[hidden]{display:none}#askBox .cmd{display:block;margin:0}#askBox input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:none}
+#conv{bottom:76px!important}
 #fcap{position:fixed;left:50%;bottom:20px;transform:translate(-50%,8px);max-width:min(780px,68vw);z-index:29;padding:9px 16px;border-radius:14px;background:rgba(8,10,24,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#E6E9F8;font-size:15px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
 #fcap.on{opacity:1;transform:translate(-50%,0)}
 .cover .covt{font-size:150px!important;line-height:.95!important;margin:4px 0!important}
@@ -99,10 +104,17 @@ UICSS='''
 .rc p{margin:0;font-size:11.5px;line-height:1.35;color:#C9D2EA}
 .rostk{font:700 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#A7DCC8;margin-top:10px}
 '''
-UIJS='''<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fPrev" type="button" aria-label="Back" title="Back (←)">◀</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
+UIJS='''<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<span id="fLive" title="Agents are listening">●</span><button id="fType" type="button" title="Type a question to any agent">⌨</button><button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fPrev" type="button" aria-label="Back" title="Back (←)">◀</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
 var c=document.createElement('div');c.id='fcap';c.setAttribute('aria-live','polite');document.body.appendChild(c);
 var bv=document.getElementById('bVoice');function on(){return bv&&bv.getAttribute('aria-pressed')==='true'}
 function sync(){var o=on();document.body.classList.toggle('narr',o);var b=document.getElementById('fVoice');b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'🔊':'🔈';b.title=o?'Agent voice on: click to present yourself':'Agent voice off: click to let the agents present';if(!o)c.classList.remove('on')}
+var tried=0;function wake(){var m=document.getElementById('bMic');if(!window.claude||!m||tried>=2||m.getAttribute('aria-pressed')==='true')return;tried++;m.click()}window.addEventListener('pointerdown',wake,true);window.addEventListener('keydown',wake,true);
+var ap=document.createElement('div');ap.id='askBox';ap.hidden=true;document.body.appendChild(ap);var cf=document.getElementById('cmdForm');if(cf){ap.appendChild(cf);document.getElementById('cmd').placeholder='Ask any agent, e.g. Shruti, how many DNTs are live?'}
+ap.addEventListener('pointerdown',function(e){e.stopPropagation()});ap.addEventListener('click',function(e){e.stopPropagation()});
+if(cf)cf.addEventListener('submit',function(){setTimeout(function(){ap.hidden=true},50)});
+document.getElementById('fType').addEventListener('click',function(e){e.stopPropagation();ap.hidden=!ap.hidden;if(!ap.hidden)document.getElementById('cmd').focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ap.hidden=true});
+setInterval(function(){var m=document.getElementById('bMic'),on=m&&m.getAttribute('aria-pressed')==='true';document.getElementById('fLive').classList.toggle('on',!!on)},400);
 document.getElementById('fPrev').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bPrev').click()});document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
 document.getElementById('fVoice').addEventListener('click',function(e){e.stopPropagation();bv.click();sync()});
 f.addEventListener('pointerdown',function(e){e.stopPropagation()});
@@ -225,6 +237,11 @@ def build(kind):
     h=h.replace('Kore.ai (H)','Infopercept (H)').replace('Kore.ai (governed enterprise AI agents)','Infopercept (cybersecurity and managed security services)').replace("'mh':['Kore.ai'","'mh':['Infopercept'")
     h=h.replace('narrOn=true;','narrOn=false;').replace('id="bVoice" aria-label="Narration" aria-pressed="true" title="Narration on (click to mute)"','id="bVoice" aria-label="Narration" aria-pressed="false" title="Narration off"')
     assert 'narrOn=false;' in h
+    h=h.replace('if(QUIET&&dict&&!CV.live&&!CV.autoLive){CV.autoLive=true;toggleLive()}','',1)
+    assert "if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}" in h
+    h=h.replace("if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}","if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn){var s0=SL[cur],un=$$('[data-at]',s0).filter(function(el){return !el.classList.contains('seen')}),st=0;if(CV.vres&&CV.vres.s===s0)st=CV.vres.i;else if(un.length&&$$('[data-at].seen',s0).length)st=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));CV.vres=null;narrate(s0,st)}else{CV.vres=(NAR&&NAR.s===SL[cur])?{s:NAR.s,i:NAR.idx}:null;stopSpeech();NAR=null;setCap(QHINT)}return}",1)
+    h=h.replace("if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}",'',1)
+    assert 'CV.autoLive=true' not in h
     h=h.replace('</style>',UICSS+'</style>',1)+UIJS
     open(out,'w').write(h)
     assets=set(re.findall(r'(?:img|audio)/[\w./-]+?\.(?:jpg|jpeg|png|webp|svg|mp4|mp3|gif)',h))

@@ -1689,6 +1689,11 @@ body.live #spk .lv{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
 #fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.72);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:opacity .2s,background .2s}
 #fab button:hover,#fab button:focus-visible{opacity:1}
 #fab #fVoice[aria-pressed="true"]{background:#2F7A68;border-color:#8FD3B6;opacity:1}
+#fLive{align-self:center;font-size:12px;color:rgba(255,255,255,.25);padding:0 2px;cursor:default}#fLive.on{color:#FF6B6B;animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{50%{opacity:.35}}
+#askBox{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:31;width:min(560px,80vw);padding:8px;border-radius:16px;background:rgba(8,10,24,.92);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+#askBox[hidden]{display:none}#askBox .cmd{display:block;margin:0}#askBox input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:none}
+#conv{bottom:76px!important}
 #fcap{position:fixed;left:50%;bottom:20px;transform:translate(-50%,8px);max-width:min(780px,68vw);z-index:29;padding:9px 16px;border-radius:14px;background:rgba(8,10,24,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#E6E9F8;font-size:15px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center}
 #fcap.on{opacity:1;transform:translate(-50%,0)}
 .cover .covt{font-size:150px!important;line-height:.95!important;margin:4px 0!important}
@@ -2373,7 +2378,7 @@ $('#bHome').addEventListener('click',home);
 function toggleNotes(){var p=$('#notes');p.hidden=!p.hidden;$('#bNotes').setAttribute('aria-pressed',String(!p.hidden));drawNotes()}
 $('#bNotes').addEventListener('click',toggleNotes);
 $('#bPlay').addEventListener('click',function(){setAuto(!auto);if(auto)narrate(SL[cur]);else stopSpeech()});
-$('#bVoice').addEventListener('click',function(){if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn)narrate(SL[cur]);else{stopSpeech();setCap(QHINT)}return}if(voiceSrc==='none'&&!HAS_CLIPS){setCap('🔇 This browser has no voice. Open the deck in Chrome or Edge on a computer to hear the guides.');return}voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech();else narrate(SL[cur])});
+$('#bVoice').addEventListener('click',function(){if(QUIET){narrOn=!narrOn;this.setAttribute('aria-pressed',narrOn?'true':'false');if(narrOn){var s0=SL[cur],un=$$('[data-at]',s0).filter(function(el){return !el.classList.contains('seen')}),st=0;if(CV.vres&&CV.vres.s===s0)st=CV.vres.i;else if(un.length&&$$('[data-at].seen',s0).length)st=Math.min.apply(null,un.map(function(el){return el.dataset.seen!=null?+el.dataset.seen:+el.dataset.at}));CV.vres=null;narrate(s0,st)}else{CV.vres=(NAR&&NAR.s===SL[cur])?{s:NAR.s,i:NAR.idx}:null;stopSpeech();NAR=null;setCap(QHINT)}return}if(voiceSrc==='none'&&!HAS_CLIPS){setCap('🔇 This browser has no voice. Open the deck in Chrome or Edge on a computer to hear the guides.');return}voiceOn=!voiceOn;this.setAttribute('aria-pressed',voiceOn?'true':'false');if(!voiceOn)stopSpeech();else narrate(SL[cur])});
 $('#bMic').addEventListener('click',function(e){e.stopPropagation();toggleLive()});
 function drawVoices(){$('#vrows').innerHTML=VOICES.map(function(v){return '<div class="vrow"><button class="btn" type="button" data-try="'+v+'">▶ '+v+'</button><div class="seg"><button type="button" data-v="'+v+'" data-g="f" aria-pressed="'+(VG[v]==='f')+'">F</button><button type="button" data-v="'+v+'" data-g="m" aria-pressed="'+(VG[v]==='m')+'">M</button></div></div>'}).join('')}
 $('#bVoices').addEventListener('click',function(){drawVoices();$('#vpanel').hidden=!$('#vpanel').hidden});
@@ -2387,7 +2392,7 @@ $('#cmdForm').addEventListener('submit',function(e){e.preventDefault();var v=$('
 addEventListener('keydown',function(e){
   var inField=e.target.closest&&e.target.closest('input,textarea');
   if(e.key==='F5'||(!inField&&(e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey)){e.preventDefault();toggleFS();return}
-  if(QUIET&&dict&&!CV.live&&!CV.autoLive){CV.autoLive=true;toggleLive()}
+  
   cancelAuto();
   if(!(e.target.closest&&e.target.closest('input,textarea'))&&/^(q|Q|b|B|\.)$/.test(e.key)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();raiseHand();return}
   var rearm=CV.pausedForAnswer&&convOpen;relive();
@@ -2406,7 +2411,7 @@ addEventListener('keydown',function(e){
   else if(/^[1-8]$/.test(k))playModule(MODS[+k-1].id);
 });
 if(!reduce&&matchMedia('(pointer:fine)').matches){$('#viewport').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();stage.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));stage.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
-document.addEventListener('pointerdown',function(e){if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}if(!(e.target.closest&&e.target.closest('#cvCont')))cancelAuto();CV.rearmClick=CV.pausedForAnswer&&convOpen&&!(e.target.closest&&e.target.closest('#conv,#report,#cmdForm,#crew,button'));relive()},true);
+document.addEventListener('pointerdown',function(e){if(!(e.target.closest&&e.target.closest('#cvCont')))cancelAuto();CV.rearmClick=CV.pausedForAnswer&&convOpen&&!(e.target.closest&&e.target.closest('#conv,#report,#cmdForm,#crew,button'));relive()},true);
 stage.addEventListener('click',function(e){if(e.target.closest('button,a,input,label,video,form,.calc,.dsteps,#notes'))return;if(CV.rearmClick){CV.rearmClick=false;toast('Listening again. Ask a follow-up, or say “'+(AG[CV.agent]||AG.aira).name+', continue”.');return}if(convOpen&&(CV.mode==='hold'||CV.mode==='answered')){resumeTalk(CV.agent);return}var s=SL[cur];if(s.dataset.kind==='home'&&s.classList.contains('split'))return;next()});
 
 
@@ -2788,10 +2793,17 @@ if(window.THREE&&cv&&!LITE){try{
 }catch(err){cv.style.display='none'}}
 })();
 </script>
-<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fPrev" type="button" aria-label="Back" title="Back (←)">◀</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
+<script>(function(){var f=document.createElement('div');f.id='fab';f.innerHTML='<span id="fLive" title="Agents are listening">●</span><button id="fType" type="button" title="Type a question to any agent">⌨</button><button id="fVoice" type="button" aria-pressed="false" title="Agent voice off: click to let the agents present">🔈</button><button id="fPrev" type="button" aria-label="Back" title="Back (←)">◀</button><button id="fNext" type="button" aria-label="Next" title="Next (→)">▶</button>';document.body.appendChild(f);
 var c=document.createElement('div');c.id='fcap';c.setAttribute('aria-live','polite');document.body.appendChild(c);
 var bv=document.getElementById('bVoice');function on(){return bv&&bv.getAttribute('aria-pressed')==='true'}
 function sync(){var o=on();document.body.classList.toggle('narr',o);var b=document.getElementById('fVoice');b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'🔊':'🔈';b.title=o?'Agent voice on: click to present yourself':'Agent voice off: click to let the agents present';if(!o)c.classList.remove('on')}
+var tried=0;function wake(){var m=document.getElementById('bMic');if(!window.claude||!m||tried>=2||m.getAttribute('aria-pressed')==='true')return;tried++;m.click()}window.addEventListener('pointerdown',wake,true);window.addEventListener('keydown',wake,true);
+var ap=document.createElement('div');ap.id='askBox';ap.hidden=true;document.body.appendChild(ap);var cf=document.getElementById('cmdForm');if(cf){ap.appendChild(cf);document.getElementById('cmd').placeholder='Ask any agent, e.g. Shruti, how many DNTs are live?'}
+ap.addEventListener('pointerdown',function(e){e.stopPropagation()});ap.addEventListener('click',function(e){e.stopPropagation()});
+if(cf)cf.addEventListener('submit',function(){setTimeout(function(){ap.hidden=true},50)});
+document.getElementById('fType').addEventListener('click',function(e){e.stopPropagation();ap.hidden=!ap.hidden;if(!ap.hidden)document.getElementById('cmd').focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ap.hidden=true});
+setInterval(function(){var m=document.getElementById('bMic'),on=m&&m.getAttribute('aria-pressed')==='true';document.getElementById('fLive').classList.toggle('on',!!on)},400);
 document.getElementById('fPrev').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bPrev').click()});document.getElementById('fNext').addEventListener('click',function(e){e.stopPropagation();document.getElementById('bNext').click()});
 document.getElementById('fVoice').addEventListener('click',function(e){e.stopPropagation();bv.click();sync()});
 f.addEventListener('pointerdown',function(e){e.stopPropagation()});
