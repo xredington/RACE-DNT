@@ -145,6 +145,21 @@ def wake_patch(h):
         h=h.replace(o,n)
     return h
 
+
+def scope_patch(h,kind):
+    import re as _re, json as _json
+    keep={'race':{'aira','mansi','sachin','janvi','hardik','satvik'},'dnt':{'aira','shruti','rohan','meera'}}[kind]
+    m=_re.search(r'(<script type="application/json" id="reports">)(.*?)(</script>)',h,_re.S)
+    r=[x for x in _json.loads(m.group(2)) if x['agent'] in keep and not (kind=='dnt' and x['id']=='overview' and False)]
+    h=h[:m.start(2)]+_json.dumps(r,ensure_ascii=False).replace('<','\\u003c')+h[m.end(2):]
+    a="if(r.agent===k)sc+=.6;"
+    assert h.count(a)==1; h=h.replace(a,"if(r.agent!==k&&k!=='aira')return;sc+=.6;")
+    a="var top=sents.filter(function(s){return s.sc>=1})"
+    assert h.count(a)==1; h=h.replace(a,"var top=sents.filter(function(s){return s.sc>=1&&(s.own||k==='aira')})")
+    a="function wakeOpen(){return Date.now()<WAKE.until}"
+    assert h.count(a)==1; h=h.replace(a,"function wakeOpen(){return true}")
+    return h
+
 def cover(kind):
     if kind=='race':
         say="This is RACE, the Redington AI Centre of Excellence. What RACE is, the film, how the Outcome Network works, and where we stand against our peers. Ask any of us a question at any time."
@@ -267,6 +282,7 @@ def build(kind):
     h=h.replace("if(QUIET&&dict&&!CV.live&&!CV.autoLive&&!(e.target.closest&&e.target.closest('#bMic'))){CV.autoLive=true;toggleLive()}",'',1)
     assert 'CV.autoLive=true' not in h
     h=wake_patch(h)
+    h=scope_patch(h,kind)
     h=h.replace('</style>',UICSS+'</style>',1)+UIJS
     open(out,'w').write(h)
     assets=set(re.findall(r'(?:img|audio)/[\w./-]+?\.(?:jpg|jpeg|png|webp|svg|mp4|mp3|gif)',h))
